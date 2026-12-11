@@ -442,9 +442,9 @@
     const fmtDate=v=>{if(!v)return'To be determined';const p=v.split('-');return p.length===3?`${p[1]}/${p[2]}/${p[0]}`:v};
     const to12=v=>{if(!v)return'To be determined';let [h,m]=v.split(':');h=Number(h);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${m||'00'} ${ap}`};
     const subFloor5=(v,mins)=>{if(!v)return'';let [h,m]=v.split(':').map(Number),t=h*60+m-mins;while(t<0)t+=1440;t=Math.floor(t/5)*5;return `${String(Math.floor(t/60)%24).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`};
-    const money=n=>'$'+Math.round(n).toLocaleString('en-US')+' MXN';
+    const money=n=>{const m=Math.round(n*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');};
     const vehicle=n=>{n=Number(n||0);if(!n)return'To be determined';if(n<=2)return'Sedan';if(n<=6)return'Suburban';if(n<=10)return'Hiace / Transit';if(n<=16)return'Crafter';return'Special group quote'};
-    const airportRates={BJX:[1995,2625,3150,3675],QRO:[1995,2835,3675,5250],MEX:[5250,7350,8400,9975],AIFA:[5250,7350,8400,9975]};
+    const airportRates={BJX:[1995,2940,3675,5250],QRO:[1995,2940,3675,5250],MEX:[5500,7500,8400,9975],AIFA:[5500,7500,8400,9975]};
     function rateFor(airport,pax){const r=airportRates[airport];pax=Number(pax||0);if(!r||!pax)return 0;if(pax<=2)return r[0];if(pax<=6)return r[1];if(pax<=10)return r[2];if(pax<=16)return r[3];return 0}
 
     function attribution(){const p=new URLSearchParams(location.search),cur={utm_source:p.get('utm_source')||'',utm_medium:p.get('utm_medium')||'',utm_campaign:p.get('utm_campaign')||'',gclid:p.get('gclid')||'',fbclid:p.get('fbclid')||'',referrer:document.referrer||'',landing_page:location.href};let saved={};try{saved=JSON.parse(localStorage.getItem('bestur_attribution')||'{}')}catch(e){}const tracked=cur.utm_source||cur.utm_medium||cur.utm_campaign||cur.gclid||cur.fbclid;if(tracked||!saved.landing_page){localStorage.setItem('bestur_attribution',JSON.stringify(cur));return cur}return saved}
