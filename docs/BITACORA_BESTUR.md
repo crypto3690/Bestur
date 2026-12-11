@@ -6,6 +6,7 @@ Esta bitácora concentra los cambios digitales y los resultados comerciales de b
 
 | Fecha | Página / PAGE_CODE | Cambio | Motivo | Estado | Verificación |
 |---|---|---|---|---|---|
+| 2026-12-11 | Inicio y aeropuertos ES/EN; AICM, BJX y QRO; seis fichas de tours ES | Precios web 2027 en MXN y USD, USD entero a 17; CDMX con referencias directas confirmadas | Unificar fichas y cotizadores con el tarifario | Preparado en rama, no publicado | Se validaron los cálculos de seis fichas de aeropuerto y la sintaxis de JavaScript. Pendiente revisar el flujo en navegador y definir vigencia y cruce con temporada alta. |
 | 2026-09-08 | HOME-ES | Integración de chatbot y atribución | Reunir solicitudes completas y medir origen | En prueba | Pendiente validar publicación |
 
 | 2026-09-08 | /prueba/ — HOME-ES | Conectar eventos existentes del formulario y minibot con receptor Sheets; medir enlaces de correo | Corregir ausencia de transporte en la copia publicada | Publicado en prueba; integración pendiente | Commit 3d35402d023166531e13753fc86800c9f9e3851d; sintaxis JS validada y marcador comprobado en URL pública. POST técnico devolvió página de error de Google Drive, no confirmación JSON. No se acredita registro en Sheets. Home principal sin cambios. |
