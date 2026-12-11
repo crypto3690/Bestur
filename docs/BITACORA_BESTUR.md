@@ -5,7 +5,8 @@ Esta bitácora concentra los cambios digitales y los resultados comerciales de b
 ## 1. Cambios en páginas
 
 | Fecha | Página / PAGE_CODE | Cambio | Motivo | Estado | Verificación |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
+| 2026-12-11 | Portadas, aeropuertos y rutas BJX/QRO/AICM en ES/EN; Tours | Cotización de ida y regreso en una solicitud, ofertas de experiencias y página de tours en inglés; corrección de enlace de Bernal | Reducir reinicios del formulario y ofrecer actividades después de abrir el canal de contacto | Preparado para publicar | No se cambian tarifas ni se integra Google Maps. Sin envíos de prueba. Para ambos tramos, la tarifa visible corresponde al primero y BESTUR cotiza el total. |
 | 2026-12-11 | BJX/QRO — inglés | Corregir enlaces ES/EN en encabezado, menú y pie afectados | Mantener la misma ruta al cambiar el idioma | Publicado y verificado | [Despliegue](https://github.com/crypto3690/Bestur/actions/runs/48898957164). Verificados los enlaces públicos y sus destinos en BJX y QRO, en ambos idiomas; AICM ya era correcto. Sin cambios de precios ni cotizador. |
 | 2026-12-11 | Inicio, aeropuertos, BJX/QRO/AICM ES/EN | Ubicación de recogida/destino, enlace Maps y tarifa BJX Suburban $2,835 | Evitar cotizaciones incorrectas fuera de la ciudad | Publicado y verificado | [Despliegue](https://github.com/crypto3690/Bestur/actions/runs/48886452939). BJX probado en español e inglés: ciudad $2,835; viñedo a cotizar con Maps. Sin prueba de envío. |
 | 2026-09-08 | HOME-ES | Integración de chatbot y atribución | Reunir solicitudes completas y medir origen | En prueba | Pendiente validar publicación |

@@ -708,6 +708,8 @@
       .float-wa-text strong{font-size:12px}
     }
   </style>
+  <link rel="stylesheet" href="/assets/airport-roundtrip.css">
+  <script src="/assets/airport-roundtrip.js"></script>
 </head>
 
 <body>
@@ -1571,8 +1573,8 @@ window.besturAirportPoint=(function(c){
           'Esta solicitud aún no confirma el servicio. Quedo atento(a) a la confirmación de BESTUR.'
         ].filter(Boolean).join('\n');
 
-        document.getElementById('preview').textContent=message;
-        return message;
+        const augmented=window.besturRoundTrip?.append(message,{"preview":"preview","send":"whatsappBtn","direction":"direction","date":"date","time":"flightTime","flight":"flight","pax":"passengers","pick":"location","drop":"location","airport":"airport"},buildMessage) ?? message;document.getElementById('preview').textContent=augmented;
+        return augmented;
       }
 
       function validate(){
@@ -1664,13 +1666,13 @@ window.besturAirportPoint=(function(c){
 
       document.getElementById('whatsappBtn').addEventListener('click',()=>{
         const message=buildMessage();
-        if(!validate()) return;
+        if(!validate() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();
         window.open('https://wa.me/524151035353?text='+encodeURIComponent(message),'_blank','noopener');
       });
 
       document.getElementById('copyBtn').addEventListener('click',async()=>{
         const message=buildMessage();
-        if(!validate()) return;
+        if(!validate() || window.besturRoundTrip?.validate() === false) return;
         try{
           await navigator.clipboard.writeText(message);
           alert('Solicitud copiada al portapapeles.');

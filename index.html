@@ -1390,6 +1390,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="/assets/airport-roundtrip.css">
+  <script src="/assets/airport-roundtrip.js"></script>
 </head>
 <body>
   <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
@@ -2254,7 +2256,7 @@
             <h3>Bernal y viñedos</h3>
             <p>Ruta privada hacia Peña de Bernal y la zona de viñedos para combinar paisaje, cultura regional y experiencias de vino.</p>
             <div class="card-actions">
-              <a class="btn-outline" href="/tours/bernal-vinedos/">Ver información</a>
+              <a class="btn-outline" href="/?experiencia=bernal#reservar">Cotizar Bernal y viñedos</a>
               <a class="btn-soft" href="/vinedos/">Ver también viñedos</a>
             </div>
           </article>
@@ -2959,7 +2961,7 @@ window.besturAirportPoint=(function(c){
           page_code: PAGE_CODE,
           language: PAGE_LANGUAGE,
           service: service,
-          route: buildRoute(service),
+          route: [buildRoute(service),window.besturRoundTrip?.segment()].filter(Boolean).join(' · '),
           name: getVal('qName'),
           phone: getVal('qPhone'),
           email: getVal('qEmail'),
@@ -3638,8 +3640,8 @@ window.besturAirportPoint=(function(c){
           'Esta solicitud aún no confirma el servicio. Quedo atento(a) a la confirmación de BESTUR.'
         ].join('\n');
 
-        document.getElementById('qPreview').textContent = message;
-        return message;
+        const augmented=window.besturRoundTrip?.append(message,{"preview":"qPreview","send":"sendWhatsappBtn","direction":"qService","date":"qDate","time":"qFlightTime","flight":"qFlightNumber","pax":"qPassengers","pick":"qPickupAddress","drop":"qDropoffAddress","airport":"qAirport","service":"qService","allowed":["Traslado a aeropuerto","Llegada desde aeropuerto"]},buildRequest) ?? message;document.getElementById('qPreview').textContent = augmented;
+        return augmented;
       }
 
       let formStarted = false;
@@ -3664,7 +3666,7 @@ window.besturAirportPoint=(function(c){
 
       document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
         const message = buildRequest();
-        if(!validateForm()) return;
+        if(!validateForm() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();
         recordLead();
         recordEvent('form_submit', 'channel=whatsapp; button=sendWhatsappBtn');
         recordEvent('whatsapp_click', 'button=sendWhatsappBtn; channel=whatsapp');
@@ -3674,7 +3676,7 @@ window.besturAirportPoint=(function(c){
 
       document.getElementById('sendEmailBtn').addEventListener('click', () => {
         const message = buildRequest();
-        if(!validateForm()) return;
+        if(!validateForm() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();
         recordLead();
         recordEvent('form_submit', 'channel=email; button=sendEmailBtn');
         const subject = encodeURIComponent('Solicitud de servicio BESTUR');
@@ -3684,7 +3686,7 @@ window.besturAirportPoint=(function(c){
 
       document.getElementById('copyRequestBtn').addEventListener('click', async () => {
         const message = buildRequest();
-        if(!validateForm()) return;
+        if(!validateForm() || window.besturRoundTrip?.validate() === false) return;
         try{
           await navigator.clipboard.writeText(message);
           alert('Solicitud copiada al portapapeles.');
