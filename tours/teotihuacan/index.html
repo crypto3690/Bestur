@@ -705,7 +705,7 @@
     VALIDACIÓN INTERNA BESTUR:
     - Duración de referencia comercial: 12 horas.
     - Salida sugerida: 7:00 AM.
-    - Tarifas web: catálogo histórico + 5%, conforme a la regla comercial vigente del sitio.
+    - Tarifas web: catálogo 2027 + 5%, conforme a la regla comercial vigente del sitio.
     - Información del destino revisada el 01/09/2026 con fuentes oficiales:
       INAH Teotihuacán: https://visitateotihuacan.inah.gob.mx/
       INAH visita: https://visitateotihuacan.inah.gob.mx/en/visit/
@@ -784,7 +784,7 @@
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "MXN",
-        "lowPrice": "6983",
+        "lowPrice": "6982.5",
         "highPrice": "14700",
         "offerCount": "4"
       }
@@ -931,7 +931,7 @@
             <span class="fact-pill">12 hrs aprox.</span>
             <span class="fact-pill">Salida sugerida · 7:00 AM</span>
             <span class="fact-pill">1–20 pasajeros sin equipaje</span>
-            <span class="fact-pill">Desde $6,983 MXN</span>
+            <span class="fact-pill">Desde $6,982.50 MXN · US$411</span>
           </div>
         </div>
 
@@ -1103,32 +1103,32 @@
             <small>Sedán</small>
             <h3>1–2 pasajeros</h3>
             <div class="capacity">Servicio privado</div>
-            <strong class="cash">$6,983 MXN</strong>
-            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $8,100 MXN.</span>
+            <strong class="cash">$6,982.50 MXN · US$411</strong>
+            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $8,099.70 MXN · US$476.</span>
           </article>
 
           <article class="price-card">
             <small>Suburban</small>
             <h3>3–6 pasajeros</h3>
             <div class="capacity">Servicio privado</div>
-            <strong class="cash">$9,188 MXN</strong>
-            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $10,658 MXN.</span>
+            <strong class="cash">$9,187.50 MXN · US$540</strong>
+            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $10,657.50 MXN · US$627.</span>
           </article>
 
           <article class="price-card">
             <small>Hiace / Transit</small>
             <h3>7–14 pasajeros</h3>
             <div class="capacity">Servicio privado</div>
-            <strong class="cash">$12,443 MXN</strong>
-            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $14,433 MXN.</span>
+            <strong class="cash">$12,442.50 MXN · US$732</strong>
+            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $14,433.30 MXN · US$849.</span>
           </article>
 
           <article class="price-card">
             <small>Crafter</small>
             <h3>15–20 pasajeros</h3>
             <div class="capacity">Servicio privado · sin equipaje</div>
-            <strong class="cash">$14,700 MXN</strong>
-            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $17,052 MXN.</span>
+            <strong class="cash">$14,700 MXN · US$865</strong>
+            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $17,052 MXN · US$1,003.</span>
           </article>
         </div>
 
@@ -1588,7 +1588,7 @@
       ];
 
       function money(n){
-        return n ? '$' + Math.round(n).toLocaleString('es-MX') + ' MXN' : 'Cotización especial';
+        return n ? (n=>{const m=Math.round((n+1e-8)*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(n) : 'Cotización especial';
       }
 
       function rateFor(pax){
