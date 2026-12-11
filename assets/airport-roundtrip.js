@@ -136,12 +136,12 @@
   }
   function prefill() {
     const key=new URLSearchParams(location.search).get('experiencia');
-    if(!cards.some(c=>c[0]===key)) return;
+    if(key!=='vinedos' && !cards.some(c=>c[0]===key)) return;
     const sel=by(en?'qTour':'qTourName'), service=by('qService');
     if(!sel||!service)return;
     const names=en?{guanajuato:'Guanajuato',dolores:'Dolores Hidalgo + Atotonilco',bernal:'Bernal + wineries'}:{guanajuato:'Guanajuato',dolores:'Atotonilco y Dolores Hidalgo',bernal:'Bernal Viñedos'};
-    service.value=t('Tour privado','Private tour');
-    sel.value=names[key];
+    service.value=key==='vinedos'?t('Tour a viñedos','Winery transportation'):t('Tour privado','Private tour');
+    sel.value=key==='vinedos'?'':names[key];
     service.dispatchEvent(new Event('change',{bubbles:true}));
   }
   document.addEventListener('DOMContentLoaded',prefill,{once:true});
