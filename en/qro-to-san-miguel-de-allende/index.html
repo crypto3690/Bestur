@@ -731,7 +731,15 @@
               <div class="row"><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="cliente@email.com"></div><div class="field"><label for="date">Service date *</label><input id="date" type="date"></div></div>
               <div class="row"><div class="field"><label for="direction">Transfer direction *</label><select id="direction"><option value="">Select an option</option><option value="Arrival QRO → San Miguel de Allende">Arrival QRO → San Miguel de Allende</option><option value="Departure San Miguel de Allende → QRO">Departure San Miguel de Allende → QRO</option></select></div><div class="field"><label for="passengers">Number of passengers *</label><input id="passengers" type="number" min="1" placeholder="e.g. 4"></div></div>
               <div class="row"><div class="field"><label for="flight">Flight number *</label><input id="flight" type="text" placeholder="e.g. AM 456"></div><div class="field"><label for="airline">Airline *</label><input id="airline" type="text" placeholder="e.g. Aeromexico, United, Volaris"></div></div>
-              <div class="row"><div class="field"><label for="flightTime">Official flight / arrival time *</label><input id="flightTime" type="time"></div><div class="field"><label for="address">Hotel, Airbnb or address in San Miguel *</label><input id="address" type="text" placeholder="Hotel name or address"></div></div>
+              <div class="row"><div class="field"><label for="flightTime">Official flight / arrival time *</label><input id="flightTime" type="time"></div><div class="field"><label for="address">Hotel, Airbnb or address in San Miguel *</label><input id="address" type="text" placeholder="Hotel name or address"></div><div class="field" id="besturAirportPoint">
+ <label for="besturAirportZone">Location in San Miguel or surrounding area</label>
+ <select id="besturAirportZone"><option value="">Select the location</option><option value="city">San Miguel city</option><option value="venue">Winery / hacienda</option><option value="other">Other location</option></select>
+ <label for="besturAirportPin">Google Maps link (optional)</label>
+ <input id="besturAirportPin" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/…">
+ <small>For wineries, haciendas and other points, share the exact entrance. We confirm the price and pickup time separately.</small>
+ <div><a id="besturAirportMap" target="_blank" rel="noopener noreferrer" hidden>View route in Google Maps</a></div>
+ <small id="besturAirportPinHint" aria-live="polite"></small>
+ </div></div>
               <div class="field"><label for="notes">Additional notes</label><textarea id="notes" rows="4" placeholder="Additional information, accessibility needs or unusual luggage."></textarea></div>
               <div class="summary"><div class="summary-box"><small>Suggested vehicle</small><strong id="vehicleSummary">To be determined</strong></div><div class="summary-box"><small>Direct web rate</small><strong id="cashSummary">To be determined</strong></div><div class="summary-box"><small>Suggested pickup / reference</small><strong id="scheduleSummary">To be determined</strong></div></div>
               <div class="tip" id="flightTip">For departures to QRO Airport, we use 3 h 30 min as the base and adjust the suggested time down to the previous 5-minute interval. For arrivals, BESTUR monitors the airline’s official flight time.</div>
@@ -827,6 +835,50 @@
   </a>
 
   <script>
+window.besturAirportPoint=(function(c){
+ const by=id=>document.getElementById(id);
+ const val=id=>String(by(id)?.value||'').trim();
+ const airports={BJX:'Aeropuerto Internacional del Bajío (BJX), Silao, México',QRO:'Aeropuerto Internacional de Querétaro (QRO), México',MEX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AICM:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',CDMX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AIFA:'Aeropuerto Internacional Felipe Ángeles (NLU), México'};
+ const isDeparture=()=>/^(?:salida|departure)/i.test(val(c.direction));
+ const isArrival=()=>/^(?:llegada|arrival)/i.test(val(c.direction));
+ function pin(){
+  const raw=val('besturAirportPin');
+  if(!raw)return '';
+  try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
+   if(u.hostname==='maps.app.goo.gl'||(u.hostname==='goo.gl'&&u.pathname.startsWith('/maps'))||((u.hostname==='www.google.com'||u.hostname==='maps.google.com'||u.hostname==='www.google.com.mx'||u.hostname==='maps.google.com.mx')&&(u.pathname.startsWith('/maps')||u.hostname.startsWith('maps.'))))return u.href;
+  }catch(e){}return '';
+ }
+ function needsReview(){return val('besturAirportZone')!=='city';}
+ function describe(){const z=by('besturAirportZone'),t=z?.selectedOptions?.[0]?.textContent||'';return [z?.value?(c.en?'Location type: ':'Tipo de ubicación: ')+t:'',pin()?(c.en?'Google Maps pin: ':'Pin de Google Maps: ')+pin():''].filter(Boolean).join('\n');}
+ function makeUrl(address,code,departure){
+  if(!address||!airports[code])return '';
+  const q=new URLSearchParams({api:'1',origin:departure?address:airports[code],destination:departure?airports[code]:address,travelmode:'driving'});
+  return 'https://www.google.com/maps/dir/?'+q.toString();
+ }
+ function sync(){
+  const map=by('besturAirportMap');if(!map)return;
+  const raw=val('besturAirportPin'), point=pin();
+  const dest=val(isDeparture()?c.origin:c.a);
+  const addr=dest?(dest+(val('besturAirportZone')==='city'?', San Miguel de Allende, México':', Guanajuato, México')):'';
+  const route=(isArrival()||isDeparture())?makeUrl(addr,c.airport?val(c.airport):c.fixed,isDeparture()):'';
+  const href=point||route;
+  map.hidden=!href;if(href)map.href=href;else map.removeAttribute('href');
+  map.textContent=point?(c.en?'Open exact pin in Google Maps':'Abrir pin exacto en Google Maps'):c.target;
+  by('besturAirportPinHint').textContent=raw&&!point?(c.en?'Paste a valid link from Google Maps.':'Pega un enlace válido de Google Maps.'):'';
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  for(const id of new Set([c.a,c.origin,c.airport,c.direction].filter(Boolean))){
+   by(id)?.addEventListener('input',sync);by(id)?.addEventListener('change',sync);
+  }
+  for(const id of ['besturAirportZone','besturAirportPin'])by(id)?.addEventListener(id==='besturAirportZone'?'change':'input',()=>{
+   sync();by(isDeparture()?c.origin:c.a)?.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  sync();
+ });
+ return {needsReview,describe,makeUrl,isDeparture,quote:c.needs};
+})({"en":true,"a":"address","origin":"address","airport":"","direction":"direction","fixed":"QRO","target":"View route in Google Maps","needs":"Quote location"});
+</script>
+<script>
     (function(){
       const body=document.body;
       const header=document.getElementById('siteHeader');
@@ -1017,8 +1069,8 @@
         if(d.startsWith('Arrival'))return'Official arrival: '+to12(t);
         return'To be determined';
       }
-      function build(){const v=vehicle(get('passengers')), base=v.cash?v.cash+peakSupplement(get('date'),get('passengers')):0,tariff=base?money(base):'Custom quote',vat=base?money(base*1.16):'Custom quote';document.getElementById('vehicleSummary').textContent=v.label;document.getElementById('cashSummary').textContent=tariff;document.getElementById('scheduleSummary').textContent=schedule();const d=get('direction')||'To be determined';const tip=document.getElementById('flightTip');if(d.startsWith('Departure')&&get('flightTime'))tip.textContent='For this flight, the suggested pickup time is '+schedule()+'.';else if(d.startsWith('Arrival'))tip.textContent='BESTUR will use the airline’s official arrival time as the reference and monitor the flight so the airport pickup can be adjusted if the flight arrives early or is delayed.';else tip.textContent='For departures to QRO Airport, we use 3 h 30 min as the base and adjust the suggested time down to the previous 5-minute interval. For arrivals, BESTUR monitors the airline’s official flight time.';
-        const msg=['BESTUR · QRO transfer request','',`Reference: ${requestId}`,`Name: ${get('name')||'To be determined'}`,`Phone / WhatsApp: ${get('phone')||'To be determined'}`,`Email: ${get('email')||'Not provided'}`,`Service date: ${dateFmt(get('date'))}`,'','Route: QRO ↔ San Miguel de Allende',`Transfer direction: ${d}`,`Passengers: ${get('passengers')||'To be determined'}`,`Suggested vehicle: ${v.label}`,'',`Flight: ${get('flight')||'To be determined'}`,`Airline: ${get('airline')||'To be determined'}`,`Scheduled flight / arrival time: ${to12(get('flightTime'))}`,`Suggested pickup / reference: ${schedule()}`,`Hotel, Airbnb or address: ${get('address')||'To be determined'}`,'',`Direct web rate: ${tariff}`,`Card / invoice · VAT included: ${vat}`,'',`Notes: ${get('notes')||'No additional notes'}`,'','This request does not yet confirm the service. I understand the service is fully confirmed only after BESTUR sends the formal confirmation.', '', 'Origin: bestur.mx * QRO'].join('\n');
+      function build(){const v=vehicle(get('passengers')), base=v.cash?v.cash+peakSupplement(get('date'),get('passengers')):0,tariff=besturAirportPoint.needsReview()?besturAirportPoint.quote:v.cash?money(v.cash):'Custom quote',vat=besturAirportPoint.needsReview()?besturAirportPoint.quote:v.cash?money(v.cash*1.16):'Custom quote';document.getElementById('vehicleSummary').textContent=v.label;document.getElementById('cashSummary').textContent=tariff;const pointSchedule=besturAirportPoint.isDeparture()&&besturAirportPoint.needsReview()?"Confirm based on location":schedule();document.getElementById('scheduleSummary').textContent=pointSchedule;const d=get('direction')||'To be determined';const tip=document.getElementById('flightTip');if(d.startsWith('Departure')&&get('flightTime'))tip.textContent='For this flight, the suggested pickup time is '+pointSchedule+'.';else if(d.startsWith('Arrival'))tip.textContent='BESTUR will use the airline’s official arrival time as the reference and monitor the flight so the airport pickup can be adjusted if the flight arrives early or is delayed.';else tip.textContent='For departures to QRO Airport, we use 3 h 30 min as the base and adjust the suggested time down to the previous 5-minute interval. For arrivals, BESTUR monitors the airline’s official flight time.';
+        const msg=['BESTUR · QRO transfer request','',`Reference: ${requestId}`,`Name: ${get('name')||'To be determined'}`,`Phone / WhatsApp: ${get('phone')||'To be determined'}`,`Email: ${get('email')||'Not provided'}`,`Service date: ${dateFmt(get('date'))}`,'','Route: QRO ↔ San Miguel de Allende',`Transfer direction: ${d}`,`Passengers: ${get('passengers')||'To be determined'}`,`Suggested vehicle: ${v.label}`,'',`Flight: ${get('flight')||'To be determined'}`,`Airline: ${get('airline')||'To be determined'}`,`Scheduled flight / arrival time: ${to12(get('flightTime'))}`,`Suggested pickup / reference: ${pointSchedule}`,`Hotel, Airbnb or address: ${get('address')||'To be determined'}`,besturAirportPoint.describe(),'',`Direct web rate: ${tariff}`,`Card / invoice · VAT included: ${vat}`,'',`Notes: ${get('notes')||'No additional notes'}`,'','This request does not yet confirm the service. I understand the service is fully confirmed only after BESTUR sends the formal confirmation.', '', 'Origin: bestur.mx * QRO'].join('\n');
         document.getElementById('preview').textContent=msg;return msg}
       function validate(){const req=[['name','full name'],['phone','phone / WhatsApp'],['date','service date'],['direction','transfer direction'],['passengers','number of passengers'],['flight','flight number'],['airline','airline'],['flightTime','official flight / arrival time'],['address','hotel, Airbnb or address']];for(const [id,label] of req){if(!get(id)){alert('Please complete: '+label+'.');document.getElementById(id).focus();return false}}return true}
       ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;const h=()=>{if(!started){started=true;push('quote_form_start')}build()};el.addEventListener('input',h);el.addEventListener('change',h)});

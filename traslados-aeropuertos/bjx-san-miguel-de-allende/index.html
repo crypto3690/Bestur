@@ -709,7 +709,15 @@
               <div class="row"><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="cliente@email.com"></div><div class="field"><label for="date">Fecha del servicio *</label><input id="date" type="date"></div></div>
               <div class="row"><div class="field"><label for="direction">Tipo de traslado *</label><select id="direction"><option value="">Selecciona una opción</option><option value="Llegada BJX → San Miguel de Allende">Llegada BJX → San Miguel de Allende</option><option value="Salida San Miguel de Allende → BJX">Salida San Miguel de Allende → BJX</option></select></div><div class="field"><label for="passengers">Número de pasajeros *</label><input id="passengers" type="number" min="1" placeholder="Ej. 4"></div></div>
               <div class="row"><div class="field"><label for="flight">Número de vuelo *</label><input id="flight" type="text" placeholder="Ej. AM 456"></div><div class="field"><label for="airline">Aerolínea *</label><input id="airline" type="text" placeholder="Ej. Aeroméxico, United, Volaris"></div></div>
-              <div class="row"><div class="field"><label for="flightTime">Hora oficial del vuelo / llegada *</label><input id="flightTime" type="time"></div><div class="field"><label for="address">Hotel, Airbnb o domicilio en San Miguel *</label><input id="address" type="text" placeholder="Dirección o nombre del hospedaje"></div></div>
+              <div class="row"><div class="field"><label for="flightTime">Hora oficial del vuelo / llegada *</label><input id="flightTime" type="time"></div><div class="field"><label for="address">Hotel, Airbnb o domicilio en San Miguel *</label><input id="address" type="text" placeholder="Dirección o nombre del hospedaje"></div><div class="field" id="besturAirportPoint">
+ <label for="besturAirportZone">Ubicación en San Miguel o alrededores</label>
+ <select id="besturAirportZone"><option value="">Selecciona la ubicación</option><option value="city">San Miguel ciudad</option><option value="venue">Viñedo / hacienda</option><option value="other">Otro punto</option></select>
+ <label for="besturAirportPin">Enlace de Google Maps (opcional)</label>
+ <input id="besturAirportPin" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/…">
+ <small>Para viñedos, haciendas u otros puntos, comparte la entrada exacta. Confirmamos precio y horario por separado.</small>
+ <div><a id="besturAirportMap" target="_blank" rel="noopener noreferrer" hidden>Ver ruta en Google Maps</a></div>
+ <small id="besturAirportPinHint" aria-live="polite"></small>
+ </div></div>
               <div class="field"><label for="notes">Notas adicionales</label><textarea id="notes" rows="4" placeholder="Información adicional, necesidades especiales o equipaje fuera de lo habitual."></textarea></div>
               <div class="summary"><div class="summary-box"><small>Vehículo sugerido</small><strong id="vehicleSummary">Por definir</strong></div><div class="summary-box"><small>Tarifa web</small><strong id="cashSummary">Por definir</strong></div><div class="summary-box"><small>Horario sugerido · bloques de 5 min</small><strong id="scheduleSummary">Por definir</strong></div></div>
               <div class="tip" id="flightTip">Para salidas hacia BJX usamos 3 horas y 30 minutos como base y ajustamos el horario hacia abajo al bloque anterior de 5 minutos para conservar unos minutos adicionales de margen. Para llegadas, BESTUR monitorea la hora oficial publicada por la aerolínea.</div>
@@ -805,6 +813,50 @@
   </a>
 
   <script>
+window.besturAirportPoint=(function(c){
+ const by=id=>document.getElementById(id);
+ const val=id=>String(by(id)?.value||'').trim();
+ const airports={BJX:'Aeropuerto Internacional del Bajío (BJX), Silao, México',QRO:'Aeropuerto Internacional de Querétaro (QRO), México',MEX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AICM:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',CDMX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AIFA:'Aeropuerto Internacional Felipe Ángeles (NLU), México'};
+ const isDeparture=()=>/^(?:salida|departure)/i.test(val(c.direction));
+ const isArrival=()=>/^(?:llegada|arrival)/i.test(val(c.direction));
+ function pin(){
+  const raw=val('besturAirportPin');
+  if(!raw)return '';
+  try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
+   if(u.hostname==='maps.app.goo.gl'||(u.hostname==='goo.gl'&&u.pathname.startsWith('/maps'))||((u.hostname==='www.google.com'||u.hostname==='maps.google.com'||u.hostname==='www.google.com.mx'||u.hostname==='maps.google.com.mx')&&(u.pathname.startsWith('/maps')||u.hostname.startsWith('maps.'))))return u.href;
+  }catch(e){}return '';
+ }
+ function needsReview(){return val('besturAirportZone')!=='city';}
+ function describe(){const z=by('besturAirportZone'),t=z?.selectedOptions?.[0]?.textContent||'';return [z?.value?(c.en?'Location type: ':'Tipo de ubicación: ')+t:'',pin()?(c.en?'Google Maps pin: ':'Pin de Google Maps: ')+pin():''].filter(Boolean).join('\n');}
+ function makeUrl(address,code,departure){
+  if(!address||!airports[code])return '';
+  const q=new URLSearchParams({api:'1',origin:departure?address:airports[code],destination:departure?airports[code]:address,travelmode:'driving'});
+  return 'https://www.google.com/maps/dir/?'+q.toString();
+ }
+ function sync(){
+  const map=by('besturAirportMap');if(!map)return;
+  const raw=val('besturAirportPin'), point=pin();
+  const dest=val(isDeparture()?c.origin:c.a);
+  const addr=dest?(dest+(val('besturAirportZone')==='city'?', San Miguel de Allende, México':', Guanajuato, México')):'';
+  const route=(isArrival()||isDeparture())?makeUrl(addr,c.airport?val(c.airport):c.fixed,isDeparture()):'';
+  const href=point||route;
+  map.hidden=!href;if(href)map.href=href;else map.removeAttribute('href');
+  map.textContent=point?(c.en?'Open exact pin in Google Maps':'Abrir pin exacto en Google Maps'):c.target;
+  by('besturAirportPinHint').textContent=raw&&!point?(c.en?'Paste a valid link from Google Maps.':'Pega un enlace válido de Google Maps.'):'';
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  for(const id of new Set([c.a,c.origin,c.airport,c.direction].filter(Boolean))){
+   by(id)?.addEventListener('input',sync);by(id)?.addEventListener('change',sync);
+  }
+  for(const id of ['besturAirportZone','besturAirportPin'])by(id)?.addEventListener(id==='besturAirportZone'?'change':'input',()=>{
+   sync();by(isDeparture()?c.origin:c.a)?.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  sync();
+ });
+ return {needsReview,describe,makeUrl,isDeparture,quote:c.needs};
+})({"en":false,"a":"address","origin":"address","airport":"","direction":"direction","fixed":"BJX","target":"Ver ruta en Google Maps","needs":"Cotizar ubicación"});
+</script>
+<script>
     (function(){
       const body=document.body;
       const header=document.getElementById('siteHeader');
@@ -996,8 +1048,8 @@
         if(d.startsWith('Llegada'))return'Hora oficial: '+to12(t);
         return'Por definir';
       }
-      function build(){const v=vehicle(get('passengers')), base=v.cash?v.cash+peakSupplement(get('date'),get('passengers')):0,tariff=base?money(base):'Cotización especial',vat=base?money(base*1.16):'Cotización especial';document.getElementById('vehicleSummary').textContent=v.label;document.getElementById('cashSummary').textContent=tariff;document.getElementById('scheduleSummary').textContent=schedule();const d=get('direction')||'Por definir';const tip=document.getElementById('flightTip');if(d.startsWith('Salida')&&get('flightTime'))tip.textContent='Para este vuelo, la recogida sugerida es a las '+schedule()+'. Recomendamos programar la salida de San Miguel de Allende 3 horas y 30 minutos antes de la hora del vuelo.';else if(d.startsWith('Llegada'))tip.textContent='BESTUR tomará como referencia la hora oficial de aterrizaje publicada por la aerolínea y monitoreará el vuelo para ajustar la recepción si se adelanta o se retrasa.';else tip.textContent='Para salidas hacia BJX usamos 3 h 30 min como base y ajustamos el horario hacia abajo al bloque anterior de 5 minutos. Para llegadas, BESTUR monitorea la hora oficial publicada por la aerolínea.';
-        const msg=['BESTUR · Solicitud de traslado BJX','',`Folio: ${requestId}`,`Nombre: ${get('name')||'Por definir'}`,`Teléfono / WhatsApp: ${get('phone')||'Por definir'}`,`Email: ${get('email')||'No proporcionado'}`,`Fecha: ${dateFmt(get('date'))}`,'','Ruta: BJX ↔ San Miguel de Allende',`Tipo de traslado: ${d}`,`Pasajeros: ${get('passengers')||'Por definir'}`,`Vehículo sugerido: ${v.label}`,'',`Vuelo: ${get('flight')||'Por definir'}`,`Aerolínea: ${get('airline')||'Por definir'}`,`Hora oficial del vuelo / llegada: ${to12(get('flightTime'))}`,`Horario sugerido / referencia: ${schedule()}`,`Hotel, Airbnb o domicilio: ${get('address')||'Por definir'}`,'',`Tarifa web de referencia: ${tariff}`,`Tarifa con IVA 16%: ${vat}`,'',`Notas: ${get('notes')||'Sin notas'}`,'','Esta solicitud aún no confirma el servicio. Quedo atento(a) a la confirmación de BESTUR.'].join('\n');
+      function build(){const v=vehicle(get('passengers')), base=v.cash?v.cash+peakSupplement(get('date'),get('passengers')):0,tariff=besturAirportPoint.needsReview()?besturAirportPoint.quote:v.cash?money(v.cash):'Cotización especial',vat=besturAirportPoint.needsReview()?besturAirportPoint.quote:v.cash?money(v.cash*1.16):'Cotización especial';document.getElementById('vehicleSummary').textContent=v.label;document.getElementById('cashSummary').textContent=tariff;const pointSchedule=besturAirportPoint.isDeparture()&&besturAirportPoint.needsReview()?"Confirmar según ubicación":schedule();document.getElementById('scheduleSummary').textContent=pointSchedule;const d=get('direction')||'Por definir';const tip=document.getElementById('flightTip');if(d.startsWith('Salida')&&get('flightTime'))tip.textContent='Para este vuelo, la recogida sugerida es a las '+pointSchedule+'. Recomendamos programar la salida de San Miguel de Allende 3 horas y 30 minutos antes de la hora del vuelo.';else if(d.startsWith('Llegada'))tip.textContent='BESTUR tomará como referencia la hora oficial de aterrizaje publicada por la aerolínea y monitoreará el vuelo para ajustar la recepción si se adelanta o se retrasa.';else tip.textContent='Para salidas hacia BJX usamos 3 h 30 min como base y ajustamos el horario hacia abajo al bloque anterior de 5 minutos. Para llegadas, BESTUR monitorea la hora oficial publicada por la aerolínea.';
+        const msg=['BESTUR · Solicitud de traslado BJX','',`Folio: ${requestId}`,`Nombre: ${get('name')||'Por definir'}`,`Teléfono / WhatsApp: ${get('phone')||'Por definir'}`,`Email: ${get('email')||'No proporcionado'}`,`Fecha: ${dateFmt(get('date'))}`,'','Ruta: BJX ↔ San Miguel de Allende',`Tipo de traslado: ${d}`,`Pasajeros: ${get('passengers')||'Por definir'}`,`Vehículo sugerido: ${v.label}`,'',`Vuelo: ${get('flight')||'Por definir'}`,`Aerolínea: ${get('airline')||'Por definir'}`,`Hora oficial del vuelo / llegada: ${to12(get('flightTime'))}`,`Horario sugerido / referencia: ${pointSchedule}`,`Hotel, Airbnb o domicilio: ${get('address')||'Por definir'}`,besturAirportPoint.describe(),'',`Tarifa web de referencia: ${tariff}`,`Tarifa con IVA 16%: ${vat}`,'',`Notas: ${get('notes')||'Sin notas'}`,'','Esta solicitud aún no confirma el servicio. Quedo atento(a) a la confirmación de BESTUR.'].join('\n');
         document.getElementById('preview').textContent=msg;return msg}
       function validate(){const req=[['name','nombre completo'],['phone','teléfono / WhatsApp'],['date','fecha del servicio'],['direction','tipo de traslado'],['passengers','número de pasajeros'],['flight','número de vuelo'],['airline','aerolínea'],['flightTime','hora oficial del vuelo / llegada'],['address','hotel, Airbnb o domicilio']];for(const [id,label] of req){if(!get(id)){alert('Por favor completa: '+label+'.');document.getElementById(id).focus();return false}}return true}
       ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;const h=()=>{if(!started){started=true;push('quote_form_start')}build()};el.addEventListener('input',h);el.addEventListener('change',h)});

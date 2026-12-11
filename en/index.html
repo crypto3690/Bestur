@@ -294,7 +294,15 @@
                 <div class="row"><div class="field"><label for="qAirport">Airport</label><select id="qAirport"><option value="">Select airport</option><option value="BJX">BJX · Bajío / León</option><option value="QRO">QRO · Querétaro</option><option value="MEX">MEX · Mexico City Airport</option><option value="AIFA">AIFA · Felipe Ángeles</option></select></div><div class="field"><label for="qDirection">Direction</label><select id="qDirection"><option value="">Select direction</option><option value="Arrival to San Miguel de Allende">Airport → San Miguel de Allende</option><option value="Departure from San Miguel de Allende">San Miguel de Allende → Airport</option></select></div></div>
                 <div class="row"><div class="field"><label for="qFlight">Flight number</label><input id="qFlight" type="text" placeholder="e.g. UA 1089" /></div><div class="field"><label for="qAirline">Airline</label><input id="qAirline" type="text" placeholder="e.g. United, American, Aeromexico" /></div></div>
                 <div class="row"><div class="field"><label for="qFlightTime">Official flight / arrival time</label><input id="qFlightTime" type="time" /></div><div class="field"><label for="qPickup">Pickup address</label><input id="qPickup" type="text" placeholder="Hotel, Airbnb or address" /></div></div>
-                <div class="field"><label for="qDropoff">Drop-off address</label><input id="qDropoff" type="text" placeholder="Hotel, Airbnb or address" /></div>
+                <div class="field"><label for="qDropoff">Drop-off address</label><input id="qDropoff" type="text" placeholder="Hotel, Airbnb or address" /></div><div class="field" id="besturAirportPoint">
+ <label for="besturAirportZone">Location in San Miguel or surrounding area</label>
+ <select id="besturAirportZone"><option value="">Select the location</option><option value="city">San Miguel city</option><option value="venue">Winery / hacienda</option><option value="other">Other location</option></select>
+ <label for="besturAirportPin">Google Maps link (optional)</label>
+ <input id="besturAirportPin" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/…">
+ <small>For wineries, haciendas and other points, share the exact entrance. We confirm the price and pickup time separately.</small>
+ <div><a id="besturAirportMap" target="_blank" rel="noopener noreferrer" hidden>View route in Google Maps</a></div>
+ <small id="besturAirportPinHint" aria-live="polite"></small>
+ </div>
                 <div class="tip" id="airportTip">Select an airport, direction and flight time to see the recommended pickup information.</div>
               </div>
 
@@ -433,6 +441,50 @@
   <a class="float-wa" href="https://wa.me/524151035353?text=I%20want%20to%20request%20a%20private%20service%20with%20BESTUR%0A%0AOrigin%3A%20bestur.mx%20*%20Home%20EN" target="_blank" rel="noopener">Request a quote on WhatsApp</a>
 
   <script>
+window.besturAirportPoint=(function(c){
+ const by=id=>document.getElementById(id);
+ const val=id=>String(by(id)?.value||'').trim();
+ const airports={BJX:'Aeropuerto Internacional del Bajío (BJX), Silao, México',QRO:'Aeropuerto Internacional de Querétaro (QRO), México',MEX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AICM:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',CDMX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AIFA:'Aeropuerto Internacional Felipe Ángeles (NLU), México'};
+ const isDeparture=()=>/^(?:salida|departure)/i.test(val(c.direction));
+ const isArrival=()=>/^(?:llegada|arrival)/i.test(val(c.direction));
+ function pin(){
+  const raw=val('besturAirportPin');
+  if(!raw)return '';
+  try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
+   if(u.hostname==='maps.app.goo.gl'||(u.hostname==='goo.gl'&&u.pathname.startsWith('/maps'))||((u.hostname==='www.google.com'||u.hostname==='maps.google.com'||u.hostname==='www.google.com.mx'||u.hostname==='maps.google.com.mx')&&(u.pathname.startsWith('/maps')||u.hostname.startsWith('maps.'))))return u.href;
+  }catch(e){}return '';
+ }
+ function needsReview(){return val('besturAirportZone')!=='city';}
+ function describe(){const z=by('besturAirportZone'),t=z?.selectedOptions?.[0]?.textContent||'';return [z?.value?(c.en?'Location type: ':'Tipo de ubicación: ')+t:'',pin()?(c.en?'Google Maps pin: ':'Pin de Google Maps: ')+pin():''].filter(Boolean).join('\n');}
+ function makeUrl(address,code,departure){
+  if(!address||!airports[code])return '';
+  const q=new URLSearchParams({api:'1',origin:departure?address:airports[code],destination:departure?airports[code]:address,travelmode:'driving'});
+  return 'https://www.google.com/maps/dir/?'+q.toString();
+ }
+ function sync(){
+  const map=by('besturAirportMap');if(!map)return;
+  const raw=val('besturAirportPin'), point=pin();
+  const dest=val(isDeparture()?c.origin:c.a);
+  const addr=dest?(dest+(val('besturAirportZone')==='city'?', San Miguel de Allende, México':', Guanajuato, México')):'';
+  const route=(isArrival()||isDeparture())?makeUrl(addr,c.airport?val(c.airport):c.fixed,isDeparture()):'';
+  const href=point||route;
+  map.hidden=!href;if(href)map.href=href;else map.removeAttribute('href');
+  map.textContent=point?(c.en?'Open exact pin in Google Maps':'Abrir pin exacto en Google Maps'):c.target;
+  by('besturAirportPinHint').textContent=raw&&!point?(c.en?'Paste a valid link from Google Maps.':'Pega un enlace válido de Google Maps.'):'';
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  for(const id of new Set([c.a,c.origin,c.airport,c.direction].filter(Boolean))){
+   by(id)?.addEventListener('input',sync);by(id)?.addEventListener('change',sync);
+  }
+  for(const id of ['besturAirportZone','besturAirportPin'])by(id)?.addEventListener(id==='besturAirportZone'?'change':'input',()=>{
+   sync();by(isDeparture()?c.origin:c.a)?.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  sync();
+ });
+ return {needsReview,describe,makeUrl,isDeparture,quote:c.needs};
+})({"en":true,"a":"qDropoff","origin":"qPickup","airport":"qAirport","direction":"qDirection","fixed":"AICM","target":"View route in Google Maps","needs":"Quote location"});
+</script>
+<script>
   (function(){
     const body=document.body,header=document.getElementById('siteHeader'),mobile=document.getElementById('mobilePanel'),burger=document.getElementById('burgerBtn');
     function menu(force){const open=typeof force==='boolean'?force:!mobile.classList.contains('open');mobile.classList.toggle('open',open);mobile.setAttribute('aria-hidden',String(!open));burger.setAttribute('aria-expanded',String(open));body.style.overflow=open?'hidden':''}
@@ -458,9 +510,9 @@
     function airportSchedule(){const a=val('qAirport'),d=val('qDirection'),t=val('qFlightTime');if(!a||!d||!t)return'To be determined';if(d.startsWith('Arrival'))return'Official flight time: '+to12(t);const mins=(a==='BJX'||a==='QRO')?210:420;return to12(subFloor5(t,mins))}
     function updateTip(){const a=val('qAirport'),d=val('qDirection'),t=val('qFlightTime'),tip=$('airportTip');if(!a){tip.textContent='Select an airport, direction and flight time to see the recommended pickup information.';return}const hrs=(a==='BJX'||a==='QRO')?'3 hours 30 minutes':'7 hours';if(d.startsWith('Departure'))tip.textContent=t?`Recommended pickup from San Miguel de Allende: ${airportSchedule()}.`:`For departures, we recommend leaving San Miguel de Allende ${hrs} before the flight.`;else if(d.startsWith('Arrival'))tip.textContent='For arrivals, BESTUR uses the airline\'s official arrival time as the operating reference and monitors the flight for updates.';else tip.textContent=`For departures, we recommend leaving San Miguel de Allende ${hrs} before the flight.`}
 
-    function build(){dynamic();updateTip();const s=val('qService')||'To be determined',pax=val('qPassengers'),veh=vehicle(pax);$('serviceSummary').textContent=s;$('vehicleSummary').textContent=veh;let schedule='To be determined',cash='Direct quote',card='Direct quote';if(s==='Airport transfer'){schedule=airportSchedule();const r=rateFor(val('qAirport'),pax);if(r){const adjusted=r+peakSupplement(val('qDate'),pax);cash=money(adjusted);card=money(adjusted*1.16)}}$('scheduleSummary').textContent=schedule;$('cashSummary').textContent=cash;$('cardSummary').textContent=card;
+    function build(){dynamic();updateTip();const s=val('qService')||'To be determined',pax=val('qPassengers'),veh=vehicle(pax);$('serviceSummary').textContent=s;$('vehicleSummary').textContent=veh;let schedule='To be determined',cash='Direct quote',card='Direct quote';if(s==='Airport transfer'){schedule=airportSchedule();const r=rateFor(val('qAirport'),pax);if(besturAirportPoint.needsReview()){cash=card=besturAirportPoint.quote;if(besturAirportPoint.isDeparture())schedule='Confirm based on location'}else if(r){const adjusted=r+peakSupplement(val('qDate'),pax);cash=money(adjusted);card=money(adjusted*1.16)}}$('scheduleSummary').textContent=schedule;$('cashSummary').textContent=cash;$('cardSummary').textContent=card;
       const lines=['BESTUR · Private Service Request','',`Folio: ${requestId}`,`Origin: bestur.mx * Home EN`,`Name: ${val('qName')||'To be determined'}`,`Phone / WhatsApp: ${val('qPhone')||'To be determined'}`,`Email: ${val('qEmail')||'Not provided'}`,`Date: ${fmtDate(val('qDate'))}`,`Service: ${s}`,`Passengers: ${pax||'To be determined'}`,`Suggested vehicle: ${veh}`,`Preferred language: ${val('qLanguage')||'English'}`];
-      if(s==='Airport transfer'){lines.push('',`Airport: ${val('qAirport')||'To be determined'}`,`Direction: ${val('qDirection')||'To be determined'}`,`Flight: ${val('qFlight')||'To be determined'}`,`Airline: ${val('qAirline')||'To be determined'}`,`Official flight / arrival time: ${to12(val('qFlightTime'))}`,`Recommended time / reference: ${schedule}`,`Pickup: ${val('qPickup')||'To be determined'}`,`Drop-off: ${val('qDropoff')||'To be determined'}`,`Web rate reference: ${cash}`,`Card / invoice with 16% VAT: ${card}`)}
+      if(s==='Airport transfer'){lines.push('',`Airport: ${val('qAirport')||'To be determined'}`,`Direction: ${val('qDirection')||'To be determined'}`,`Flight: ${val('qFlight')||'To be determined'}`,`Airline: ${val('qAirline')||'To be determined'}`,`Official flight / arrival time: ${to12(val('qFlightTime'))}`,`Recommended time / reference: ${schedule}`,`Pickup: ${val('qPickup')||'To be determined'}`,`Drop-off: ${val('qDropoff')||'To be determined'}`,besturAirportPoint.describe(),`Web rate reference: ${cash}`,`Card / invoice with 16% VAT: ${card}`)}
       if(s==='Private tour'||s==='Winery transportation'){lines.push('',`Requested tour / destination: ${val('qTour')||'To be determined'}`,`Preferred start time: ${to12(val('qTourTime'))}`,`Starting point: ${val('qTourPickup')||'To be determined'}`,`Tour / assistance language: ${val('qTourLanguage')||'English'}`)}
       if(['Wedding transportation','Group transportation','Special private service'].includes(s)){lines.push('',`Event / service type: ${val('qEventType')||s}`,`Main venue / location: ${val('qVenue')||'To be determined'}`,`Pickup / origin: ${val('qEventPickup')||'To be determined'}`,`Destination / next stop: ${val('qEventDropoff')||'To be determined'}`,`General schedule: ${val('qEventSchedule')||'To be determined'}`)}
       lines.push('',`Estimated payment method: ${val('qPayment')||'To be determined'}`,`Notes: ${val('qNotes')||'No additional notes'}`,'','This request does not confirm the service. I will wait for BESTUR\'s confirmation with the final operating details.');const msg=lines.join('\n');$('preview').textContent=msg;return msg}

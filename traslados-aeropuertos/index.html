@@ -1154,7 +1154,15 @@
             <div class="field">
               <label for="location">Hotel, Airbnb, domicilio o punto de recogida/destino *</label>
               <input id="location" type="text" placeholder="Nombre del hotel, Airbnb o dirección">
-            </div>
+            </div><div class="field" id="besturAirportPoint">
+ <label for="besturAirportZone">Ubicación en San Miguel o alrededores</label>
+ <select id="besturAirportZone"><option value="">Selecciona la ubicación</option><option value="city">San Miguel ciudad</option><option value="venue">Viñedo / hacienda</option><option value="other">Otro punto</option></select>
+ <label for="besturAirportPin">Enlace de Google Maps (opcional)</label>
+ <input id="besturAirportPin" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/…">
+ <small>Para viñedos, haciendas u otros puntos, comparte la entrada exacta. Confirmamos precio y horario por separado.</small>
+ <div><a id="besturAirportMap" target="_blank" rel="noopener noreferrer" hidden>Ver ruta en Google Maps</a></div>
+ <small id="besturAirportPinHint" aria-live="polite"></small>
+ </div>
 
             <div class="field">
               <label for="notes">Notas adicionales</label>
@@ -1297,6 +1305,50 @@
   </a>
 
   <script>
+window.besturAirportPoint=(function(c){
+ const by=id=>document.getElementById(id);
+ const val=id=>String(by(id)?.value||'').trim();
+ const airports={BJX:'Aeropuerto Internacional del Bajío (BJX), Silao, México',QRO:'Aeropuerto Internacional de Querétaro (QRO), México',MEX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AICM:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',CDMX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AIFA:'Aeropuerto Internacional Felipe Ángeles (NLU), México'};
+ const isDeparture=()=>/^(?:salida|departure)/i.test(val(c.direction));
+ const isArrival=()=>/^(?:llegada|arrival)/i.test(val(c.direction));
+ function pin(){
+  const raw=val('besturAirportPin');
+  if(!raw)return '';
+  try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
+   if(u.hostname==='maps.app.goo.gl'||(u.hostname==='goo.gl'&&u.pathname.startsWith('/maps'))||((u.hostname==='www.google.com'||u.hostname==='maps.google.com'||u.hostname==='www.google.com.mx'||u.hostname==='maps.google.com.mx')&&(u.pathname.startsWith('/maps')||u.hostname.startsWith('maps.'))))return u.href;
+  }catch(e){}return '';
+ }
+ function needsReview(){return val('besturAirportZone')!=='city';}
+ function describe(){const z=by('besturAirportZone'),t=z?.selectedOptions?.[0]?.textContent||'';return [z?.value?(c.en?'Location type: ':'Tipo de ubicación: ')+t:'',pin()?(c.en?'Google Maps pin: ':'Pin de Google Maps: ')+pin():''].filter(Boolean).join('\n');}
+ function makeUrl(address,code,departure){
+  if(!address||!airports[code])return '';
+  const q=new URLSearchParams({api:'1',origin:departure?address:airports[code],destination:departure?airports[code]:address,travelmode:'driving'});
+  return 'https://www.google.com/maps/dir/?'+q.toString();
+ }
+ function sync(){
+  const map=by('besturAirportMap');if(!map)return;
+  const raw=val('besturAirportPin'), point=pin();
+  const dest=val(isDeparture()?c.origin:c.a);
+  const addr=dest?(dest+(val('besturAirportZone')==='city'?', San Miguel de Allende, México':', Guanajuato, México')):'';
+  const route=(isArrival()||isDeparture())?makeUrl(addr,c.airport?val(c.airport):c.fixed,isDeparture()):'';
+  const href=point||route;
+  map.hidden=!href;if(href)map.href=href;else map.removeAttribute('href');
+  map.textContent=point?(c.en?'Open exact pin in Google Maps':'Abrir pin exacto en Google Maps'):c.target;
+  by('besturAirportPinHint').textContent=raw&&!point?(c.en?'Paste a valid link from Google Maps.':'Pega un enlace válido de Google Maps.'):'';
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  for(const id of new Set([c.a,c.origin,c.airport,c.direction].filter(Boolean))){
+   by(id)?.addEventListener('input',sync);by(id)?.addEventListener('change',sync);
+  }
+  for(const id of ['besturAirportZone','besturAirportPin'])by(id)?.addEventListener(id==='besturAirportZone'?'change':'input',()=>{
+   sync();by(isDeparture()?c.origin:c.a)?.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  sync();
+ });
+ return {needsReview,describe,makeUrl,isDeparture,quote:c.needs};
+})({"en":false,"a":"location","origin":"location","airport":"airport","direction":"direction","fixed":"AICM","target":"Ver ruta en Google Maps","needs":"Cotizar ubicación"});
+</script>
+<script>
       // Approved seasonal supplement: service date, once per vehicle/service.
       function seasonalAmount(date, vehicle){
         const peak = (date >= '2026-10-30' && date <= '2026-11-02') ||
@@ -1469,14 +1521,14 @@
         const airport=val('airport');
         const direction=val('direction');
         const v=seasonalRate(vehicle(val('passengers'),airport),val('date'));
-        const cash=v.cash;
+        const cash=besturAirportPoint.needsReview()?0:v.cash; const pointSchedule=besturAirportPoint.isDeparture()&&besturAirportPoint.needsReview()?"Confirmar según ubicación":scheduleText();
         const card=cash ? Math.round(cash*116)/100 : 0;
 
         document.getElementById('sumRoute').textContent=routeText();
         document.getElementById('sumVehicle').textContent=v.label;
-        document.getElementById('sumSchedule').textContent=scheduleText();
-        document.getElementById('sumCash').textContent=cash ? mxn(cash) : 'Cotización directa';
-        document.getElementById('sumCard').textContent=card ? mxn(card) : 'Cotización directa';
+        document.getElementById('sumSchedule').textContent=pointSchedule;
+        document.getElementById('sumCash').textContent=cash ? mxn(cash) : besturAirportPoint.quote;
+        document.getElementById('sumCard').textContent=card ? mxn(card) : besturAirportPoint.quote;
 
         const directionLabel=direction==='arrival'
           ? 'Aeropuerto → San Miguel de Allende'
@@ -1501,9 +1553,10 @@
           'Aerolínea: '+(val('airline')||'Por definir'),
           'Vuelo: '+(val('flight')||'Por definir'),
           'Hora oficial del vuelo: '+to12h(val('flightTime')),
-          'Horario sugerido: '+scheduleText(),
+          'Horario sugerido: '+pointSchedule,
           '',
           'Punto de recogida / destino: '+(val('location')||'Por definir'),
+          besturAirportPoint.describe(),
           'Notas: '+(val('notes')||'Sin notas'),
           '',
           cash ? 'Referencia efectivo / transferencia: '+mxn(cash) : 'Tarifa: cotización especial',

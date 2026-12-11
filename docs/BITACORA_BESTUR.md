@@ -6,6 +6,7 @@ Esta bitácora concentra los cambios digitales y los resultados comerciales de b
 
 | Fecha | Página / PAGE_CODE | Cambio | Motivo | Estado | Verificación |
 |---|---|---|---|---|---|
+| 2026-12-11 | Inicio, aeropuertos, BJX/QRO/AICM ES/EN | Ubicación de recogida/destino, enlace Maps y tarifa BJX Suburban $2,835 | Evitar cotizaciones incorrectas fuera de la ciudad | En prueba | JS y cálculos validados antes del despliegue; las ubicaciones sin validar se cotizan aparte. |
 | 2026-12-11 | Inicio y aeropuertos ES/EN; AICM, BJX y QRO; seis fichas de tours ES | Precios web 2027 en MXN y USD, USD entero a 17; CDMX con referencias directas confirmadas | Unificar fichas y cotizadores con el tarifario | Preparado en rama, no publicado | Se validaron los cálculos de seis fichas de aeropuerto y la sintaxis de JavaScript. Pendiente revisar el flujo en navegador y definir vigencia y cruce con temporada alta. |
 | 2026-09-08 | HOME-ES | Integración de chatbot y atribución | Reunir solicitudes completas y medir origen | En prueba | Pendiente validar publicación |
 
