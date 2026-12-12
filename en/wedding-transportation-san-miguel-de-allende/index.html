@@ -531,111 +531,996 @@
       .float-wa-copy strong{font-size:12px}
     }
   
-    #wedding-planners,#wedding-guests,#wedding-options,#faq{scroll-margin-top:calc(var(--header-h) + 20px)}
-    .wedding-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-    .wedding-paths .service-card{display:flex;flex-direction:column}
-    .wedding-paths .service-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(22px,3vw,36px)}
-    .wedding-paths .service-body h3{font-size:clamp(2rem,3vw,2.75rem);line-height:1;margin-bottom:14px}
-    .wedding-paths .service-body p,.wedding-card-list{font-size:15px;line-height:1.65;color:var(--soft)}
-    .wedding-card-list{padding-left:1.22rem;margin:0 0 19px}
-    .wedding-card-list li+li{margin-top:.35rem}
-    .wedding-contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;align-items:center}
-    .wedding-paths .service-note{font-size:13px;margin:16px 0 0}
-    .wedding-paths .service-note a{text-decoration:underline;text-underline-offset:3px}
-    .wedding-note{text-align:center;margin-top:20px;color:var(--soft);font-size:13px;line-height:1.55}
-    .wedding-faq .faq p{font-size:14px}
-    .wedding-faq .faq summary{font-size:15px}
-    .wedding-footer .footer-grid{grid-template-columns:1.25fr 1fr 1fr}
-    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan-soft);outline-offset:4px}
-    @media(max-width:1180px){.header-actions > .btn-outline{display:none}}
-    @media(max-width:760px){.wedding-paths,.wedding-footer .footer-grid{grid-template-columns:1fr}.wedding-contact{width:100%}.hero-visual{grid-template-rows: min(72vw,310px) min(38vw,170px)}}
+    section[id]{scroll-margin-top:calc(var(--header-h) + 14px)}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="mobile-panel" id="mobilePanel" aria-hidden="true" inert>
-  <div class="container">
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a href="#wedding-planners">Couples &amp; planners</a><a href="#wedding-guests">Wedding guests</a><a href="#faq">FAQ</a><a href="/en/airport-transfers-san-miguel-de-allende/">Airport transfers</a><a href="/bodas/" lang="es-MX">Español</a>
-    </nav>
-  </div>
-</div>
-<header class="header" id="siteHeader">
-  <div class="container header-inner">
-    <a class="logo" href="/en/" aria-label="BESTUR home"><img src="/Logo-Bestur.png" alt="" width="54"><span class="logo-copy"><span class="logo-title">BESTUR</span><span class="logo-sub">Private Transportation</span><span class="logo-slogan">for the pleasure of good travel</span></span></a>
-    <nav class="nav" aria-label="Main navigation"><div class="nav-links"><a href="#wedding-planners">Couples &amp; planners</a><a href="#wedding-guests">Wedding guests</a><a href="/en/airport-transfers-san-miguel-de-allende/">Airport transfers</a><a href="#faq">FAQ</a></div></nav>
-    <div class="header-actions"><div class="lang" aria-label="Language"><a href="/bodas/" lang="es-MX" hreflang="es-MX">ES</a><a class="active" href="/en/wedding-transportation-san-miguel-de-allende/" aria-current="page">EN</a></div><a class="btn-outline" href="#wedding-options">Get a quote</a><button class="burger" type="button" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">☰</button></div>
-  </div>
-</header>
-<main>
-<section class="hero">
-  <div class="container hero-grid">
-    <div><span class="kicker">Private transportation · San Miguel de Allende</span><h1>Wedding transportation <em>in San Miguel de Allende</em></h1><p class="hero-text">Give your guests a clear plan for getting from the airport to their hotel, to the venue, and back after the celebration.</p>
-      <div class="hero-actions"><a class="btn" href="#wedding-planners">Plan wedding transportation</a><a class="btn-outline" href="#wedding-guests">I'm a wedding guest</a></div>
-      <div class="hero-facts"><span class="fact-pill">Private transfers</span><span class="fact-pill">Hotel-to-venue shuttles</span><span class="fact-pill">Airport pickups</span></div>
-    </div>
-    <div class="glass hero-visual" aria-label="Wedding transportation in San Miguel de Allende">
-      <div class="photo-frame main"><img src="/assets/boda/wedding-en-hero.webp" alt="Wedding transportation for a couple in San Miguel de Allende" fetchpriority="high"><div class="hero-badge"><small>Destination weddings · San Miguel de Allende</small><strong>Private rides built around your wedding schedule.</strong></div></div>
-      <div class="photo-frame"><img src="/assets/boda/wedding-en-guests.webp" alt="Guests arriving for a wedding"></div>
-      <div class="photo-frame"><img src="/assets/boda/wedding-en-venue.webp" alt="Private wedding transportation at a venue"></div>
+  <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
+    <div class="container">
+      <nav class="mobile-nav" aria-label="Mobile menu">
+        <a href="#quote">Get a quote</a>
+        <a href="#services">Services</a>
+        <a href="#logistics">Logistics</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#process">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="/bodas/" lang="es-MX" hreflang="es-MX">Español</a>
+      </nav>
+      <div class="mobile-actions">
+        <a class="btn-wa" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende." target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+        <a class="btn-outline" href="/en/">Home</a>
+      </div>
     </div>
   </div>
-</section>
-<section class="section alt" id="wedding-options" aria-labelledby="options-title"><div class="container">
-  <div class="section-head"><span class="kicker">Get a quote</span><h2 class="title" id="options-title">Two ways to <em>arrange your ride</em></h2><p class="copy">Coordinate transportation for the whole wedding, or request your own private transfer.</p></div>
-  <div class="wedding-paths">
-    <article class="glass service-card" id="wedding-planners"><div class="service-body">
-      <span class="eyebrow">For couples &amp; planners</span><h3>Transportation for the wedding</h3>
-      <p>Share the date, venue, pickup points and estimated guest count so we can put together a quote.</p>
-      <ul class="wedding-card-list"><li>Hotel-to-venue shuttles and scheduled return rides</li><li>Airport transfers and group pickups for guests arriving together</li><li>Transportation for welcome dinners and brunches</li></ul>
-      <div class="wedding-contact"><a class="btn-wa" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende.%0AWedding%20date%3A%0AVenue%3A%0AHotel%20or%20pickup%20point(s)%3A%0AEstimated%20number%20of%20guests%3A%0AApproximate%20pickup%20and%20return%20times%3A%0AOther%20transfers%20needed%3A" data-wedding-contact="planner" target="_blank" rel="noopener">Group quote on WhatsApp</a><a class="btn-outline" href="mailto:otbestur@gmail.com?subject=Wedding%20transportation%20quote&amp;body=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende.%0AWedding%20date%3A%0AVenue%3A%0AHotel%20or%20pickup%20point(s)%3A%0AEstimated%20number%20of%20guests%3A%0AApproximate%20pickup%20and%20return%20times%3A%0AOther%20transfers%20needed%3A" data-wedding-contact="planner">Send an email</a></div>
-    </div></article>
-    <article class="glass service-card" id="wedding-guests"><div class="service-body">
-      <span class="eyebrow">For wedding guests</span><h3>Arrange your own private ride</h3>
-      <p>Travel with your family or friends. You can request your arrival and return in one message.</p>
-      <ul class="wedding-card-list"><li>Share your airport, flight details, lodging and luggage</li><li>If your planner gave you a booking link or code, use that link or include the code</li></ul>
-      <div class="wedding-contact"><a class="btn-wa" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99m%20attending%20a%20wedding%20and%20would%20like%20a%20private%20transfer%20quote.%0AWedding%20name%20or%20booking%20code%20(if%20provided)%3A%0AArrival%20date%20and%20airport%3A%0AAirline%2C%20flight%20number%20and%20arrival%20time%3A%0AHotel%20or%20address%3A%0APassengers%20and%20luggage%3A%0AReturn%20flight%20details%20(if%20needed)%3A" data-wedding-contact="guest" target="_blank" rel="noopener">Request my ride on WhatsApp</a><a class="btn-outline" href="mailto:otbestur@gmail.com?subject=Wedding%20guest%20transfer%20quote&amp;body=Hello%20BESTUR%2C%20I%E2%80%99m%20attending%20a%20wedding%20and%20would%20like%20a%20private%20transfer%20quote.%0AWedding%20name%20or%20booking%20code%20(if%20provided)%3A%0AArrival%20date%20and%20airport%3A%0AAirline%2C%20flight%20number%20and%20arrival%20time%3A%0AHotel%20or%20address%3A%0APassengers%20and%20luggage%3A%0AReturn%20flight%20details%20(if%20needed)%3A" data-wedding-contact="guest">Send an email</a></div>
-      <div class="service-note"><a href="/en/airport-transfers-san-miguel-de-allende/">See our airport transfer routes →</a></div>
-    </div></article>
-  </div>
-  <p class="wedding-note">Your ride is booked once BESTUR sends your confirmation and booking reference.</p>
-</div></section>
-<section class="section wedding-faq" id="faq"><div class="container">
-<div class="section-head"><span class="kicker">FAQ</span><h2 class="title">Before you <em>book</em></h2></div>
-<div class="faq-list"><details class="faq"><summary>Can guests reserve and pay separately?</summary><p>Yes. Guests can request their own private transfers. If you'd rather arrange shared rides for guests with similar arrival times, include that in your group quote request.</p></details>
-<details class="faq"><summary>Can you pick us up at the venue and take us back after the reception?</summary><p>Yes. Share your venue and reception schedule. We’ll confirm a pickup point and return times that work for your group and the vehicle’s access.</p></details>
-<details class="faq"><summary>How is a group quote priced?</summary><p>We quote your private transportation by vehicle and service based on the route, schedule, group size and luggage. It is not a per-person ticket.</p></details></div>
-</div></section>
-</main>
-<footer class="footer wedding-footer"><div class="container"><div class="footer-grid">
-<div><h4>BESTUR</h4><p>Private transportation from San Miguel de Allende.</p></div>
-<div><h4>Wedding rides</h4><p><a href="#wedding-planners">Couples &amp; planners</a></p><p><a href="#wedding-guests">Wedding guests</a></p></div>
-<div><h4>Explore BESTUR</h4><p><a href="/en/">Back to home</a></p><p><a href="/bodas/" lang="es-MX">Ver en español</a></p></div></div></div></footer>
-<script>(() => {
-  const route = location.origin + location.pathname;
-  let ref = 'WED-EN-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
-  const send = (event_name, event_detail) => {
-    const event_id = globalThis.crypto?.randomUUID?.() || ref + '-' + Date.now() + '-' + Math.random().toString(36).slice(2);
-    const payload = {timestamp:new Date().toISOString(),request_id:ref,page_code:'WED-EN',language:'en',event_name,event_detail,landing_page:route,event_id};
-    fetch('https://script.google.com/macros/s/AKfycbz8boFW8l_nk8BTPUHD9KDOK0FIoTQ99hAgZE5YW5PKoBO8P2OGqs-MGnwrl88NNE7N/exec',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({record_type:'event',payload})}).catch(()=>{});
-  };
-  document.addEventListener('click', e => {
-    const link = e.target.closest?.('a[data-wedding-contact]');
-    if (!link) return;
-    const key = link.dataset.weddingContact;
-    const channel = link.protocol === 'mailto:' ? 'email' : 'whatsapp';
-    send(channel === 'email' ? 'form_submit' : 'whatsapp_click','contact_click:' + channel + ':' + key);
-  });
-  send('page_view',document.title);
-})();
-(() => {
- const header=document.getElementById('siteHeader'), menu=document.getElementById('mobilePanel'), button=document.getElementById('burgerBtn');
- const set = open => {menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));menu.inert=!open;document.body.style.overflow=open?'hidden':'';button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close menu':'Open menu');};
- button.addEventListener('click',()=>set(button.getAttribute('aria-expanded')!=='true'));
- menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){set(false);button.focus();}});
- const scroll=()=>header.classList.toggle('scrolled',window.scrollY>20);
- window.addEventListener('scroll',scroll,{passive:true});scroll();
-})();
-</script>
-</body></html>
+
+  <header class="header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="/en/" aria-label="BESTUR Private Transportation">
+        <img src="/Logo-Bestur.png" alt="BESTUR logo" />
+        <span class="logo-copy">
+          <span class="logo-title">BESTUR</span>
+          <span class="logo-sub">Private Transportation</span>
+          <span class="logo-slogan">for the pleasure of good travel</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="#quote">Get a quote</a>
+          <a href="#services">Services</a>
+          <a href="#logistics">Logistics</a>
+          <a href="#fleet">Fleet</a>
+          <a href="#process">How it works</a>
+          <a href="/en/airport-transfers-san-miguel-de-allende/">Airports</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang" aria-label="Language">
+          <a href="/bodas/" lang="es-MX" hreflang="es-MX">ES</a>
+          <a class="active" href="/en/wedding-transportation-san-miguel-de-allende/" lang="en" hreflang="en" aria-current="page">EN</a>
+        </div>
+        <a class="btn-wa" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende." target="_blank" rel="noopener">WhatsApp</a>
+        <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">Private wedding transportation · San Miguel de Allende</span>
+          <h1>Your guests should remember the wedding, <em>not worry about the ride</em></h1>
+          <p class="hero-text">
+            BESTUR coordinates private transportation for destination weddings in San Miguel de Allende: <strong>rides for the couple and guests, between hotels, vacation rentals, churches, venues and airports</strong>. We plan routes, schedules and vehicles around your wedding day.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn" href="#quote">Request a quote</a>
+            <a class="btn-outline" href="#services">See wedding services</a>
+            <a class="btn-soft" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99m%20attending%20a%20wedding%20and%20would%20like%20a%20private%20transfer%20quote.%0AWedding%20name%20or%20booking%20code%20(if%20provided)%3A%0AArrival%20date%20and%20airport%3A%0AAirline%2C%20flight%20number%20and%20arrival%20time%3A%0AHotel%20or%20address%3A%0APassengers%20and%20luggage%3A%0AReturn%20flight%20details%20(if%20needed)%3A" target="_blank" rel="noopener">I'm a wedding guest</a>
+          </div>
+
+          <div class="hero-facts">
+            <span class="fact-pill">Private transportation</span>
+            <span class="fact-pill">Guest transportation</span>
+            <span class="fact-pill">Couples and families</span>
+            <span class="fact-pill">Airport arrivals</span>
+          </div>
+        </div>
+
+        <div class="glass hero-visual" aria-label="Wedding transportation photos">
+          <div class="photo-frame main">
+            <img src="/assets/boda/wedding-en-hero.webp" alt="A couple with private BESTUR transportation in San Miguel de Allende" fetchpriority="high" />
+            
+            <div class="hero-badge">
+              <small>Destination weddings · San Miguel de Allende</small>
+              <strong>Private rides built around your wedding schedule.</strong>
+            </div>
+          </div>
+
+          <div class="photo-frame">
+            <img src="/assets/boda/wedding-en-guests.webp" alt="Wedding guests arriving in San Miguel de Allende" loading="eager" />
+            
+          </div>
+
+          <div class="photo-frame">
+            <img src="/assets/boda/wedding-en-venue.webp" alt="Private wedding transportation at a venue in San Miguel de Allende" loading="eager" />
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-wrap" id="quote">
+      <div class="container">  
+        <div class="glass quick-card">
+          <div class="quick-intro">
+            <small>Quick quote</small>
+            <strong>What kind of transportation do you need?</strong>
+          </div>
+
+          <div class="field">
+            <label for="quickService">Service</label>
+            <select id="quickService">
+              <option value="Transportation for guests">Transportation for guests</option>
+              <option value="Transportation for the couple">Transportation for the couple</option>
+              <option value="Hotel / Airbnb to venue">Hotel / Airbnb to venue</option>
+              <option value="Airport transfers">Airport transfers</option>
+              <option value="Multiple wedding events">Multiple wedding events</option>
+              <option value="Full wedding transportation">Full wedding transportation</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quickPax">Estimated guests</label>
+            <input id="quickPax" type="number" min="1" placeholder="e.g. 40" />
+          </div>
+
+          <div class="quick-result">
+            <small>Transportation plan</small>
+            <strong id="quickResult">Enter your group size</strong>
+            <span id="quickNote">Wedding transportation is quoted for the services requested, not as a per-person ticket.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="essentials">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">What BESTUR coordinates</span>
+          <h2 class="title">Transportation that fits <em>your wedding plans</em></h2>
+          <p class="copy">
+            Whether you need one ride or several routes, we’ll help your guests know where to meet and keep the transportation schedule aligned with the couple and planner.
+          </p>
+        </div>
+
+        <div class="answer-grid">
+          <article class="answer-card">
+            <small>Couple</small>
+            <h3>Private transfers</h3>
+            <p>Discreet private rides between your hotel, ceremony, photo shoot, venue and other confirmed locations.</p>
+          </article>
+
+          <article class="answer-card">
+            <small>Guests</small>
+            <h3>Hotel ↔ venue</h3>
+            <p>Rides between hotels, vacation rentals, churches, venues and agreed meeting points, timed to your event.</p>
+          </article>
+
+          <article class="answer-card">
+            <small>Airports</small>
+            <h3>Arrivals and departures</h3>
+            <p>We can arrange private airport transfers for guests before and after the event.</p>
+          </article>
+
+          <article class="answer-card">
+            <small>Service scope</small>
+            <h3>Transportation only</h3>
+            <p>BESTUR provides transportation. We do not reserve hotels, vacation rentals or other lodging.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Wedding services</span>
+          <h2 class="title">One wedding, <em>different transportation needs</em></h2>
+          <p class="copy">
+            We quote based on the route, schedule, passenger count and waiting time.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-image">
+              <img src="/assets/boda/wedding-couple-transfer-bestur.png" alt="Private transportation for a wedding couple in San Miguel de Allende" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <span class="eyebrow">Transportation for the couple</span>
+              <h3>Private rides for the couple</h3>
+              <p>A private vehicle on an agreed schedule for your hotel, ceremony, photo shoot, venue or other confirmed location.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-image">
+              <img src="/assets/boda/wedding-hotel-venue-bestur.png" alt="Transportation for wedding guests in San Miguel de Allende" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <span class="eyebrow">Transportation for guests</span>
+              <h3>Make the ride easy for your guests</h3>
+              <p>We can arrange rides from hotels or vacation rentals to churches and venues, with return times scheduled in advance.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-image">
+              <img src="/assets/boda/wedding-airport-arrivals-bestur.png" alt="Airport transfers for wedding guests arriving in San Miguel de Allende" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <span class="eyebrow">Airport arrivals</span>
+              <h3>Start planning before the wedding day</h3>
+              <p>Private transfers for guests traveling through BJX, QRO or Mexico City can be included in your wedding transportation plan.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-image">
+              <img src="/assets/boda/wedding-hotel-venue-bestur.png" alt="Hotel-to-venue wedding transportation in San Miguel de Allende" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <span class="eyebrow">Hotel / Airbnb ↔ venue</span>
+              <h3>Clear pickup points and times</h3>
+              <p>Useful when guests are staying at several hotels or vacation rentals, or meeting at specific locations in San Miguel de Allende.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-image">
+              <img src="/assets/boda/wedding-plan-transportation-bestur..png" alt="Wedding planner coordinating transportation in San Miguel de Allende" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <span class="eyebrow">Wedding planner coordination</span>
+              <h3>A transportation plan that fits your planner’s schedule</h3>
+              <p>We can review schedules, meeting points, route order and vehicle needs with your planner or event contact.</p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-image">
+              <img src="/assets/boda/wedding-weekend-bestur.png" alt="Wedding weekend transportation in San Miguel de Allende" loading="lazy" />
+            </div>
+            <div class="service-body">
+              <span class="eyebrow">Wedding weekend</span>
+              <h3>Welcome dinner, brunch and more</h3>
+              <p>We can also quote transportation for other wedding events, private dinners, wineries or confirmed activities.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="logistics">
+      <div class="container split">
+        <div class="glass large-photo">
+          <div class="photo-frame">
+            <img src="/assets/boda/wedding-logistics-bestur.png" alt="Wedding transportation logistics for guests in San Miguel de Allende" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="glass content-panel">
+          <span class="kicker">Guest transportation logistics</span>
+          <h2>The right vehicle matters. So does the timing.</h2>
+          <p>
+            A wedding may involve several hotels and venues, staggered departures, late returns and guests who are new to San Miguel de Allende.
+          </p>
+
+          <ul class="check-list">
+            <li><strong>Pickup points:</strong> hotels, vacation rentals, private homes or agreed meeting points.</li>
+            <li><strong>Event locations:</strong> churches, ceremony and reception venues, photo locations and confirmed activities.</li>
+            <li><strong>Departure times:</strong> one departure or several staggered rides based on your event schedule.</li>
+            <li><strong>Return rides:</strong> one return, several departure windows or a specific time agreed in advance.</li>
+            <li><strong>Vehicle mix:</strong> one or more vehicles based on how your passengers are grouped.</li>
+            <li><strong>Airport transfers:</strong> planned around passenger count, luggage, flight details and route.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="fleet">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Vehicle planning</span>
+          <h2 class="title">Vehicle options for <em>weddings</em></h2>
+          <p class="copy">
+            These capacities are a guide for wedding rides without luggage. Airport transfers with luggage use more conservative limits.
+          </p>
+        </div>
+
+        <div class="fleet-grid">
+          <article class="fleet-card">
+            <small>Sedan</small>
+            <h3>1–2 passengers</h3>
+            <p>For a couple or a very small private transfer without luggage.</p>
+            <div class="fleet-cap">Wedding rides · no luggage</div>
+          </article>
+
+          <article class="fleet-card">
+            <small>Suburban</small>
+            <h3>3–6 passengers</h3>
+            <p>A private SUV for the couple, families or small groups.</p>
+            <div class="fleet-cap">Wedding rides · no luggage</div>
+          </article>
+
+          <article class="fleet-card">
+            <small>Hiace / Transit</small>
+            <h3>7–14 passengers</h3>
+            <p>For guest groups, hotel-to-venue rides and scheduled shuttles.</p>
+            <div class="fleet-cap">Wedding rides · no luggage</div>
+          </article>
+
+          <article class="fleet-card">
+            <small>Crafter</small>
+            <h3>15–20 passengers</h3>
+            <p>A larger option for wedding guests traveling without luggage.</p>
+            <div class="fleet-cap">Wedding rides · no luggage</div>
+          </article>
+        </div>
+
+        <div class="form-tip" style="margin-top:16px">
+          Airport arrivals are different: luggage changes the practical capacity of the vehicle. BESTUR reviews passenger count and luggage before confirming a vehicle.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2 class="title">From your wedding details to <em>a confirmed transportation plan</em></h2>
+          <p class="copy">Your request starts the process. It does not confirm a booking.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <b>1</b>
+            <h3>Share your wedding details</h3>
+            <p>Tell us the date, venue, accommodations, estimated passenger count, times and rides you need.</p>
+          </article>
+
+          <article class="process-card">
+            <b>2</b>
+            <h3>BESTUR reviews your itinerary</h3>
+            <p>We review routes, passenger groups, schedules, vehicles and availability.</p>
+          </article>
+
+          <article class="process-card">
+            <b>3</b>
+            <h3>Receive your quote</h3>
+            <p>Your quote reflects the services you need rather than a flat price per guest.</p>
+          </article>
+
+          <article class="process-card">
+            <b>4</b>
+            <h3>BESTUR sends the final confirmation</h3>
+            <p>Your booking is confirmed once BESTUR sends your confirmation and service details.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="full-quote">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Wedding transportation quote</span>
+          <h2 class="title">Tell us <em>where you need to go and when</em></h2>
+          <p class="copy">
+            You don’t need to know how many vehicles you’ll need. Share your wedding details and BESTUR will help plan the right setup.
+          </p>
+        </div>
+
+        <div class="quote-grid">
+          <aside class="glass quote-intro">
+            <h2>What to include in your request</h2>
+            <p>
+              A more complete itinerary helps us plan routes, vehicles and pickup times before the event.
+            </p>
+
+            <ul class="quote-list">
+              <li><strong>Wedding date</strong>Your service date or the dates of your wedding weekend.</li>
+              <li><strong>Venue and accommodations</strong>Church, venue, hotels, vacation rentals or meeting points.</li>
+              <li><strong>Estimated guests</strong>An estimate of passengers for each ride.</li>
+              <li><strong>Schedule</strong>Ceremony, reception, pickup and return times.</li>
+              <li><strong>Airport arrivals</strong>Indicate whether luggage and airport transfers are part of your request.</li>
+            </ul>
+          </aside>
+
+          <div class="glass quote-panel">
+            <h3>Wedding transportation request</h3>
+            <p>Use this form to prepare your request, then send it to BESTUR by WhatsApp or email.</p>
+
+            <form class="quote-form" id="weddingForm" onsubmit="return false;">
+              <div class="quote-row">
+                <div class="field">
+                  <label for="qName">Full name *</label>
+                  <input id="qName" type="text" autocomplete="name" placeholder="e.g. Susan Stuart" />
+                </div>
+                <div class="field">
+                  <label for="qPhone">Phone / WhatsApp *</label>
+                  <input id="qPhone" type="tel" autocomplete="tel" placeholder="+1 / +52 ..." />
+                </div>
+              </div>
+
+              <div class="quote-row">
+                <div class="field">
+                  <label for="qEmail">Email *</label>
+                  <input id="qEmail" type="email" autocomplete="email" placeholder="guest@email.com" />
+                </div>
+                <div class="field">
+                  <label for="qDate">Wedding date *</label>
+                  <input id="qDate" type="date" />
+                </div>
+              </div>
+
+              <div class="quote-row">
+                <div class="field">
+                  <label for="qService">Main service *</label>
+                  <select id="qService">
+                    <option value="Transportation for guests">Transportation for guests</option>
+                    <option value="Transportation for the couple">Transportation for the couple</option>
+                    <option value="Hotel / Airbnb to venue">Hotel / Airbnb to venue</option>
+                    <option value="Venue to accommodations">Venue to accommodations</option>
+                    <option value="Airport transfers">Airport transfers</option>
+                    <option value="Multiple wedding events">Multiple wedding events</option>
+                    <option value="Full wedding transportation">Full wedding transportation</option>
+                    <option value="I need help planning">I need help planning</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qPasajeros">Estimated passengers *</label>
+                  <input id="qPasajeros" type="number" min="1" placeholder="e.g. 60" />
+                </div>
+              </div>
+
+              <div class="quote-row">
+                <div class="field">
+                  <label for="qVenue">Ceremony / venue</label>
+                  <input id="qVenue" type="text" placeholder="Venue, church or event location" />
+                </div>
+                <div class="field">
+                  <label for="qHotel">Hotel / Airbnb / main pickup point</label>
+                  <input id="qHotel" type="text" placeholder="Main accommodation or meeting point" />
+                </div>
+              </div>
+
+              <div class="quote-row">
+                <div class="field">
+                  <label for="qStart">Service start time</label>
+                  <input id="qStart" type="time" />
+                </div>
+                <div class="field">
+                  <label for="qEnd">Estimated return / end time</label>
+                  <input id="qEnd" type="time" />
+                </div>
+              </div>
+
+              <div class="quote-row">
+                <div class="field">
+                  <label for="qAirport">Airport transfers?</label>
+                  <select id="qAirport">
+                    <option value="No">No</option>
+                    <option value="Yes – BJX">Yes – BJX</option>
+                    <option value="Yes – QRO">Yes – QRO</option>
+                    <option value="Yes – Mexico City">Yes – Mexico City</option>
+                    <option value="Multiple airports / routes">Multiple airports / routes</option>
+                    <option value="To be determined">To be determined</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qLuggage">Will you have luggage?</label>
+                  <select id="qLuggage">
+                    <option value="No luggage">No luggage</option>
+                    <option value="Airport luggage">Airport luggage</option>
+                    <option value="Mixed / to be determined">Mixed / to be determined</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="quote-row">
+                <div class="field">
+                  <label for="qPlanner">Do you have a wedding planner?</label>
+                  <select id="qPlanner">
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                    <option value="To be determined">To be determined</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qPlannerContact">Planner name / contact</label>
+                  <input id="qPlannerContact" type="text" placeholder="Name, phone or email" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="qNotes">Additional details</label>
+                <textarea id="qNotes" rows="5" placeholder="Additional hotels, pickup points, ceremony and return times, flights, accessibility or other details."></textarea>
+              </div>
+
+              <div class="form-tip">
+                BESTUR does not reserve lodging. We coordinate rides between the accommodations and event locations you provide.
+              </div>
+
+              <div class="summary-grid">
+                <div class="summary-box">
+                  <small>Transportation plan</small>
+                  <strong id="sumLevel">To be determined</strong>
+                </div>
+                <div class="summary-box">
+                  <small>Suggested vehicle</small>
+                  <strong id="sumVehicle">To be determined</strong>
+                </div>
+                <div class="summary-box">
+                  <small>Passengers</small>
+                  <strong id="sumPasajeros">To be determined</strong>
+                </div>
+                <div class="summary-box">
+                  <small>Airport / luggage</small>
+                  <strong id="sumAirport">No</strong>
+                </div>
+              </div>
+
+              <div class="folio">
+                <small>Request reference</small>
+                <strong id="requestId">Automatically generated</strong>
+              </div>
+
+              <div class="field">
+                <label>Preview</label>
+                <div class="preview" id="preview">Fill out the form to prepare your request.</div>
+              </div>
+
+              <div class="quote-actions">
+                <button class="btn-wa" id="sendWhatsapp" type="button">Continue in WhatsApp</button>
+                <button class="btn" id="sendEmail" type="button">Continue by email</button>
+                <button class="btn-outline" id="copyRequest" type="button">Copy request</button>
+              </div>
+
+              <p class="quote-note">
+                A request or quote does not confirm a booking. BESTUR will confirm your service and send the final details after reviewing your dates, routes and vehicle needs.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Frequently asked questions</span>
+          <h2 class="title">Wedding transportation <em>without last-minute surprises</em></h2>
+          <p class="copy">Quick answers for couples, guests and wedding planners.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Does BESTUR offer wedding transportation in San Miguel de Allende?</summary>
+            <p>Yes. BESTUR coordinates private rides for the couple and guests, including hotels, vacation rentals, churches, venues, airports and other confirmed event locations.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Can you take guests between hotels and venues?</summary>
+            <p>Yes. We can arrange rides between hotels, vacation rentals, private homes, churches, venues and agreed meeting points based on your schedule and passenger groups.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Can you arrange several departure and return times?</summary>
+            <p>Yes. We can schedule separate departures and returns around your wedding plans.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Can BESTUR work directly with our wedding planner?</summary>
+            <p>Yes. We can coordinate routes, pickup points and schedules with your planner or designated event contact.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Does BESTUR book hotels or lodging?</summary>
+            <p>No. We provide transportation between accommodations and event locations, but we do not book lodging.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Can you arrange airport transfers for guests?</summary>
+            <p>Yes. We can coordinate rides for guests traveling through BJX, QRO, Mexico City or other confirmed routes. We review passenger count, luggage and flight details before assigning a vehicle.</p>
+          </details>
+
+          <details class="faq">
+            <summary>How is wedding transportation priced?</summary>
+            <p>Quotes are based on your routes, schedule, vehicles, waiting time and number of rides. We do not sell per-person tickets.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Can we arrange rides for a welcome dinner or brunch?</summary>
+            <p>Yes. We can quote rides for welcome dinners, brunches, wineries and other private activities separately or as part of your wedding plan.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Does sending the form confirm my booking?</summary>
+            <p>No. The form prepares a request. Your service is confirmed once BESTUR sends the final confirmation and service details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="related">
+      <div class="container">
+        <div class="glass content-panel" style="display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;">
+          <div>
+            <span class="kicker">Related services</span>
+            <h2 style="font-family:'Cormorant Garamond',serif;font-size:42px;line-height:.96;margin-bottom:12px;">Are your guests arriving early or arranging their return trips?</h2>
+            <p class="copy" style="font-size:13px;">
+              BESTUR also arranges private airport transfers and tours from San Miguel de Allende.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+            <a class="btn" href="/en/airport-transfers-san-miguel-de-allende/">Airport transfers</a>
+            <a class="btn-outline" href="/en/san-miguel-de-allende-private-tours/">Private tours</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>BESTUR</h4>
+          <p>
+            Private transportation and tours based in San Miguel de Allende. Airport transfers, weddings, wineries and group transportation.
+          </p>
+          <div class="footer-socials">
+            <a class="btn-soft" href="https://www.facebook.com/profile.php?id=100042187006901" target="_blank" rel="noopener">Facebook</a>
+            <a class="btn-soft" href="https://www.instagram.com/operadoraturisticabestur/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Weddings</h4>
+          <p>
+            <a href="#services">Services</a><br>
+            <a href="#logistics">Logistics</a><br>
+            <a href="#fleet">Fleet</a><br>
+            <a href="#full-quote">Request a quote</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>More services</h4>
+          <p>
+            <a href="/en/airport-transfers-san-miguel-de-allende/">Airport transfers</a><br>
+            <a href="/en/san-miguel-de-allende-private-tours/">Private tours</a><br>
+            <a href="/vinedos/">Vineyards</a><br>
+            <a href="/en/">Home</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <p>
+            <a href="tel:+524151035353">+52 415 103 5353</a><br>
+            <a href="tel:+524151212540">+52 415 121 2540</a><br>
+            Carlos del Castillo 6, Guadalupe<br>
+            San Miguel de Allende, Gto. 37710
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="currentYear"></span> Operadora Turística BESTUR. All rights reserved.</p>
+        <p>for the pleasure of good travel</p>
+      </div>
+    </div>
+  </footer>
+
+  <a
+    class="float-wa"
+    href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende."
+    target="_blank"
+    rel="noopener"
+    aria-label="Get a wedding transportation quote on WhatsApp"
+  >
+    <span class="float-wa-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M20.52 3.48A11.78 11.78 0 0 0 12.09 0C5.57 0 .27 5.3.27 11.82c0 2.08.54 4.11 1.57 5.89L.17 23.82l6.25-1.64a11.75 11.75 0 0 0 5.66 1.44h.01c6.51 0 11.81-5.3 11.81-11.82 0-3.15-1.23-6.11-3.38-8.32ZM12.09 21.63h-.01a9.77 9.77 0 0 1-4.98-1.36l-.36-.21-3.71.97.99-3.62-.23-.37a9.8 9.8 0 1 1 8.3 4.59Zm5.38-7.35c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.08-.13-.27-.2-.57-.35Z"/>
+      </svg>
+    </span>
+    <span class="float-wa-copy">
+      <small>WEDDINGS</small>
+      <strong>Get a quote on WhatsApp</strong>
+    </span>
+  </a>
+
+  <script>
+    (function(){
+      const $ = id => document.getElementById(id);
+      const body = document.body;
+      const header = $('siteHeader');
+      const panel = $('mobilePanel');
+      const burger = $('burgerBtn');
+
+      $('currentYear').textContent = new Date().getFullYear();
+
+      function toggleMenu(force){
+        const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+        panel.classList.toggle('open', open);
+        panel.setAttribute('aria-hidden', String(!open));
+        burger.setAttribute('aria-expanded', String(open));
+        body.style.overflow = open ? 'hidden' : '';
+      }
+      burger.addEventListener('click', () => toggleMenu());
+      panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+      window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 12));
+
+      document.querySelectorAll('.photo-frame img').forEach(img => {
+        const frame = img.closest('.photo-frame');
+        const loaded = () => frame.classList.add('loaded');
+        const failed = () => {
+          frame.classList.remove('loaded');
+          img.style.display = 'none';
+        };
+        if(img.complete && img.naturalWidth > 0) loaded();
+        img.addEventListener('load', loaded);
+        img.addEventListener('error', failed);
+      });
+
+      window.dataLayer = window.dataLayer || [];
+      function track(event,data){
+        window.dataLayer.push(Object.assign({event:event},data || {}));
+      }
+
+      function planningLevel(pax){
+        const n = Number(pax || 0);
+        if(!n) return 'To be determined';
+        if(n <= 6) return 'Simple private transfer';
+        if(n <= 20) return 'Group transportation';
+        if(n <= 60) return 'Guest transportation plan';
+        return 'Custom event transportation';
+      }
+
+      function vehicleReference(pax, luggage){
+        const n = Number(pax || 0);
+        if(!n) return 'To be determined';
+
+        const luggageMode = luggage === 'Airport luggage';
+
+        if(luggageMode){
+          if(n <= 2) return 'Sedan';
+          if(n <= 6) return 'Suburban';
+          if(n <= 10) return 'Hiace / Transit';
+          if(n <= 16) return 'Crafter';
+          return 'Multiple vehicles / custom plan';
+        }
+
+        if(n <= 2) return 'Sedan';
+        if(n <= 6) return 'Suburban';
+        if(n <= 14) return 'Hiace / Transit';
+        if(n <= 20) return 'Crafter';
+        return 'Multiple vehicles / custom plan';
+      }
+
+      const quickService = $('quickService');
+      const quickPax = $('quickPax');
+
+      function quickUpdate(){
+        const pax = Number(quickPax.value || 0);
+        if(!pax){
+          $('quickResult').textContent = 'Enter your group size';
+          $('quickNote').textContent = 'Wedding transportation is quoted for the services requested, not as a per-person ticket.';
+          return;
+        }
+        $('quickResult').textContent = planningLevel(pax);
+        $('quickNote').textContent =
+          pax > 20
+            ? 'This group may need multiple vehicles or a custom transportation plan.'
+            : vehicleReference(pax,'No luggage') + ' is a suggested vehicle for one ride without luggage.';
+      }
+      quickPax.addEventListener('input',quickUpdate);
+      quickService.addEventListener('change',quickUpdate);
+
+      function getSourceInfo(){
+        const params = new URLSearchParams(window.location.search);
+        const current = {
+          utm_source: params.get('utm_source') || '',
+          utm_medium: params.get('utm_medium') || '',
+          utm_campaign: params.get('utm_campaign') || '',
+          gclid: params.get('gclid') || '',
+          referrer: document.referrer || '',
+          landing_page: window.location.href
+        };
+
+        let saved = {};
+        try{ saved = JSON.parse(localStorage.getItem('bestur_attribution') || '{}'); }catch(e){}
+
+        const tracked = current.utm_source || current.utm_medium || current.utm_campaign || current.gclid;
+        if(tracked || !saved.landing_page){
+          try { localStorage.setItem('bestur_attribution', JSON.stringify(current)); } catch(e) {}
+          return current;
+        }
+        return saved;
+      }
+
+      function sourceCode(data){
+        const source = String(data.utm_source || '').toLowerCase();
+        const medium = String(data.utm_medium || '').toLowerCase();
+        const ref = String(data.referrer || '').toLowerCase();
+
+        if(data.gclid || (source.includes('google') && ['cpc','ppc','paid','paidsearch'].some(v => medium.includes(v)))) return 'GAD';
+        if(source.includes('google') || ref.includes('google.')) return 'GOR';
+        if(source.includes('instagram') || ref.includes('instagram.')) return 'IG';
+        if(source.includes('facebook') || source === 'fb' || ref.includes('facebook.')) return 'FB';
+        if(source.includes('chatgpt') || source.includes('openai') || ref.includes('chatgpt.') || ref.includes('openai.')) return 'AI';
+        if(source) return 'UTM';
+        if(!ref) return 'DIR';
+        return 'REF';
+      }
+
+      function campaignCode(data){
+        return String(data.utm_campaign || '')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+          .replace(/[^a-zA-Z0-9]/g,'').toUpperCase().slice(0,8);
+      }
+
+      function makeRequestId(){
+        const data = getSourceInfo();
+        const now = new Date();
+        const yy = String(now.getFullYear()).slice(-2);
+        const mo = String(now.getMonth()+1).padStart(2,'0');
+        const dd = String(now.getDate()).padStart(2,'0');
+        const hh = String(now.getHours()).padStart(2,'0');
+        const mi = String(now.getMinutes()).padStart(2,'0');
+        const rnd = Math.random().toString(36).slice(2,6).toUpperCase();
+        const camp = campaignCode(data);
+        return ['WED-EN',sourceCode(data),...(camp?[camp]:[]),yy+mo+dd,hh+mi,rnd].join('-');
+      }
+
+      const requestId = makeRequestId();
+      $('requestId').textContent = requestId;
+
+      function logContact(channel, entry) {
+        const event_id = globalThis.crypto?.randomUUID?.() || requestId+'-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+        const payload = {timestamp:new Date().toISOString(),request_id:requestId,page_code:'WED-EN',language:'en',event_name:channel==='email'?'form_submit':'whatsapp_click',event_detail:'contact_click:'+channel+':'+entry,landing_page:location.origin+location.pathname,event_id};
+        fetch('https://script.google.com/macros/s/AKfycbz8boFW8l_nk8BTPUHD9KDOK0FIoTQ99hAgZE5YW5PKoBO8P2OGqs-MGnwrl88NNE7N/exec',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({record_type:'event',payload})}).catch(()=>{});
+      }
+      document.addEventListener('click', e=>{
+        const a=e.target.closest?.('a[href]');
+        if(a?.hostname==='wa.me') logContact('whatsapp', a.textContent.trim().includes("wedding guest") ? 'guest' : 'page');
+        else if(a?.protocol==='mailto:') logContact('email','page');
+      });
+
+      function val(id){ return String($(id).value || '').trim(); }
+
+      function formatDate(value){
+        if(!value) return 'To be determined';
+        const [y,m,d] = value.split('-');
+        return y && m && d ? m + '/' + d + '/' + y : value;
+      }
+
+      function to12h(value){
+        if(!value) return 'To be determined';
+        let [h,m] = value.split(':');
+        h = Number(h);
+        const ap = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return String(h).padStart(2,'0') + ':' + (m || '00') + ' ' + ap;
+      }
+
+      let formStarted = false;
+
+      function buildRequest(){
+        const pax = Number(val('qPasajeros') || 0);
+        const luggage = val('qLuggage') || 'No luggage';
+        const level = planningLevel(pax);
+        const vehicle = vehicleReference(pax,luggage);
+
+        $('sumLevel').textContent = level;
+        $('sumVehicle').textContent = vehicle;
+        $('sumPasajeros').textContent = pax || 'To be determined';
+        $('sumAirport').textContent = (val('qAirport') || 'No') + ' · ' + luggage;
+
+        const message = [
+          '💍 BESTUR · Wedding transportation request',
+          '',
+          '🧾 Request reference: ' + requestId,
+          '👤 Name: ' + (val('qName') || 'To be determined'),
+          '📱 Phone / WhatsApp: ' + (val('qPhone') || 'To be determined'),
+          '📧 Email: ' + (val('qEmail') || 'To be determined'),
+          '📅 Wedding date: ' + formatDate(val('qDate')),
+          '',
+          '🎯 Main service: ' + (val('qService') || 'To be determined'),
+          '👥 Estimated passengers: ' + (pax || 'To be determined'),
+          '📊 Transportation plan: ' + level,
+          '🚐 Suggested vehicle: ' + vehicle,
+          '',
+          '📍 Ceremony / venue: ' + (val('qVenue') || 'To be determined'),
+          '🏨 Hotel / Airbnb / main pickup point: ' + (val('qHotel') || 'To be determined'),
+          '🕒 Service start time: ' + to12h(val('qStart')),
+          '🌙 Estimated return / end time: ' + to12h(val('qEnd')),
+          '',
+          '✈️ Airport transfers: ' + (val('qAirport') || 'No'),
+          '🧳 Luggage: ' + luggage,
+          '🤝 Wedding planner: ' + (val('qPlanner') || 'To be determined'),
+          '👤 Planner contact: ' + (val('qPlannerContact') || 'Not provided'),
+          '',
+          '📝 Additional details: ' + (val('qNotes') || 'No additional notes'),
+          '',
+          'This request does not confirm the service. I’ll wait for BESTUR’s final confirmation.'
+        ].join('\n');
+
+        $('preview').textContent = message;
+        return message;
+      }
+
+      const formIds = [
+        'qName','qPhone','qEmail','qDate','qService','qPasajeros','qVenue','qHotel',
+        'qStart','qEnd','qAirport','qLuggage','qPlanner','qPlannerContact','qNotes'
+      ];
+
+      formIds.forEach(id => {
+        const el = $(id);
+        ['input','change'].forEach(evt => el.addEventListener(evt, () => {
+          if(!formStarted){
+            formStarted = true;
+            track('quote_form_start',{page:'wedding-en'});
+          }
+          buildRequest();
+        }));
+      });
+
+      function validate(){
+        const required = [
+          ['qName','full name'],
+          ['qPhone','phone / WhatsApp'],
+          ['qEmail','email'],
+          ['qDate','wedding date'],
+          ['qService','main service'],
+          ['qPasajeros','estimated passengers']
+        ];
+
+        for(const [id,label] of required){
+          if(!val(id)){
+            alert('Please complete: ' + label + '.');
+            $(id).focus();
+            return false;
+          }
+        }
+        return true;
+      }
+
+      $('sendWhatsapp').addEventListener('click', () => {
+        const message = buildRequest();
+        if(!validate()) return;
+        track('quote_form_submit',{page:'wedding-en',channel:'whatsapp'});
+        track('whatsapp_click',{page:'wedding-en'});
+        logContact('whatsapp','form');
+        window.open('https://wa.me/524151035353?text=' + encodeURIComponent(message),'_blank');
+      });
+
+      $('sendEmail').addEventListener('click', () => {
+        const message = buildRequest();
+        if(!validate()) return;
+        track('quote_form_submit',{page:'wedding-en',channel:'email'});
+        logContact('email','form');
+        const subject = encodeURIComponent('Wedding transportation request | BESTUR');
+        const bodyText = encodeURIComponent(message);
+        window.location.href = 'mailto:otbestur@gmail.com?subject=' + subject + '&body=' + bodyText;
+      });
+
+      $('copyRequest').addEventListener('click', async () => {
+        const message = buildRequest();
+        if(!validate()) return;
+        try{
+          await navigator.clipboard.writeText(message);
+          alert('Request copied to your clipboard.');
+        }catch(e){
+          alert('Could not copy automatically. You can copy the request from the preview.');
+        }
+      });
+
+      const now = new Date();
+      const minDate = now.getFullYear() + '-' +
+        String(now.getMonth()+1).padStart(2,'0') + '-' +
+        String(now.getDate()).padStart(2,'0');
+      $('qDate').min = minDate;
+
+      quickUpdate();
+      buildRequest();
+    })();
+  </script>
+</body>
+</html>
