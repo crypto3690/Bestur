@@ -906,7 +906,7 @@
 
             <div class="route-price">
               <small>Direct rate from</small>
-              <strong>$1,995 MXN</strong>
+              <strong>$1,995 MXN · US$117</strong>
               <span>Sedan · cash or bank transfer</span>
             </div>
 
@@ -931,7 +931,7 @@
 
             <div class="route-price">
               <small>Direct rate from</small>
-              <strong>$1,995 MXN</strong>
+              <strong>$1,995 MXN · US$117</strong>
               <span>Sedan · cash or bank transfer</span>
             </div>
 
@@ -956,7 +956,7 @@
 
             <div class="route-price">
               <small>Direct rate from</small>
-              <strong>$5,250 MXN</strong>
+              <strong>$5,500 MXN · US$324</strong>
               <span>Sedan · cash or bank transfer</span>
             </div>
 
@@ -981,7 +981,7 @@
 
             <div class="route-price">
               <small>Direct rate from</small>
-              <strong>$5,250 MXN</strong>
+              <strong>$5,500 MXN · US$324</strong>
               <span>Sedan · cash or bank transfer</span>
             </div>
 
@@ -1373,13 +1373,7 @@ window.besturAirportPoint=(function(c){
         return el ? String(el.value||'').trim() : '';
       }
 
-      function mxn(n){
-        return new Intl.NumberFormat('es-MX',{
-          style:'currency',
-          currency:'MXN',
-          maximumFractionDigits:0
-        }).format(n);
-      }
+      function mxn(n){return (n=>{const m=Math.round(n*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(n);}
 
       function formatDate(v){
         if(!v) return 'To be defined';
@@ -1408,12 +1402,13 @@ window.besturAirportPoint=(function(c){
       }
 
       const prices={
-        BJX:{sedan:1995,suburban:2835,van:3150,crafter:3675,buffer:210,label:'BJX'},
-        QRO:{sedan:1995,suburban:2835,van:3675,crafter:5250,buffer:210,label:'QRO'},
-        AICM:{sedan:5250,suburban:7350,van:8400,crafter:9975,buffer:420,label:'AICM'},
-        AIFA:{sedan:5250,suburban:7350,van:8400,crafter:9975,buffer:420,label:'AIFA'}
+        BJX:{sedan:1995, suburban:2940, van:3675, crafter:5250,buffer:210,label:'BJX'},
+        QRO:{sedan:1995, suburban:2940, van:3675, crafter:5250,buffer:210,label:'QRO'},
+        AICM:{sedan:5500, suburban:7500, van:8400, crafter:9975,buffer:420,label:'AICM'},
+        AIFA:{sedan:5500, suburban:7500, van:8400, crafter:9975,buffer:420,label:'AIFA'}
       };
 
+      function peakSupplement(date,pax){return (date>='2026-12-20'&&date<='2027-01-06')&&Number(pax)>2?500:0;}
       function vehicle(passengers,airport){
         const n=Number(passengers||0);
         if(!n||!airport||!prices[airport]) return {label:'To be defined',cash:0};
@@ -1515,9 +1510,9 @@ window.besturAirportPoint=(function(c){
       function buildMessage(){
         const airport=val('airport');
         const direction=val('direction');
-        const v=vehicle(val('passengers'),airport);
+        const v=vehicle(val('passengers'),airport); if (v.cash) v.cash+=peakSupplement(val('date'),val('passengers'));
         const cash=besturAirportPoint.needsReview()?0:v.cash; const pointSchedule=besturAirportPoint.isDeparture()&&besturAirportPoint.needsReview()?"Confirm based on location":scheduleText();
-        const card=cash ? Math.round(cash*1.16) : 0;
+        const card=cash ? Math.round(cash*116)/100 : 0;
 
         document.getElementById('sumRoute').textContent=routeText();
         document.getElementById('sumVehicle').textContent=v.label;

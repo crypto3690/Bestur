@@ -781,7 +781,7 @@
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "MXN",
-        "lowPrice": "3045",
+        "lowPrice": "3150",
         "highPrice": "6930",
         "offerCount": "4"
       }
@@ -927,7 +927,7 @@
             <span class="fact-pill">6 hrs aprox.</span>
             <span class="fact-pill">Salida sugerida · 9:00 AM</span>
             <span class="fact-pill">1–20 pasajeros sin equipaje</span>
-            <span class="fact-pill">Desde $3,045 MXN</span>
+            <span class="fact-pill">Desde $3,150 MXN · US$185</span>
           </div>
         </div>
 
@@ -1102,32 +1102,32 @@
             <small>Sedán</small>
             <h3>1–2 pasajeros</h3>
             <div class="capacity">Servicio privado</div>
-            <strong class="cash">$3,045 MXN</strong>
-            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $3,532 MXN.</span>
+            <strong class="cash">$3,150 MXN · US$185</strong>
+            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $3,654 MXN · US$215.</span>
           </article>
 
           <article class="price-card">
             <small>Suburban</small>
             <h3>3–6 pasajeros</h3>
             <div class="capacity">Servicio privado</div>
-            <strong class="cash">$4,043 MXN</strong>
-            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $4,689 MXN.</span>
+            <strong class="cash">$4,095 MXN · US$241</strong>
+            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $4,750.20 MXN · US$279.</span>
           </article>
 
           <article class="price-card">
             <small>Hiace / Transit</small>
             <h3>7–14 pasajeros</h3>
             <div class="capacity">Servicio privado</div>
-            <strong class="cash">$5,355 MXN</strong>
-            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $6,212 MXN.</span>
+            <strong class="cash">$5,355 MXN · US$315</strong>
+            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $6,211.80 MXN · US$365.</span>
           </article>
 
           <article class="price-card">
             <small>Crafter</small>
             <h3>15–20 pasajeros</h3>
             <div class="capacity">Servicio privado · sin equipaje</div>
-            <strong class="cash">$6,930 MXN</strong>
-            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $8,039 MXN.</span>
+            <strong class="cash">$6,930 MXN · US$408</strong>
+            <span class="tax">Efectivo / transferencia. Tarjeta / factura: $8,038.80 MXN · US$473.</span>
           </article>
         </div>
 
@@ -1619,14 +1619,14 @@
       }
 
       const RATES = [
-        {max:2, vehicle:'Sedán', capacity:'1–2 pasajeros', price:3045},
-        {max:6, vehicle:'Suburban', capacity:'3–6 pasajeros', price:4042.5},
+        {max:2, vehicle:'Sedán', capacity:'1–2 pasajeros', price:3150},
+        {max:6, vehicle:'Suburban', capacity:'3–6 pasajeros', price:4095},
         {max:14, vehicle:'Hiace / Transit', capacity:'7–14 pasajeros', price:5355},
         {max:20, vehicle:'Crafter', capacity:'15–20 pasajeros', price:6930}
       ];
 
       function money(n){
-        return n ? '$' + Math.round(n).toLocaleString('es-MX') + ' MXN' : 'Cotización especial';
+        return n ? (n=>{const m=Math.round((n+1e-8)*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(n) : 'Cotización especial';
       }
 
       function rateFor(pax){

@@ -2632,10 +2632,10 @@ window.besturAirportPoint=(function(c){
       const airportTip = document.getElementById('airportTip');
 
       const airportPrices = {
-        BJX: { cash: { suv:1995, suburban:2835, van:3150, crafter:3675 }, buffer: 210 },
-        QRO: { cash: { suv:1995, suburban:2835, van:3675, crafter:5250 }, buffer: 210 },
-        CDMX:{ cash: { suv:5250, suburban:7350, van:8400, crafter:9975 }, buffer: 420 },
-        AIFA:{ cash: { suv:5250, suburban:7350, van:8400, crafter:9975 }, buffer: 420 }
+        BJX: { cash: { suv:1995, suburban:2940, van:3675, crafter:5250 }, buffer: 210 },
+        QRO: { cash: { suv:1995, suburban:2940, van:3675, crafter:5250 }, buffer: 210 },
+        CDMX:{ cash: { suv:5500, suburban:7500, van:8400, crafter:9975 }, buffer: 420 },
+        AIFA:{ cash: { suv:5500, suburban:7500, van:8400, crafter:9975 }, buffer: 420 }
       };
 
       function getVal(id){
@@ -2779,9 +2779,7 @@ window.besturAirportPoint=(function(c){
         return {label:'Cotización especial para grupo', key:''};
       }
 
-      function mxn(value){
-        return value && value > 0 ? `$${Math.round(value).toLocaleString('es-MX')} MXN` : 'Cotización directa';
-      }
+      function mxn(value){return value>0?(n=>{const m=Math.round(n*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(value):'Cotización directa';}
 
       function airportLabel(code){
         return {
