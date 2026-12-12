@@ -11,44 +11,606 @@
 <meta property="og:title" content="Wedding Transportation in San Miguel de Allende | BESTUR">
 <meta property="og:description" content="Plan private wedding transportation in San Miguel de Allende. Request hotel-to-venue shuttles and group logistics, or book your own guest airport transfer.">
 <meta property="og:url" content="https://bestur.mx/en/wedding-transportation-san-miguel-de-allende/">
-<meta property="og:image" content="https://bestur.mx/assets/bodas-bestur.jpg">
+<meta property="og:image" content="https://bestur.mx/assets/boda/wedding-en-hero.webp">
 <link rel="icon" href="/Logo-Bestur.png">
-<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f7fa;color:#152740;font:16px/1.55 Inter,system-ui,sans-serif}h1,h2,h3{line-height:1.14}h1{font-size:clamp(2.25rem,5.1vw,4.1rem);letter-spacing:-.035em;margin:10px 0 14px}h2{font-size:clamp(1.45rem,3vw,2.25rem);margin:0 0 11px}h3{margin:0 0 10px;font-size:1.35rem}p{margin:0 0 15px}a{color:#115386}a:focus-visible,summary:focus-visible{outline:3px solid #2b87c2;outline-offset:4px}header,footer{background:#0a2036;color:#fff}header a,footer a{color:#fff}.shell{width:min(1120px,calc(100% - 34px));margin:auto}nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}nav img{display:block;width:116px;height:auto;background:white;border-radius:8px;padding:4px}nav a{font-weight:750}.hero{display:grid;grid-template-columns:1fr .88fr;align-items:center;gap:30px;padding:48px 0 27px}.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:20px}.hero p{max-width:55ch;font-size:1.125rem}.tag{display:inline-block;color:#195787;font-weight:850;letter-spacing:.095em;font-size:.8rem;margin-bottom:7px}.actions,.airports{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.btn{background:#115b92;color:#fff;border:1px solid transparent;border-radius:10px;padding:10px 14px;font-weight:750;text-decoration:none}.btn:hover{background:#0a4070}.alt{background:white;color:#0c4977;border-color:#9fb9ce}.alt:hover{background:#e8f3fc}.pathways{margin:15px 0 28px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:white;border:1px solid #d7e0eb;border-radius:18px;padding:clamp(17px,3vw,27px);scroll-margin-top:20px}.panel ul{margin:0 0 17px;padding-left:22px}.panel li+li{margin-top:4px}.airports{margin-top:17px}.airports a{font-weight:700}.small{font-size:.91rem;color:#435770;margin:13px 0 0}.faq{margin:0 0 35px}details{border-bottom:1px solid #d7e0eb;padding:12px 0}details:last-child{border:0}details p{margin:8px 0 0}summary{font-weight:750;cursor:pointer}footer p{padding:20px 0;margin:0}@media(max-width:790px){.hero,.cards{grid-template-columns:1fr}.hero{padding-top:30px;gap:18px}.hero img{aspect-ratio:16/9}}@media(max-width:400px){.hero .actions a{width:100%;text-align:center}}</style>
+<meta name="theme-color" content="#061321">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+    :root{
+      --navy:#061321;
+      --navy-2:#0B2238;
+      --navy-3:#0D2D48;
+      --blue:#00599C;
+      --cyan:#5FB8DC;
+      --cyan-soft:#D7F6FF;
+      --champagne:#D9C5A1;
+      --soft:rgba(235,245,255,.80);
+      --muted:rgba(235,245,255,.60);
+      --line:rgba(95,184,220,.18);
+      --line-strong:rgba(95,184,220,.34);
+      --glass:linear-gradient(180deg,rgba(0,89,156,.17),rgba(255,255,255,.045));
+      --shadow:0 28px 80px rgba(0,0,0,.34);
+      --shadow-soft:0 18px 48px rgba(0,0,0,.23);
+      --radius-xl:32px;
+      --radius-lg:25px;
+      --header-h:92px;
+      --wa:#25D366;
+      --wa-dark:#1DA851;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Inter',sans-serif;
+      color:#fff;
+      background:
+        radial-gradient(circle at 10% 8%,rgba(0,89,156,.24),transparent 28%),
+        radial-gradient(circle at 92% 12%,rgba(217,197,161,.10),transparent 24%),
+        linear-gradient(180deg,#061321 0%,#0B2238 46%,#061321 100%);
+      overflow-x:hidden;
+    }
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+    button{border:0}
+    .container{width:min(calc(100% - 32px),var(--max));margin-inline:auto}
+    .section{padding:92px 0;position:relative}
+    .section.alt{
+      background:
+        radial-gradient(circle at 82% 12%,rgba(0,89,156,.19),transparent 28%),
+        radial-gradient(circle at 10% 86%,rgba(217,197,161,.07),transparent 25%),
+        linear-gradient(180deg,#0A243A 0%,#061321 100%);
+    }
+    .glass{
+      background:var(--glass);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(20px) saturate(150%);
+      border-radius:var(--radius-xl);
+    }
+    .kicker{
+      display:inline-flex;align-items:center;gap:9px;
+      padding:9px 14px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(0,89,156,.14);color:var(--cyan-soft);
+      font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
+      margin-bottom:16px;
+    }
+    .kicker::before{
+      content:"";width:7px;height:7px;border-radius:50%;
+      background:linear-gradient(135deg,var(--champagne),var(--cyan));
+    }
+    .eyebrow{
+      color:var(--cyan-soft);font-size:9px;font-weight:900;
+      letter-spacing:.13em;text-transform:uppercase;
+    }
+    .section-head{max-width:880px;margin:0 auto 42px;text-align:center}
+    .title{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.8rem,5vw,5rem);line-height:.94;
+      letter-spacing:-.025em;margin-bottom:17px;
+    }
+    .title em{font-style:normal;color:var(--cyan-soft)}
+    .copy{color:var(--soft);font-size:16px;line-height:1.78}
+
+    .btn,.btn-outline,.btn-wa,.btn-soft{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      min-height:52px;padding:13px 21px;border-radius:999px;
+      cursor:pointer;font-weight:900;transition:.22s ease;
+    }
+    .btn{
+      color:var(--navy);background:linear-gradient(135deg,#fff,#D7F6FF);
+      box-shadow:0 16px 42px rgba(0,89,156,.26);
+    }
+    .btn-outline{
+      color:#fff;border:1px solid var(--line-strong);
+      background:rgba(0,89,156,.13);
+    }
+    .btn-wa{
+      color:#fff;background:linear-gradient(135deg,var(--wa),var(--wa-dark));
+      box-shadow:0 16px 42px rgba(37,211,102,.30);
+    }
+    .btn-soft{
+      color:#fff;background:rgba(255,255,255,.065);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .btn:hover,.btn-outline:hover,.btn-wa:hover,.btn-soft:hover{transform:translateY(-2px)}
+
+    /* Header — same system used on tour pages */
+    .header{
+      position:fixed;inset:0 0 auto 0;z-index:9999;height:var(--header-h);
+      background:rgba(6,19,33,.86);border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(22px) saturate(160%);transition:.22s ease;
+    }
+    .header.scrolled{background:rgba(6,19,33,.96);box-shadow:0 15px 36px rgba(0,0,0,.22)}
+    .header-inner{
+      height:100%;display:grid;grid-template-columns:270px minmax(0,1fr) auto;
+      gap:15px;align-items:center;
+    }
+    .logo{display:flex;align-items:center;gap:11px;min-width:0}
+    .logo img{
+      width:54px;height:auto;object-fit:contain;
+      filter:drop-shadow(0 10px 22px rgba(0,0,0,.32));flex:0 0 auto;
+    }
+    .logo-copy{display:flex;flex-direction:column;line-height:1}
+    .logo-title{
+      font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;
+      letter-spacing:.11em;text-transform:uppercase;
+    }
+    .logo-sub{
+      margin-top:6px;color:var(--cyan);font-size:9px;font-weight:900;
+      letter-spacing:.15em;text-transform:uppercase;
+    }
+    .logo-slogan{
+      margin-top:7px;max-width:190px;color:rgba(255,255,255,.72);
+      font-size:11px;font-style:italic;line-height:1.15;
+    }
+    .nav{display:flex;justify-content:center;min-width:0}
+    .nav-links{
+      display:flex;align-items:center;gap:3px;max-width:100%;overflow:hidden;
+      padding:7px;border:1px solid var(--line);border-radius:999px;
+      background:rgba(0,89,156,.12);
+    }
+    .nav-links a{
+      padding:10px 11px;border-radius:999px;color:rgba(255,255,255,.85);
+      font-size:12px;font-weight:900;white-space:nowrap;
+    }
+    .nav-links a:hover{background:rgba(0,89,156,.27);color:#fff}
+    .header-actions{display:flex;align-items:center;gap:8px}
+    .lang{
+      display:flex;overflow:hidden;border:1px solid var(--line);
+      border-radius:999px;background:rgba(0,89,156,.12);
+    }
+    .lang a{padding:10px 12px;font-size:12px;font-weight:900}
+    .lang .active{background:rgba(0,89,156,.34)}
+    .header-actions .btn-wa{min-height:46px;padding:11px 17px;font-size:12px}
+    .burger{
+      display:none;width:48px;height:48px;border-radius:15px;color:#fff;
+      background:rgba(255,255,255,.08);font-size:21px;cursor:pointer;
+    }
+    .mobile-panel{
+      position:fixed;inset:0;z-index:9998;
+      padding:calc(var(--header-h) + 22px) 22px 30px;
+      background:rgba(6,19,33,.985);backdrop-filter:blur(16px);
+      opacity:0;visibility:hidden;pointer-events:none;transition:.22s ease;
+    }
+    .mobile-panel.open{opacity:1;visibility:visible;pointer-events:auto}
+    .mobile-nav{display:grid;gap:10px}
+    .mobile-nav a{
+      padding:15px 17px;border-radius:17px;background:rgba(255,255,255,.055);
+      border:1px solid rgba(255,255,255,.08);font-size:18px;font-weight:800;
+    }
+    .mobile-actions{display:grid;gap:10px;margin-top:16px}
+
+    /* Hero */
+    .hero{
+      min-height:100svh;padding:calc(var(--header-h) + 48px) 0 66px;
+      display:flex;align-items:center;position:relative;overflow:hidden;
+      background:
+        radial-gradient(circle at 80% 18%,rgba(217,197,161,.10),transparent 28%),
+        radial-gradient(circle at 13% 30%,rgba(0,89,156,.24),transparent 31%),
+        linear-gradient(180deg,#071725 0%,#0B2A43 58%,#061321 100%);
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:minmax(0,.94fr) minmax(500px,1.06fr);
+      gap:34px;align-items:center;
+    }
+    .hero h1{
+      max-width:770px;margin-bottom:18px;font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3.3rem,5.25vw,5.8rem);line-height:.89;letter-spacing:-.03em;
+    }
+    .hero h1 em{font-style:normal;color:var(--cyan-soft)}
+    .hero-text{
+      max-width:700px;margin-bottom:23px;color:rgba(255,255,255,.84);
+      font-size:16px;line-height:1.76;
+    }
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+    .hero-facts{display:flex;gap:8px;flex-wrap:wrap}
+    .fact-pill{
+      padding:9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.05);color:rgba(255,255,255,.84);
+      font-size:10px;font-weight:800;
+    }
+
+    .hero-visual{
+      padding:12px;display:grid;grid-template-columns:1.3fr .7fr;
+      grid-template-rows:245px 245px;gap:10px;overflow:hidden;
+    }
+    .photo-frame{
+      position:relative;overflow:hidden;border-radius:23px;min-width:0;
+      background:
+        radial-gradient(circle at 70% 20%,rgba(95,184,220,.22),transparent 28%),
+        linear-gradient(135deg,#0B2238,#0D3554);
+    }
+    .photo-frame.main{grid-row:1 / span 2}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1}
+    .photo-frame::after{
+      content:"";position:absolute;z-index:2;inset:0;
+      background:linear-gradient(180deg,rgba(6,19,33,.02),rgba(6,19,33,.36));
+      pointer-events:none;
+    }
+    .photo-fallback{
+      position:absolute;inset:0;z-index:0;display:grid;place-items:center;
+      padding:24px;text-align:center;color:rgba(255,255,255,.68);
+      font-size:11px;font-weight:800;line-height:1.5;
+    }
+    .photo-frame.loaded .photo-fallback{display:none}
+    .hero-badge{
+      position:absolute;z-index:3;left:18px;right:18px;bottom:17px;
+      padding:14px 16px;border-radius:18px;background:rgba(6,19,33,.72);
+      border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(10px);
+    }
+    .hero-badge small{
+      display:block;margin-bottom:5px;color:var(--cyan-soft);
+      font-size:8px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;
+    }
+    .hero-badge strong{
+      display:block;font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.02;
+    }
+
+    /* Quick quote */
+    .quick-wrap{position:relative;z-index:5;margin-top:-29px;padding-bottom:26px}
+    .quick-card{
+      display:grid;grid-template-columns:1.1fr .85fr .9fr 1.2fr;
+      gap:12px;align-items:end;padding:21px;
+    }
+    .quick-intro{align-self:center}
+    .quick-intro small{
+      display:block;color:var(--cyan-soft);font-size:8px;font-weight:900;
+      text-transform:uppercase;letter-spacing:.10em;margin-bottom:5px;
+    }
+    .quick-intro strong{
+      display:block;font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1;
+    }
+    .field{display:grid;gap:5px}
+    .field label{color:#fff;font-size:10px;font-weight:900}
+    .field input,.field select,.field textarea{
+      width:100%;min-width:0;padding:11px 12px;border-radius:13px;
+      border:1px solid var(--line);background:rgba(6,19,33,.74);
+      color:#fff;outline:none;font-size:12px;
+    }
+    .field input,.field select{min-height:46px}
+    .field textarea{resize:vertical}
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:rgba(215,246,255,.48);
+      box-shadow:0 0 0 4px rgba(95,184,220,.10);
+    }
+    .field select option{background:#fff;color:var(--navy)}
+    .quick-result{
+      padding:12px 14px;border-radius:15px;
+      border:1px solid var(--line);background:rgba(95,184,220,.07);
+    }
+    .quick-result small{
+      display:block;margin-bottom:4px;color:var(--cyan-soft);
+      font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;
+    }
+    .quick-result strong{display:block;font-size:16px;margin-bottom:3px}
+    .quick-result span{display:block;color:var(--muted);font-size:9px;line-height:1.4}
+
+    /* Core cards */
+    .answer-grid{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+    }
+    .answer-card,.service-card,.fleet-card,.process-card{
+      background:var(--glass);border:1px solid var(--line);
+      box-shadow:var(--shadow-soft);border-radius:var(--radius-lg);
+    }
+    .answer-card{padding:21px}
+    .answer-card small,.fleet-card small{
+      display:block;margin-bottom:8px;color:var(--cyan-soft);
+      font-size:8px;font-weight:900;letter-spacing:.10em;text-transform:uppercase;
+    }
+    .answer-card h3,.fleet-card h3{
+      font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1;margin-bottom:8px;
+    }
+    .answer-card p,.fleet-card p{color:var(--soft);font-size:11px;line-height:1.6}
+
+    /* Services with photos */
+    .service-grid{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+    }
+    .service-card{overflow:hidden}
+    .service-image{height:245px;position:relative;overflow:hidden}
+    .service-image img{width:100%;height:100%;object-fit:cover}
+    .service-image::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(6,19,33,.03),rgba(6,19,33,.60));
+    }
+    .service-body{padding:24px}
+    .service-body h3{
+      font-family:'Cormorant Garamond',serif;font-size:31px;line-height:.98;margin:7px 0 10px;
+    }
+    .service-body p{color:var(--soft);font-size:11px;line-height:1.64;margin-bottom:14px}
+    .service-note{
+      padding:11px 12px;border-radius:14px;background:rgba(95,184,220,.07);
+      border:1px solid var(--line);color:var(--soft);font-size:9px;line-height:1.5;
+    }
+
+    /* Large visual split */
+    .split{
+      display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;align-items:stretch;
+    }
+    .large-photo{
+      min-height:520px;padding:12px;display:flex;
+    }
+    .large-photo .photo-frame{width:100%;min-height:100%}
+    .content-panel{padding:31px}
+    .content-panel h2{
+      font-family:'Cormorant Garamond',serif;font-size:47px;line-height:.94;margin-bottom:14px;
+    }
+    .content-panel > p{color:var(--soft);font-size:13px;line-height:1.72;margin-bottom:17px}
+    .check-list{display:grid;gap:10px;list-style:none}
+    .check-list li{
+      padding:12px 13px;border-radius:15px;background:rgba(6,19,33,.58);
+      border:1px solid var(--line);color:var(--soft);font-size:10px;line-height:1.5;
+    }
+
+    /* Fleet */
+    .fleet-grid{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+    }
+    .fleet-card{padding:22px}
+    .fleet-cap{
+      margin-top:14px;padding:10px 11px;border-radius:13px;
+      background:rgba(95,184,220,.07);border:1px solid var(--line);
+      color:var(--cyan-soft);font-size:10px;font-weight:900;
+    }
+
+    /* Process */
+    .process-grid{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+    }
+    .process-card{padding:23px}
+    .process-card b{
+      display:grid;place-items:center;width:36px;height:36px;margin-bottom:14px;
+      border-radius:50%;background:rgba(95,184,220,.13);
+      color:var(--cyan-soft);font-size:12px;
+    }
+    .process-card h3{
+      font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1;margin-bottom:8px;
+    }
+    .process-card p{color:var(--soft);font-size:11px;line-height:1.6}
+
+    /* Form */
+    .quote-grid{
+      display:grid;grid-template-columns:.78fr 1.22fr;gap:22px;align-items:start;
+    }
+    .quote-intro{padding:31px;position:sticky;top:112px}
+    .quote-intro h2{
+      font-family:'Cormorant Garamond',serif;font-size:44px;line-height:.95;margin-bottom:14px;
+    }
+    .quote-intro > p{color:var(--soft);font-size:13px;line-height:1.72;margin-bottom:17px}
+    .quote-list{display:grid;gap:9px;list-style:none}
+    .quote-list li{
+      padding:13px 14px;border-radius:17px;background:rgba(0,89,156,.13);
+      border:1px solid var(--line);color:var(--soft);font-size:11px;line-height:1.5;
+    }
+    .quote-list strong{display:block;color:#fff;margin-bottom:3px}
+    .quote-panel{padding:31px}
+    .quote-panel h3{
+      font-family:'Cormorant Garamond',serif;font-size:39px;line-height:1;margin-bottom:8px;
+    }
+    .quote-panel > p{color:var(--soft);font-size:12px;line-height:1.6;margin-bottom:20px}
+    .quote-form{display:grid;gap:15px}
+    .quote-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .form-tip{
+      padding:13px 14px;border-radius:16px;background:rgba(95,184,220,.07);
+      border:1px solid var(--line);color:var(--soft);font-size:10px;line-height:1.55;
+    }
+    .summary-grid{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    }
+    .summary-box{
+      padding:15px;border-radius:17px;background:rgba(6,19,33,.74);
+      border:1px solid var(--line);min-width:0;
+    }
+    .summary-box small{
+      display:block;margin-bottom:6px;color:var(--cyan-soft);
+      font-size:8px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;
+    }
+    .summary-box strong{display:block;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+    .folio{
+      padding:13px 14px;border-radius:16px;background:rgba(95,184,220,.07);
+      border:1px solid var(--line);
+    }
+    .folio small{
+      display:block;margin-bottom:4px;color:var(--cyan-soft);
+      font-size:8px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;
+    }
+    .folio strong{display:block;font-size:13px;overflow-wrap:anywhere}
+    .preview{
+      white-space:pre-wrap;min-height:260px;padding:16px;border-radius:18px;
+      background:rgba(6,19,33,.74);border:1px solid var(--line);
+      color:rgba(255,255,255,.83);font-size:11px;line-height:1.56;
+    }
+    .quote-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .quote-note{color:rgba(255,255,255,.57);font-size:10px;line-height:1.55}
+
+    /* FAQ */
+    .faq-list{max-width:930px;margin:0 auto;display:grid;gap:11px}
+    .faq{
+      overflow:hidden;border-radius:21px;background:var(--glass);
+      border:1px solid var(--line);box-shadow:var(--shadow-soft);
+    }
+    .faq summary{
+      position:relative;padding:19px 21px;padding-right:55px;
+      cursor:pointer;list-style:none;font-size:13px;font-weight:900;
+    }
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{
+      content:"+";position:absolute;right:21px;top:12px;
+      color:var(--cyan-soft);font-size:27px;
+    }
+    .faq[open] summary::after{content:"–"}
+    .faq p{padding:0 21px 19px;color:var(--soft);font-size:11px;line-height:1.65}
+
+    /* Footer */
+    .footer{
+      padding:34px 0 40px;border-top:1px solid rgba(255,255,255,.09);
+      background:#05101C;
+    }
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr .9fr;gap:22px}
+    .footer h4{
+      font-family:'Cormorant Garamond',serif;font-size:25px;margin-bottom:10px;
+    }
+    .footer p,.footer a{color:rgba(255,255,255,.66);font-size:11px;line-height:1.72}
+    .footer-socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+    .footer .btn-soft{min-height:42px;padding:9px 14px;font-size:10px}
+    .footer-bottom{
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    /* Floating WhatsApp */
+    .float-wa{
+      position:fixed;right:20px;bottom:20px;z-index:9997;
+      display:flex;align-items:center;gap:12px;min-height:64px;
+      padding:11px 20px 11px 12px;border-radius:999px;
+      background:linear-gradient(135deg,var(--wa),var(--wa-dark));
+      box-shadow:0 18px 48px rgba(37,211,102,.34);
+      color:#fff;transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .float-wa:hover{transform:translateY(-2px);box-shadow:0 22px 55px rgba(37,211,102,.42)}
+    .float-wa-icon{
+      width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+      background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);
+      flex:0 0 auto;
+    }
+    .float-wa-icon svg{width:25px;height:25px;fill:#fff}
+    .float-wa-copy{display:flex;flex-direction:column;line-height:1.05}
+    .float-wa-copy small{
+      display:block;margin-bottom:4px;font-size:9px;font-weight:900;
+      letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82);
+    }
+    .float-wa-copy strong{
+      display:block;font-size:14px;font-weight:900;white-space:nowrap;color:#fff;
+    }
+
+    @media(max-width:1180px){
+      :root{--header-h:86px}
+      .header-inner{grid-template-columns:auto auto;justify-content:space-between}
+      .nav{display:none}
+      .lang,.header-actions .btn-wa{display:none}
+      .burger{display:grid;place-items:center}
+      .logo-slogan{display:none}
+      .hero-grid,.split,.quote-grid{grid-template-columns:1fr}
+      .hero-visual{max-width:900px;width:100%}
+      .quick-card{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .quote-intro{position:relative;top:auto}
+      .answer-grid,.fleet-grid,.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .large-photo{min-height:440px}
+    }
+
+    @media(max-width:760px){
+      .section{padding:72px 0}
+      .hero{min-height:auto;padding:calc(var(--header-h) + 36px) 0 55px}
+      .hero h1{font-size:clamp(3rem,13vw,4.8rem)}
+      .hero-visual{
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:310px 170px;
+      }
+      .photo-frame.main{grid-column:1 / span 2;grid-row:auto}
+      .hero-visual .photo-frame:nth-child(2),
+      .hero-visual .photo-frame:nth-child(3){grid-row:2}
+      .quick-wrap{margin-top:-14px}
+      .quick-card,.answer-grid,.service-grid,.fleet-grid,.process-grid{grid-template-columns:1fr}
+      .quote-row,.summary-grid{grid-template-columns:1fr}
+      .quote-panel,.quote-intro,.content-panel{padding:23px}
+      .quote-actions,.hero-actions{flex-direction:column}
+      .btn,.btn-outline,.btn-wa,.btn-soft{width:100%}
+      .footer-grid{grid-template-columns:1fr}
+      .float-wa{
+        right:14px;bottom:14px;min-height:58px;padding:9px 15px 9px 10px;
+      }
+      .float-wa-icon{width:38px;height:38px}
+      .float-wa-icon svg{width:22px;height:22px}
+      .float-wa-copy small{font-size:8px}
+      .float-wa-copy strong{font-size:12px}
+    }
+  
+    #wedding-planners,#wedding-guests,#wedding-options,#faq{scroll-margin-top:calc(var(--header-h) + 20px)}
+    .wedding-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .wedding-paths .service-card{display:flex;flex-direction:column}
+    .wedding-paths .service-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(22px,3vw,36px)}
+    .wedding-paths .service-body h3{font-size:clamp(2rem,3vw,2.75rem);line-height:1;margin-bottom:14px}
+    .wedding-paths .service-body p,.wedding-card-list{font-size:15px;line-height:1.65;color:var(--soft)}
+    .wedding-card-list{padding-left:1.22rem;margin:0 0 19px}
+    .wedding-card-list li+li{margin-top:.35rem}
+    .wedding-contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;align-items:center}
+    .wedding-paths .service-note{font-size:13px;margin:16px 0 0}
+    .wedding-paths .service-note a{text-decoration:underline;text-underline-offset:3px}
+    .wedding-note{text-align:center;margin-top:20px;color:var(--soft);font-size:13px;line-height:1.55}
+    .wedding-faq .faq p{font-size:14px}
+    .wedding-faq .faq summary{font-size:15px}
+    .wedding-footer .footer-grid{grid-template-columns:1.25fr 1fr 1fr}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan-soft);outline-offset:4px}
+    @media(max-width:1180px){.header-actions > .btn-outline{display:none}}
+    @media(max-width:760px){.wedding-paths,.wedding-footer .footer-grid{grid-template-columns:1fr}.wedding-contact{width:100%}.hero-visual{grid-template-rows: min(72vw,310px) min(38vw,170px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header><nav class="shell" aria-label="BESTUR"><a href="/en/"><img src="/Logo-Bestur.png" alt="BESTUR home" width="116" height="58"></a><a href="/bodas/" lang="es-MX" hreflang="es-MX">Español</a></nav></header>
-<main class="shell">
-<section class="hero">
-  <div><span class="tag">PRIVATE TRANSPORTATION · SAN MIGUEL DE ALLENDE</span><h1>Wedding Transportation in San Miguel de Allende</h1><p>Give your guests a clear plan for getting from the airport to their hotel, to the venue, and back at the end of the night.</p><div class="actions"><a class="btn" href="#wedding-planners">Get a wedding transportation quote</a><a class="btn alt" href="#wedding-guests">I'm a wedding guest</a></div></div>
-  <img src="/assets/bodas-bestur.jpg" alt="BESTUR wedding transportation in San Miguel de Allende" width="560" height="420" fetchpriority="high">
-</section>
-<section class="pathways" aria-labelledby="options-title">
-<h2 id="options-title">How can we help?</h2>
-<div class="cards">
-<article class="panel" id="wedding-planners">
-<span class="tag">FOR COUPLES &amp; PLANNERS</span><h3>Plan transportation for the wedding</h3>
-<p>We can coordinate transportation with your wedding planner, from the first airport arrival to the last ride back to the hotel.</p>
-<ul><li>Hotel-to-venue shuttles and scheduled return rides</li><li>Airport transfers and group pickups for guests arriving together</li><li>Transportation for rehearsal dinners, welcome parties and brunches</li></ul>
-<p>Share your date, venue, pickup locations and estimated guest count. We’ll help you choose vehicle sizes and pickup points that work for your itinerary.</p>
-<div class="actions"><a class="btn" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende.%0AWedding%20date%3A%0AVenue%3A%0AHotel%20or%20pickup%20point(s)%3A%0AEstimated%20number%20of%20guests%3A%0AApproximate%20pickup%20and%20return%20times%3A%0AOther%20transfers%20needed%3A" data-wedding-contact="planner" target="_blank" rel="noopener">Request a group quote on WhatsApp</a><a href="mailto:otbestur@gmail.com?subject=Wedding%20transportation%20quote&amp;body=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende.%0AWedding%20date%3A%0AVenue%3A%0AHotel%20or%20pickup%20point(s)%3A%0AEstimated%20number%20of%20guests%3A%0AApproximate%20pickup%20and%20return%20times%3A%0AOther%20transfers%20needed%3A" data-wedding-contact="planner">Send an email</a></div>
-</article>
-<article class="panel" id="wedding-guests">
-<span class="tag">FOR WEDDING GUESTS</span><h3>Arrange your own ride</h3>
-<p>Request a private ride for you, your family or friends traveling together. You can ask for both your arrival and return in one message.</p>
-<p>If your planner gave you a booking link or code, use that link or include the code in your message.</p>
-<div class="actions"><a class="btn" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99m%20attending%20a%20wedding%20and%20would%20like%20a%20private%20transfer%20quote.%0AWedding%20name%20or%20booking%20code%20(if%20provided)%3A%0AArrival%20date%20and%20airport%3A%0AAirline%2C%20flight%20number%20and%20arrival%20time%3A%0AHotel%20or%20address%3A%0APassengers%20and%20luggage%3A%0AReturn%20flight%20details%20(if%20needed)%3A" data-wedding-contact="guest" target="_blank" rel="noopener">Request my ride on WhatsApp</a><a href="mailto:otbestur@gmail.com?subject=Wedding%20guest%20transfer%20quote&amp;body=Hello%20BESTUR%2C%20I%E2%80%99m%20attending%20a%20wedding%20and%20would%20like%20a%20private%20transfer%20quote.%0AWedding%20name%20or%20booking%20code%20(if%20provided)%3A%0AArrival%20date%20and%20airport%3A%0AAirline%2C%20flight%20number%20and%20arrival%20time%3A%0AHotel%20or%20address%3A%0APassengers%20and%20luggage%3A%0AReturn%20flight%20details%20(if%20needed)%3A" data-wedding-contact="guest">Send an email</a></div>
-<div class="airports"><span>Not sure where to start?</span> <a href="/en/airport-transfers-san-miguel-de-allende/">See our airport transfer routes</a></div>
-</article>
+<div class="mobile-panel" id="mobilePanel" aria-hidden="true" inert>
+  <div class="container">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#wedding-planners">Couples &amp; planners</a><a href="#wedding-guests">Wedding guests</a><a href="#faq">FAQ</a><a href="/en/airport-transfers-san-miguel-de-allende/">Airport transfers</a><a href="/bodas/" lang="es-MX">Español</a>
+    </nav>
+  </div>
 </div>
-<p class="small">This is a quote request. Your ride is booked once BESTUR sends your confirmation and booking reference.</p>
+<header class="header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="/en/" aria-label="BESTUR home"><img src="/Logo-Bestur.png" alt="" width="54"><span class="logo-copy"><span class="logo-title">BESTUR</span><span class="logo-sub">Private Transportation</span><span class="logo-slogan">for the pleasure of good travel</span></span></a>
+    <nav class="nav" aria-label="Main navigation"><div class="nav-links"><a href="#wedding-planners">Couples &amp; planners</a><a href="#wedding-guests">Wedding guests</a><a href="/en/airport-transfers-san-miguel-de-allende/">Airport transfers</a><a href="#faq">FAQ</a></div></nav>
+    <div class="header-actions"><div class="lang" aria-label="Language"><a href="/bodas/" lang="es-MX" hreflang="es-MX">ES</a><a class="active" href="/en/wedding-transportation-san-miguel-de-allende/" aria-current="page">EN</a></div><a class="btn-outline" href="#wedding-options">Get a quote</a><button class="burger" type="button" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">☰</button></div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div><span class="kicker">Private transportation · San Miguel de Allende</span><h1>Wedding transportation <em>in San Miguel de Allende</em></h1><p class="hero-text">Give your guests a clear plan for getting from the airport to their hotel, to the venue, and back after the celebration.</p>
+      <div class="hero-actions"><a class="btn" href="#wedding-planners">Plan wedding transportation</a><a class="btn-outline" href="#wedding-guests">I'm a wedding guest</a></div>
+      <div class="hero-facts"><span class="fact-pill">Private transfers</span><span class="fact-pill">Hotel-to-venue shuttles</span><span class="fact-pill">Airport pickups</span></div>
+    </div>
+    <div class="glass hero-visual" aria-label="Wedding transportation in San Miguel de Allende">
+      <div class="photo-frame main"><img src="/assets/boda/wedding-en-hero.webp" alt="Wedding transportation for a couple in San Miguel de Allende" fetchpriority="high"><div class="hero-badge"><small>Destination weddings · San Miguel de Allende</small><strong>Private rides built around your wedding schedule.</strong></div></div>
+      <div class="photo-frame"><img src="/assets/boda/wedding-en-guests.webp" alt="Guests arriving for a wedding"></div>
+      <div class="photo-frame"><img src="/assets/boda/wedding-en-venue.webp" alt="Private wedding transportation at a venue"></div>
+    </div>
+  </div>
 </section>
-<section class="panel faq" aria-labelledby="faq-title"><h2 id="faq-title">Questions before you book</h2>
-<details><summary>Can guests reserve and pay separately?</summary><p>Yes. Guests can request their own private transfers. If you'd rather arrange shared rides for guests with similar arrival times, include that in your group quote request.</p></details>
-<details><summary>Can you pick us up at the venue and take us back after the reception?</summary><p>Yes. Share your venue and reception schedule. We’ll confirm a pickup point and return times that work for your group and the vehicle’s access.</p></details>
-<details><summary>How is a group quote priced?</summary><p>We quote your private transportation by vehicle and service based on the route, schedule, group size and luggage. It is not a per-person ticket.</p></details>
-</section>
+<section class="section alt" id="wedding-options" aria-labelledby="options-title"><div class="container">
+  <div class="section-head"><span class="kicker">Get a quote</span><h2 class="title" id="options-title">Two ways to <em>arrange your ride</em></h2><p class="copy">Coordinate transportation for the whole wedding, or request your own private transfer.</p></div>
+  <div class="wedding-paths">
+    <article class="glass service-card" id="wedding-planners"><div class="service-body">
+      <span class="eyebrow">For couples &amp; planners</span><h3>Transportation for the wedding</h3>
+      <p>Share the date, venue, pickup points and estimated guest count so we can put together a quote.</p>
+      <ul class="wedding-card-list"><li>Hotel-to-venue shuttles and scheduled return rides</li><li>Airport transfers and group pickups for guests arriving together</li><li>Transportation for welcome dinners and brunches</li></ul>
+      <div class="wedding-contact"><a class="btn-wa" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende.%0AWedding%20date%3A%0AVenue%3A%0AHotel%20or%20pickup%20point(s)%3A%0AEstimated%20number%20of%20guests%3A%0AApproximate%20pickup%20and%20return%20times%3A%0AOther%20transfers%20needed%3A" data-wedding-contact="planner" target="_blank" rel="noopener">Group quote on WhatsApp</a><a class="btn-outline" href="mailto:otbestur@gmail.com?subject=Wedding%20transportation%20quote&amp;body=Hello%20BESTUR%2C%20I%E2%80%99d%20like%20a%20quote%20for%20wedding%20transportation%20in%20San%20Miguel%20de%20Allende.%0AWedding%20date%3A%0AVenue%3A%0AHotel%20or%20pickup%20point(s)%3A%0AEstimated%20number%20of%20guests%3A%0AApproximate%20pickup%20and%20return%20times%3A%0AOther%20transfers%20needed%3A" data-wedding-contact="planner">Send an email</a></div>
+    </div></article>
+    <article class="glass service-card" id="wedding-guests"><div class="service-body">
+      <span class="eyebrow">For wedding guests</span><h3>Arrange your own private ride</h3>
+      <p>Travel with your family or friends. You can request your arrival and return in one message.</p>
+      <ul class="wedding-card-list"><li>Share your airport, flight details, lodging and luggage</li><li>If your planner gave you a booking link or code, use that link or include the code</li></ul>
+      <div class="wedding-contact"><a class="btn-wa" href="https://wa.me/524151035353?text=Hello%20BESTUR%2C%20I%E2%80%99m%20attending%20a%20wedding%20and%20would%20like%20a%20private%20transfer%20quote.%0AWedding%20name%20or%20booking%20code%20(if%20provided)%3A%0AArrival%20date%20and%20airport%3A%0AAirline%2C%20flight%20number%20and%20arrival%20time%3A%0AHotel%20or%20address%3A%0APassengers%20and%20luggage%3A%0AReturn%20flight%20details%20(if%20needed)%3A" data-wedding-contact="guest" target="_blank" rel="noopener">Request my ride on WhatsApp</a><a class="btn-outline" href="mailto:otbestur@gmail.com?subject=Wedding%20guest%20transfer%20quote&amp;body=Hello%20BESTUR%2C%20I%E2%80%99m%20attending%20a%20wedding%20and%20would%20like%20a%20private%20transfer%20quote.%0AWedding%20name%20or%20booking%20code%20(if%20provided)%3A%0AArrival%20date%20and%20airport%3A%0AAirline%2C%20flight%20number%20and%20arrival%20time%3A%0AHotel%20or%20address%3A%0APassengers%20and%20luggage%3A%0AReturn%20flight%20details%20(if%20needed)%3A" data-wedding-contact="guest">Send an email</a></div>
+      <div class="service-note"><a href="/en/airport-transfers-san-miguel-de-allende/">See our airport transfer routes →</a></div>
+    </div></article>
+  </div>
+  <p class="wedding-note">Your ride is booked once BESTUR sends your confirmation and booking reference.</p>
+</div></section>
+<section class="section wedding-faq" id="faq"><div class="container">
+<div class="section-head"><span class="kicker">FAQ</span><h2 class="title">Before you <em>book</em></h2></div>
+<div class="faq-list"><details class="faq"><summary>Can guests reserve and pay separately?</summary><p>Yes. Guests can request their own private transfers. If you'd rather arrange shared rides for guests with similar arrival times, include that in your group quote request.</p></details>
+<details class="faq"><summary>Can you pick us up at the venue and take us back after the reception?</summary><p>Yes. Share your venue and reception schedule. We’ll confirm a pickup point and return times that work for your group and the vehicle’s access.</p></details>
+<details class="faq"><summary>How is a group quote priced?</summary><p>We quote your private transportation by vehicle and service based on the route, schedule, group size and luggage. It is not a per-person ticket.</p></details></div>
+</div></section>
 </main>
-<footer><div class="shell"><p>BESTUR · Private transportation from San Miguel de Allende · <a href="/en/">Back to home</a></p></div></footer>
+<footer class="footer wedding-footer"><div class="container"><div class="footer-grid">
+<div><h4>BESTUR</h4><p>Private transportation from San Miguel de Allende.</p></div>
+<div><h4>Wedding rides</h4><p><a href="#wedding-planners">Couples &amp; planners</a></p><p><a href="#wedding-guests">Wedding guests</a></p></div>
+<div><h4>Explore BESTUR</h4><p><a href="/en/">Back to home</a></p><p><a href="/bodas/" lang="es-MX">Ver en español</a></p></div></div></div></footer>
 <script>(() => {
   const route = location.origin + location.pathname;
   let ref = 'WED-EN-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
@@ -65,6 +627,15 @@
     send(channel === 'email' ? 'form_submit' : 'whatsapp_click','contact_click:' + channel + ':' + key);
   });
   send('page_view',document.title);
-})();</script>
-</body>
-</html>
+})();
+(() => {
+ const header=document.getElementById('siteHeader'), menu=document.getElementById('mobilePanel'), button=document.getElementById('burgerBtn');
+ const set = open => {menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));menu.inert=!open;document.body.style.overflow=open?'hidden':'';button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close menu':'Open menu');};
+ button.addEventListener('click',()=>set(button.getAttribute('aria-expanded')!=='true'));
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){set(false);button.focus();}});
+ const scroll=()=>header.classList.toggle('scrolled',window.scrollY>20);
+ window.addEventListener('scroll',scroll,{passive:true});scroll();
+})();
+</script>
+</body></html>
