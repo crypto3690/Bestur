@@ -710,6 +710,7 @@
   </style>
   <link rel="stylesheet" href="/assets/airport-roundtrip.css">
   <script src="/assets/airport-roundtrip.js"></script>
+<script src="/assets/peak-season.js?v=20261224"></script>
 </head>
 
 <body>
@@ -1515,7 +1516,7 @@ window.besturAirportPoint=(function(c){
       function buildMessage(){
         const airport=val('airport');
         const direction=val('direction');
-        const v=vehicle(val('passengers'),airport);
+        const v=window.besturPeakSeason.adjust(vehicle(val('passengers'),airport),val('date'));
         const cash=besturAirportPoint.needsReview()?0:v.cash; const pointSchedule=besturAirportPoint.isDeparture()&&besturAirportPoint.needsReview()?"Confirm based on location":scheduleText();
         const card=cash ? Math.round(cash*1.16) : 0;
 

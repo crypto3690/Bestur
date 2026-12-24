@@ -858,6 +858,7 @@
     ]
   }
   </script>
+<script src="/assets/peak-season.js?v=20261224"></script>
 </head>
 
 <body>
@@ -1590,15 +1591,15 @@
         return n ? '$' + Math.round(n).toLocaleString('es-MX') + ' MXN' : 'Cotización especial';
       }
 
-      function rateFor(pax){
+      function rateFor(pax,date){
         const n = Number(pax || 0);
         if(!n) return null;
-        return RATES.find(x => n <= x.max) || null;
+        return window.besturPeakSeason.adjust(RATES.find(x => n <= x.max) || null,date);
       }
 
       function quickUpdate(){
         const pax = Number($('quickPax').value || 0);
-        const rate = rateFor(pax);
+        const rate = rateFor(pax,$('quickDate').value);
 
         if(!pax){
           $('quickLabel').textContent = 'Referencia';
@@ -1621,7 +1622,8 @@
 
       $('quickPax').addEventListener('input', quickUpdate);
       $('quickDate').addEventListener('change', () => {
-        if($('quickDate').value) $('qDate').value = $('quickDate').value;
+        $('qDate').value = $('quickDate').value;
+        quickUpdate();
         buildRequest();
       });
 
@@ -1715,7 +1717,7 @@
 
       function buildRequest(){
         const pax = Number(val('qPassengers') || 0);
-        const rate = rateFor(pax);
+        const rate = rateFor(pax,val('qDate'));
 
         if(!rate){
           $('sumVehicle').textContent = pax > 20 ? 'Cotización especial' : 'Por definir';

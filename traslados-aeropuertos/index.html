@@ -710,6 +710,7 @@
   </style>
   <link rel="stylesheet" href="/assets/airport-roundtrip.css">
   <script src="/assets/airport-roundtrip.js"></script>
+<script src="/assets/peak-season.js?v=20261224"></script>
 </head>
 
 <body>
@@ -1355,7 +1356,7 @@ window.besturAirportPoint=(function(c){
       function seasonalAmount(date, vehicle){
         const peak = (date >= '2026-10-30' && date <= '2026-11-02') ||
           (date >= '2026-12-20' && date <= '2027-01-06');
-        return peak && /^(suburban|van|crafter|hiace(?: \/ transit)?)$/i.test(vehicle || '') ? 500 : 0;
+        return window.besturPeakSeason.surcharge(date) || (peak && /^(suburban|van|crafter|hiace(?: \/ transit)?)$/i.test(vehicle || '') ? 500 : 0);
       }
       function seasonalRate(rate, date){
         if(!rate) return rate;
