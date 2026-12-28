@@ -858,6 +858,7 @@
     ]
   }
   </script>
+<script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 
 <body>
@@ -927,6 +928,7 @@
           <div class="hero-actions">
             <a class="btn" href="#cotizacion-rapida">Ver mi tarifa</a>
             <a class="btn-outline" href="#recorrido">Ver recorrido</a>
+            <a class="btn-outline" href="/traslados/guanajuato-san-miguel-de-allende/">Solo necesito el traslado</a>
           </div>
 
           <div class="hero-facts">
@@ -940,7 +942,7 @@
         <div class="glass hero-visual" aria-label="Imágenes del tour a Guanajuato">
           <div class="photo-frame main">
             <img src="/assets/tours/panoramica-gto-bestur-png.png" alt="Vista panorámica de Guanajuato Capital durante un tour privado desde San Miguel de Allende" fetchpriority="high" />
-            <div class="photo-fallback">Sube aquí:<br><strong>tour-guanajuato-hero-bestur.webp</strong></div>
+            <div class="photo-fallback">Imagen no disponible</div>
             <div class="hero-badge">
               <small>Guanajuato Capital · Ciudad Patrimonio</small>
               <strong>Historia, color y arquitectura en una ciudad distinta a cualquier otra.</strong>
@@ -1179,7 +1181,7 @@
           <span class="kicker">Proceso BESTUR</span>
           <h2 class="title">Del mensaje a un servicio <em>bien coordinado</em></h2>
           <p class="copy">
-            Una cotización clara primero; una confirmación operativa después.
+            Solicita una cotización y recibe los detalles de tu recorrido.
           </p>
         </div>
 
@@ -1348,9 +1350,7 @@
               </div>
 
               <p class="quote-note">
-                La solicitud o cotización no confirma automáticamente el servicio. Una vez revisados disponibilidad,
-                tarifa y datos operativos, BESTUR enviará una confirmación con folio y datos definitivos.
-                El servicio se considera totalmente confirmado únicamente cuando recibes esa confirmación de BESTUR.
+                Tu reserva queda confirmada cuando recibes el folio y los detalles definitivos de BESTUR.
               </p>
             </form>
           </div>
@@ -1591,15 +1591,15 @@
         return n ? (n=>{const m=Math.round((n+1e-8)*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(n) : 'Cotización especial';
       }
 
-      function rateFor(pax){
+      function rateFor(pax,date){
         const n = Number(pax || 0);
         if(!n) return null;
-        return RATES.find(x => n <= x.max) || null;
+        return window.besturPeakSeason.adjust(RATES.find(x => n <= x.max) || null,date);
       }
 
       function quickUpdate(){
         const pax = Number($('quickPax').value || 0);
-        const rate = rateFor(pax);
+        const rate = rateFor(pax,$('quickDate').value);
 
         if(!pax){
           $('quickLabel').textContent = 'Referencia';
@@ -1622,7 +1622,8 @@
 
       $('quickPax').addEventListener('input', quickUpdate);
       $('quickDate').addEventListener('change', () => {
-        if($('quickDate').value) $('qDate').value = $('quickDate').value;
+        $('qDate').value = $('quickDate').value;
+        quickUpdate();
         buildRequest();
       });
 
@@ -1716,7 +1717,7 @@
 
       function buildRequest(){
         const pax = Number(val('qPassengers') || 0);
-        const rate = rateFor(pax);
+        const rate = rateFor(pax,val('qDate'));
 
         if(!rate){
           $('sumVehicle').textContent = pax > 20 ? 'Cotización especial' : 'Por definir';

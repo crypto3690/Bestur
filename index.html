@@ -1390,6 +1390,9 @@
     }
   </style>
 
+  <link rel="stylesheet" href="/assets/airport-roundtrip.css">
+  <script src="/assets/airport-roundtrip.js"></script>
+<script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 <body>
   <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
@@ -1522,6 +1525,11 @@
               <a class="hero-quick-link" href="/tours/">
                 <small>Experiencias</small>
                 <strong>Tours privados</strong>
+              </a>
+
+              <a class="hero-quick-link" href="/traslados/guanajuato-san-miguel-de-allende/" style="grid-column:1 / -1">
+                <small>Traslado directo</small>
+                <strong>Guanajuato capital ↔ San Miguel</strong>
               </a>
             </div>
           </div>
@@ -1665,7 +1673,7 @@
           <span class="kicker">Solicitud de cotización</span>
           <h2 class="title">Solicita tu <em>servicio privado</em></h2>
           <p class="copy">
-            Completa el formulario y obtén una solicitud clara para WhatsApp o email. La lógica cambia según el tipo de servicio que selecciones.
+            Elige tu servicio y envía tu solicitud por WhatsApp o correo.
           </p>
         </div>
 
@@ -1673,7 +1681,7 @@
           <aside class="glass quote-intro">
             <h2>Todo claro antes de reservar</h2>
             <p>
-              Esta sección está pensada para evitar mensajes incompletos y para mostrar de inmediato lo importante: tipo de servicio, vehículo sugerido, referencia de tarifa y horario recomendado.
+              Consulta el vehículo, la tarifa estimada y el horario sugerido para tu viaje.
             </p>
             <ul class="quote-list">
               <li><strong>Traslados a aeropuerto</strong> Muestran precio de referencia y hora sugerida de recogida según la ruta.</li>
@@ -1686,11 +1694,11 @@
           <div class="glass quote-panel">
             <h3>Formulario de solicitud</h3>
             <p>
-              Llena la información disponible. La vista previa se actualiza en automático y el mensaje se enviará con saltos de línea para que sea fácil de revisar.
+              Completa los datos de tu viaje y revisa tu solicitud antes de enviarla.
             </p>
 
             <form class="quote-form" id="besturQuoteForm" onsubmit="return false;">
-<p class="seasonal-note" style="grid-column:1/-1">Tarifas de temporada alta: 30 de octubre–2 de noviembre de 2026 y 20 de diciembre de 2026–6 de enero de 2027 (inclusive). Suburban, Hiace / Transit y Crafter: +$500 MXN por servicio y unidad. Sedán sin cambio. Selecciona la fecha del servicio para ver el total ajustado. Se conserva el tratamiento de IVA de tarjeta/factura.</p>
+<p class="seasonal-note" style="grid-column:1/-1">Selecciona tu fecha de viaje para consultar la tarifa aplicable.</p>
               <div class="quote-row">
                 <div class="quote-field">
                   <label for="qName">Nombre completo *</label>
@@ -1920,7 +1928,7 @@
               </div>
 
               <p class="quote-note">
-                La solicitud o cotización no confirma automáticamente el servicio. Una vez revisados disponibilidad, tarifa y datos operativos, BESTUR enviará una confirmación con folio y datos definitivos. El servicio se considera totalmente confirmado únicamente cuando recibes esa confirmación de BESTUR.
+                Tu reserva queda confirmada cuando recibes el folio y los detalles definitivos de BESTUR.
               </p>
             </form>
           </div>
@@ -2155,7 +2163,7 @@
           <article class="premium-card">
             <small>AIFA</small>
             <h3>Aeropuerto Internacional Felipe Ángeles</h3>
-            <p>Ruta disponible bajo solicitud. Utiliza la misma referencia tarifaria y el mismo margen operativo autorizado que AICM.</p>
+            <p>Solicita tu traslado privado desde o hacia el Aeropuerto Felipe Ángeles.</p>
             <div class="card-actions">
               <a class="btn-outline" href="#reservar">Cotizar AIFA</a>
             </div>
@@ -2194,7 +2202,7 @@
             <h3>Recorrido a pie por San Miguel</h3>
             <p>Experiencia caminando por el centro histórico para conocer plazas, templos, arquitectura, historia local y vida cultural.</p>
             <div class="card-actions">
-              <a class="btn-outline" href="/tours/walking-tour-san-miguel/">Ver información</a>
+              <a class="btn-outline" href="/tours/san-miguel-de-allende/#price-walking">Ver información</a>
               <a class="btn-soft" href="#reservar">Cotizar</a>
             </div>
           </article>
@@ -2224,7 +2232,7 @@
             <h3>Guanajuato + Dolores Hidalgo + Atotonilco</h3>
             <p>Una ruta de día completo que combina tres destinos históricos importantes del estado de Guanajuato.</p>
             <div class="card-actions">
-              <a class="btn-outline" href="/tours/guanajuato-dolores-atotonilco/">Ver información</a>
+              <a class="btn-outline" href="/tours/guanajuato-dolores-hidalgo-atotonilco/">Ver información</a>
               <a class="btn-soft" href="#reservar">Cotizar</a>
             </div>
           </article>
@@ -2254,7 +2262,7 @@
             <h3>Bernal y viñedos</h3>
             <p>Ruta privada hacia Peña de Bernal y la zona de viñedos para combinar paisaje, cultura regional y experiencias de vino.</p>
             <div class="card-actions">
-              <a class="btn-outline" href="/tours/bernal-vinedos/">Ver información</a>
+              <a class="btn-outline" href="/?experiencia=bernal#reservar">Cotizar Bernal y viñedos</a>
               <a class="btn-soft" href="/vinedos/">Ver también viñedos</a>
             </div>
           </article>
@@ -2574,10 +2582,8 @@ window.besturAirportPoint=(function(c){
 </script>
 <script>
       // Approved seasonal supplement: service date, once per vehicle/service.
-      function seasonalAmount(date, vehicle){
-        const peak = (date >= '2026-10-30' && date <= '2026-11-02') ||
-          (date >= '2026-12-20' && date <= '2027-01-06');
-        return peak && /^(suburban|van|crafter|hiace(?: \/ transit)?)$/i.test(vehicle || '') ? 500 : 0;
+      function seasonalAmount(date){
+        return window.besturPeakSeason.surcharge(date);
       }
       function seasonalRate(rate, date){
         if(!rate) return rate;
@@ -2957,7 +2963,7 @@ window.besturAirportPoint=(function(c){
           page_code: PAGE_CODE,
           language: PAGE_LANGUAGE,
           service: service,
-          route: buildRoute(service),
+          route: [buildRoute(service),window.besturRoundTrip?.segment()].filter(Boolean).join(' · '),
           name: getVal('qName'),
           phone: getVal('qPhone'),
           email: getVal('qEmail'),
@@ -3636,8 +3642,8 @@ window.besturAirportPoint=(function(c){
           'Esta solicitud aún no confirma el servicio. Quedo atento(a) a la confirmación de BESTUR.'
         ].join('\n');
 
-        document.getElementById('qPreview').textContent = message;
-        return message;
+        const augmented=window.besturRoundTrip?.append(message,{"preview":"qPreview","send":"sendWhatsappBtn","direction":"qService","date":"qDate","time":"qFlightTime","flight":"qFlightNumber","pax":"qPassengers","pick":"qPickupAddress","drop":"qDropoffAddress","airport":"qAirport","service":"qService","allowed":["Traslado a aeropuerto","Llegada desde aeropuerto"]},buildRequest) ?? message;document.getElementById('qPreview').textContent = augmented;
+        return augmented;
       }
 
       let formStarted = false;
@@ -3662,7 +3668,7 @@ window.besturAirportPoint=(function(c){
 
       document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
         const message = buildRequest();
-        if(!validateForm()) return;
+        if(!validateForm() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();
         recordLead();
         recordEvent('form_submit', 'channel=whatsapp; button=sendWhatsappBtn');
         recordEvent('whatsapp_click', 'button=sendWhatsappBtn; channel=whatsapp');
@@ -3672,7 +3678,7 @@ window.besturAirportPoint=(function(c){
 
       document.getElementById('sendEmailBtn').addEventListener('click', () => {
         const message = buildRequest();
-        if(!validateForm()) return;
+        if(!validateForm() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();
         recordLead();
         recordEvent('form_submit', 'channel=email; button=sendEmailBtn');
         const subject = encodeURIComponent('Solicitud de servicio BESTUR');
@@ -3682,7 +3688,7 @@ window.besturAirportPoint=(function(c){
 
       document.getElementById('copyRequestBtn').addEventListener('click', async () => {
         const message = buildRequest();
-        if(!validateForm()) return;
+        if(!validateForm() || window.besturRoundTrip?.validate() === false) return;
         try{
           await navigator.clipboard.writeText(message);
           alert('Solicitud copiada al portapapeles.');

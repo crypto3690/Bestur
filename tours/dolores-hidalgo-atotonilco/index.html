@@ -806,6 +806,7 @@
     ]
   }
   </script>
+<script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 
 <body>
@@ -890,7 +891,7 @@
         <div class="glass hero-visual" aria-label="Imágenes de Dolores Hidalgo y Atotonilco">
           <div class="photo-frame main">
             <img src="/assets/tours/dolores-atoto/dolores-atotonilco-hero-besturpng.png" alt="Tour privado a Dolores Hidalgo y Atotonilco desde San Miguel de Allende" fetchpriority="high" />
-            <div class="photo-fallback">Sube aquí:<br><strong>dolores-atotonilco-hero-bestur.webp</strong></div>
+            <div class="photo-fallback">Imagen no disponible</div>
             <div class="hero-badge">
               <small>Historia · Patrimonio · Tradición</small>
               <strong>Dos destinos conectados por una parte decisiva de la historia de México.</strong>
@@ -1180,7 +1181,7 @@
         <div class="section-head">
           <span class="kicker">Proceso BESTUR</span>
           <h2 class="title">Cotiza, valida y recibe tu <em>confirmación</em></h2>
-          <p class="copy">Un proceso sencillo para pasar de la intención a un servicio operativamente confirmado.</p>
+          <p class="copy">Solicita una cotización y recibe los detalles de tu recorrido.</p>
         </div>
 
         <div class="process-grid">
@@ -1351,9 +1352,7 @@
               </div>
 
               <p class="quote-note">
-                La solicitud o cotización no confirma automáticamente el servicio. Una vez revisados disponibilidad,
-                tarifa y datos operativos, BESTUR enviará una confirmación con folio y datos definitivos.
-                El servicio se considera totalmente confirmado únicamente cuando recibes esa confirmación de BESTUR.
+                Tu reserva queda confirmada cuando recibes el folio y los detalles definitivos de BESTUR.
               </p>
             </form>
           </div>
@@ -1587,15 +1586,15 @@
         return n ? (n=>{const m=Math.round((n+1e-8)*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(n) : 'Cotización especial';
       }
 
-      function rateFor(pax){
+      function rateFor(pax,date){
         const n = Number(pax || 0);
         if(!n) return null;
-        return RATES.find(x => n <= x.max) || null;
+        return window.besturPeakSeason.adjust(RATES.find(x => n <= x.max) || null,date);
       }
 
       function quickUpdate(){
         const pax = Number($('quickPax').value || 0);
-        const rate = rateFor(pax);
+        const rate = rateFor(pax,$('quickDate').value);
 
         if(!pax){
           $('quickLabel').textContent = 'Referencia';
@@ -1622,7 +1621,8 @@
         buildRequest();
       });
       $('quickDate').addEventListener('change', () => {
-        if($('quickDate').value) $('qDate').value = $('quickDate').value;
+        $('qDate').value = $('quickDate').value;
+        quickUpdate();
         buildRequest();
       });
 
@@ -1710,7 +1710,7 @@
 
       function buildRequest(){
         const pax = Number(val('qPassengers') || 0);
-        const rate = rateFor(pax);
+        const rate = rateFor(pax,val('qDate'));
 
         if(!rate){
           $('sumVehicle').textContent = pax > 20 ? 'Cotización especial' : 'Por definir';

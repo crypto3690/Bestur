@@ -708,6 +708,9 @@
       .float-wa-text strong{font-size:12px}
     }
   </style>
+  <link rel="stylesheet" href="/assets/airport-roundtrip.css">
+  <script src="/assets/airport-roundtrip.js"></script>
+<script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 
 <body>
@@ -830,7 +833,7 @@
             </div>
 
             <form class="quick-quote-form" id="quickAirportForm" onsubmit="return false;">
-<p class="seasonal-note" style="grid-column:1/-1">Tarifas de temporada alta: 30 de octubre–2 de noviembre de 2026 y 20 de diciembre de 2026–6 de enero de 2027 (inclusive). Suburban, Hiace / Transit y Crafter: +$500 MXN por servicio y unidad. Sedán sin cambio. Selecciona la fecha del servicio para ver el total ajustado. Se conserva el tratamiento de IVA de tarjeta/factura.</p>
+<p class="seasonal-note" style="grid-column:1/-1">Selecciona tu fecha de viaje para consultar la tarifa aplicable.</p>
               <div class="quick-row">
                 <div class="field">
                   <label for="quickAirport">Aeropuerto</label>
@@ -1051,7 +1054,7 @@
           <article class="process-card">
             <div class="num">3</div>
             <h3>Revisamos la solicitud</h3>
-            <p>BESTUR valida disponibilidad, ruta, vehículo sugerido, tarifa y datos operativos antes de confirmar.</p>
+            <p>Te compartimos la ruta, el vehículo y la tarifa antes de confirmar tu traslado.</p>
           </article>
 
           <article class="process-card">
@@ -1240,7 +1243,7 @@
 
           <details>
             <summary>¿Con cuánto tiempo debo salir de San Miguel de Allende?</summary>
-            <p>Como referencia operativa, recomendamos salir 3 horas y 30 minutos antes de la hora del vuelo para BJX y QRO, y 7 horas antes para AICM y AIFA.</p>
+            <p>Recomendamos salir 3 horas y 30 minutos antes de la hora del vuelo para BJX y QRO, y 7 horas antes para AICM y AIFA.</p>
           </details>
 
           <details>
@@ -1350,10 +1353,8 @@ window.besturAirportPoint=(function(c){
 </script>
 <script>
       // Approved seasonal supplement: service date, once per vehicle/service.
-      function seasonalAmount(date, vehicle){
-        const peak = (date >= '2026-10-30' && date <= '2026-11-02') ||
-          (date >= '2026-12-20' && date <= '2027-01-06');
-        return peak && /^(suburban|van|crafter|hiace(?: \/ transit)?)$/i.test(vehicle || '') ? 500 : 0;
+      function seasonalAmount(date){
+        return window.besturPeakSeason.surcharge(date);
       }
       function seasonalRate(rate, date){
         if(!rate) return rate;
@@ -1565,8 +1566,8 @@ window.besturAirportPoint=(function(c){
           'Esta solicitud aún no confirma el servicio. Quedo atento(a) a la confirmación de BESTUR.'
         ].filter(Boolean).join('\n');
 
-        document.getElementById('preview').textContent=message;
-        return message;
+        const augmented=window.besturRoundTrip?.append(message,{"preview":"preview","send":"whatsappBtn","direction":"direction","date":"date","time":"flightTime","flight":"flight","pax":"passengers","pick":"location","drop":"location","airport":"airport"},buildMessage) ?? message;document.getElementById('preview').textContent=augmented;
+        return augmented;
       }
 
       function validate(){
@@ -1658,13 +1659,13 @@ window.besturAirportPoint=(function(c){
 
       document.getElementById('whatsappBtn').addEventListener('click',()=>{
         const message=buildMessage();
-        if(!validate()) return;
+        if(!validate() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();
         window.open('https://wa.me/524151035353?text='+encodeURIComponent(message),'_blank','noopener');
       });
 
       document.getElementById('copyBtn').addEventListener('click',async()=>{
         const message=buildMessage();
-        if(!validate()) return;
+        if(!validate() || window.besturRoundTrip?.validate() === false) return;
         try{
           await navigator.clipboard.writeText(message);
           alert('Solicitud copiada al portapapeles.');

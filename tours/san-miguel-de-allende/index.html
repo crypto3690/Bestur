@@ -851,6 +851,7 @@
     ]
   }
   </script>
+<script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 
 <body>
@@ -1434,9 +1435,7 @@
               </div>
 
               <p class="quote-note">
-                La solicitud o cotización no confirma automáticamente el servicio. Una vez revisados disponibilidad,
-                tarifa y datos operativos, BESTUR enviará una confirmación con folio y datos definitivos.
-                El servicio se considera totalmente confirmado únicamente cuando recibes esa confirmación de BESTUR.
+                Tu reserva queda confirmada cuando recibes el folio y los detalles definitivos de BESTUR.
               </p>
             </form>
           </div>
@@ -1636,11 +1635,11 @@
       function modeLabel(mode){ return mode === 'vehicle' ? 'Tour en vehículo' : 'Walking Tour'; }
       function duration(mode){ return mode === 'vehicle' ? '3 horas aprox.' : '2 horas aprox.'; }
 
-      function findRate(mode, pax){
+      function findRate(mode, pax,date){
         const n = Number(pax || 0);
         if(!n) return null;
         const list = mode === 'vehicle' ? VEHICLE : WALKING;
-        return list.find(x => n <= x.max) || null;
+        return window.besturPeakSeason.adjust(list.find(x => n <= x.max) || null,date);
       }
 
       /* Tabs and mode cards */
@@ -1751,7 +1750,7 @@
       function buildRequest(){
         const mode = val('qMode') || 'walking';
         const pax = Number(val('qPassengers') || 0);
-        const rate = findRate(mode,pax);
+        const rate = findRate(mode,pax,val('qDate'));
 
         $('sumMode').textContent = modeLabel(mode);
         $('sumDuration').textContent = duration(mode);

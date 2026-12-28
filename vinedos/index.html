@@ -1102,6 +1102,7 @@
     ]
   }
   </script>
+<script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 
 <body>
@@ -1661,9 +1662,7 @@
               </div>
 
               <p class="quote-note">
-                La solicitud o cotización no confirma automáticamente el servicio. Una vez revisados disponibilidad,
-                tarifa y datos operativos, BESTUR enviará una confirmación con folio y datos definitivos.
-                El servicio se considera totalmente confirmado únicamente cuando recibes esa confirmación de BESTUR.
+                Tu reserva queda confirmada cuando recibes el folio y los detalles definitivos de BESTUR.
               </p>
             </form>
           </div>
@@ -1852,7 +1851,7 @@
         return vineyard === 'Otro viñedo / ruta especial';
       }
 
-      function quoteFor(vineyard, passengers, hours){
+      function quoteFor(vineyard, passengers, hours,date){
         const v = vehicleFor(passengers);
         const h = Math.max(3, Number(hours || 3));
 
@@ -1869,7 +1868,7 @@
         }
 
         const extraHours = Math.max(0,h - 3);
-        const totalCash = v.cash + (extraHours * v.extra);
+        const totalCash = window.besturPeakSeason.add(v.cash,date) + (extraHours * v.extra);
         const totalCard = totalCash * 1.16;
 
         return {
@@ -1975,7 +1974,7 @@
           return;
         }
 
-        const quote = quoteFor(vineyard, passengers, 3);
+        const quote = quoteFor(vineyard, passengers, 3,quickDate.value);
         const pickup = time ? to12h(subtract45(time)) : 'Por definir';
 
         quickResultLabel.textContent = quote.vehicle;
@@ -2047,7 +2046,7 @@
         const hours = Number(val('qHours') || 3);
         const reservationTime = val('qReservationTime');
         const pickupTime = reservationTime ? to12h(subtract45(reservationTime)) : 'Por definir';
-        const quote = quoteFor(vineyard, passengers, hours);
+        const quote = quoteFor(vineyard, passengers, hours,val('qDate'));
         const actualVineyard = vineyard === 'Otro viñedo / ruta especial'
           ? (other || 'Otro viñedo / ruta especial')
           : (vineyard || 'Por definir');
