@@ -26,6 +26,8 @@ Esta bitácora concentra los cambios digitales y los resultados comerciales de b
 
 | 2026-10-29 | BJX — inglés | Suburban $2,835 MXN efectivo/transferencia y $3,289 MXN con IVA; tarjeta, cotizador y datos estructurados actualizados | Igualar tarifa autorizada en español | Actualizado y verificado en GitHub; despliegue público pendiente | Commit 776dba55171ae37d02e11bb35395848d913af781. Lectura posterior coincide exactamente. Siguiente paso: verificar página pública. |
 
+| 2026-12-30 | Inicio ES/EN — HOME-ES, HOME-EN | Cotizador simplificado en tres bloques: ida/redondo, tarifas por trayecto y experiencias según estancia. Alojamiento y vuelo opcionales; sin campo Maps ni aerolínea. Ubicación fuera de ciudad sujeta a cotización. | Reducir fricción y mejorar venta cruzada sin alterar tarifarios ni contenido SEO | Propuesta en rama de revisión; no publicada | Pruebas locales Chromium ES/EN de ida, redondo con fechas distintas, aeropuerto y pasajeros alternos, ubicación especial, validación, captura aislada y diseño móvil. EN incorpora registro con esquema existente; no se enviaron solicitudes reales. Revisar junto con PR de tarifas 2027 antes del despliegue. |
+
 ## 2. Redes sociales
 
 | Fecha | Canal | Publicación / campaña | Objetivo | Inversión | Resultado | Próximo paso |
