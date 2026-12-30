@@ -1,0 +1,59 @@
+/* Scoped to the two home pages; airport and tour pages keep their existing forms. */
+.bestur-home-grid{display:flex!important;flex-direction:column;gap:20px}
+.bestur-home-grid>.quote-panel,.bestur-home-grid>.quote-intro,.bestur-home-grid>.quote-info{width:100%;min-width:0;position:relative;top:auto}
+.bestur-home-grid>.quote-intro .quote-list,.bestur-home-grid>.quote-info .quote-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.bestur-home-form{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,.92fr);gap:14px!important;align-items:start}
+.bestur-home-form.no-experiences{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.bestur-home-panel{border:1px solid rgba(100,180,227,.28);background:rgba(5,36,64,.62);border-radius:20px;min-width:0;padding:20px;display:grid;gap:12px;align-content:start;scroll-margin-top:120px;color:#fff}
+.bestur-home-panel .bestur-home-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,2.6vw,2rem)!important;line-height:1.1!important;margin:0!important;color:#fff}
+.bestur-home-panel .bestur-home-muted,.bestur-home-panel .bestur-home-summary-note,.bestur-home-panel .bestur-home-duration{color:rgba(230,247,255,.78);font-size:.9rem;line-height:1.45;margin:0}
+.bestur-home-stack{display:grid;gap:12px;min-width:0}
+.bestur-home-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.bestur-home-panel .field,.bestur-home-panel .quote-field{min-width:0}
+.bestur-home-panel .quote-field select,.bestur-home-panel .quote-field input,.bestur-home-panel .field input,.bestur-home-panel .field select{min-width:0;width:100%;font:inherit}
+.bestur-home-panel #besturAirportPoint{display:grid;gap:7px}
+.bestur-home-panel .bestur-home-toggle{display:flex;align-items:center;gap:10px;min-height:42px;font-weight:800;cursor:pointer;background:#092b48;border:1px solid #346a91;border-radius:12px;padding:9px 11px}
+.bestur-home-toggle input{appearance:auto;width:20px;height:20px;min-width:20px;accent-color:#2ba4e8}
+.bestur-home-return{display:grid;gap:10px;background:rgba(21,85,132,.20);border-radius:12px;padding:12px;border:1px solid rgba(98,170,214,.35)}
+.bestur-home-panel .summary-grid,.bestur-home-panel .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.bestur-home-panel .summary-main:first-child,.bestur-home-panel .summary-box:first-child{grid-column:1/-1}
+.bestur-home-panel .summary-box{min-width:0;padding:11px}
+.bestur-home-panel .summary-box small{font-size:.75rem;line-height:1.2}
+.bestur-home-panel .summary-box strong{font-size:.97rem;line-height:1.3;overflow-wrap:anywhere}
+.bestur-home-total{display:grid;gap:7px;border-radius:14px;background:#06334c;border:1px solid #3988aa;padding:13px}
+.bestur-home-total p,.bestur-home-total small{margin:0;font-size:.85rem;color:#d0e5ef;line-height:1.4}
+.bestur-home-rate-total{font-size:1rem;color:#fff}
+.bestur-home-more{padding:10px 0;border-top:1px solid rgba(136,198,236,.25);min-width:0}
+.bestur-home-more summary{cursor:pointer;font-weight:750;color:#d2e7fa;line-height:1.45;font-size:.9rem}
+.bestur-home-more[open]>*:not(summary){margin-top:10px}
+.bestur-home-panel .quote-preview,.bestur-home-panel .preview{max-height:300px;overflow:auto;min-height:100px}
+.bestur-home-panel .quote-actions,.bestur-home-panel .form-actions{display:grid!important;grid-template-columns:1fr;gap:9px}
+.bestur-home-panel .quote-actions button,.bestur-home-panel .form-actions button,.bestur-home-primary{width:100%;white-space:normal;min-height:44px;justify-content:center}
+.bestur-home-cards{display:grid;gap:12px}
+.bestur-home-card{min-width:0;display:grid;grid-template-columns:1fr;border:1px solid rgba(135,194,232,.33);border-radius:16px;overflow:hidden;background:rgba(1,27,46,.75)}
+.bestur-home-card.selected{border-color:#39c780}
+.bestur-home-card img{width:100%;aspect-ratio:420/180;height:auto;object-fit:cover;display:block}
+.bestur-home-card-content{padding:12px;display:grid;gap:7px}
+.bestur-home-card-content strong{color:#fff;font-size:1rem}
+.bestur-home-card-content p{font-size:.85rem;color:rgba(228,245,255,.8);margin:0;line-height:1.4}
+.bestur-home-link{font-size:.85rem;color:#a9ddff;text-decoration:underline;justify-self:start}
+.bestur-home-add{background:#0b4267;color:#fff;border:1px solid #427da7;border-radius:10px;min-height:40px;padding:8px;font:inherit;font-size:.86rem;cursor:pointer;text-align:left;font-weight:700}
+.bestur-home-add[aria-pressed="true"]{background:#174d39;border-color:#39c780}
+.bestur-home-form [hidden],.bestur-home-legacy{display:none!important}
+.bestur-home-form :focus-visible{outline:2px solid #69c8ff;outline-offset:2px}
+@media(max-width:1120px){.bestur-home-form,.bestur-home-form.no-experiences{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bestur-home-recommendations{grid-column:1/-1}.bestur-home-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}}
+@media(max-width:680px){.bestur-home-form,.bestur-home-form.no-experiences{grid-template-columns:minmax(0,1fr)}.bestur-home-panel{padding:15px;gap:10px}.bestur-home-grid>.quote-panel{padding:12px}.bestur-home-recommendations{grid-column:auto}.bestur-home-cards{grid-template-columns:1fr}.bestur-home-card{grid-template-columns:minmax(100px,38%) minmax(0,1fr)}.bestur-home-card img{height:100%;aspect-ratio:auto;object-fit:cover}.bestur-home-two{grid-template-columns:1fr}.bestur-home-panel .summary-grid,.bestur-home-panel .summary{grid-template-columns:minmax(0,1fr)!important}}
+
+.bestur-home-toggle{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px!important;gap:4px!important}
+.bestur-home-toggle button{border:1px solid transparent;border-radius:9px;min-height:38px;background:transparent;color:#d3ebff;font:inherit;font-size:.86rem;font-weight:800;padding:7px 5px;cursor:pointer}
+.bestur-home-toggle button[aria-pressed="true"]{background:#176594;color:#fff;border-color:#4db3ed}
+.bestur-home-panel .summary-box.summary-main,.bestur-home-panel .summary-box.summary-price{grid-column:span 1}
+.bestur-home-panel .summary-box.summary-main:first-child,.bestur-home-panel .summary-box:first-child{grid-column:1/-1}
+.bestur-home-panel .summary-box{min-height:0!important;border-radius:13px}
+.bestur-home-form.has-roundtrip .bestur-home-first-price{display:none!important}
+.bestur-home-return .bestur-home-more{margin:0;padding:8px 0 0}
+.bestur-home-card img{aspect-ratio:420/155}
+@media(max-width:680px){.bestur-home-card img{aspect-ratio:auto}.bestur-home-panel .summary-box.summary-main,.bestur-home-panel .summary-box.summary-price{grid-column:span 1}}
+
+/* Avoid generic WhatsApp CTA obscuring or bypassing the active quote on mobile. */
+@media(max-width:680px){body.bestur-quote-visible .float-wa{display:none!important}.bestur-home-more summary{padding:5px 0}}
