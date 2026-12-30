@@ -57,3 +57,6 @@
 
 /* Avoid generic WhatsApp CTA obscuring or bypassing the active quote on mobile. */
 @media(max-width:680px){body.bestur-quote-visible .float-wa{display:none!important}.bestur-home-more summary{padding:5px 0}}
+
+.bestur-home-special{display:flex;align-items:flex-start;gap:9px;color:#d2e7fa;font-size:.87rem;line-height:1.4;cursor:pointer;font-weight:500}
+.bestur-home-special input{appearance:auto;flex:0 0 19px;width:19px;height:19px;min-width:19px;margin:0;accent-color:#2ba4e8}
