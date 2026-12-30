@@ -160,8 +160,8 @@
     @media(max-width:1160px){:root{--header:84px}.header-inner{grid-template-columns:auto auto;justify-content:space-between}.nav,.lang,.header-actions>.btn-wa{display:none}.burger{display:grid;place-items:center}.hero-grid,.fleet-proof-card,.trajectory-grid,.quote-grid,.location-grid{grid-template-columns:1fr}.hero-grid{gap:24px}.hero-visual{max-width:900px}.quote-info{position:relative;top:auto}.steps,.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:700px){:root{--header:76px}.container{width:min(calc(100% - 28px),var(--max))}.section{padding:70px 0}.hero{padding:calc(var(--header) + 34px) 0 50px;min-height:auto}.hero h1{font-size:clamp(3.2rem,15vw,5rem)}.hero-image{height:300px}.quick-grid,.steps,.grid-4,.grid-3,.row,.summary,.two-col,.capacity-grid,.footer-grid{grid-template-columns:1fr}.hero-actions,.form-actions,.location-actions{flex-direction:column}.btn,.btn-outline,.btn-wa,.btn-soft{width:100%}.fleet-proof-copy,.quote-info,.quote-panel,.location-card,.trajectory-copy{padding:22px}.fleet-proof-image{min-height:320px}.float-wa{left:12px;right:12px;bottom:12px;text-align:center}}
   </style>
-  <link rel="stylesheet" href="/assets/airport-roundtrip.css">
-  <script src="/assets/airport-roundtrip.js"></script>
+  <link rel="stylesheet" href="/assets/home-booking.css?v=20261230">
+  <script src="/assets/home-booking.js?v=20261230"></script>
 <script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 <body>
@@ -288,6 +288,7 @@
             <h2>Service request form</h2>
             <p>Complete the information you have. The preview updates automatically before you open WhatsApp or email.</p>
             <form class="form-grid" id="quoteForm" onsubmit="return false;">
+<p class="seasonal-note">Select your travel date to see the applicable rate.</p>
               <div class="row"><div class="field"><label for="qName">Full name *</label><input id="qName" type="text" autocomplete="name" placeholder="e.g. Maria Lopez" /></div><div class="field"><label for="qPhone">Phone / WhatsApp *</label><input id="qPhone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000" /></div></div>
               <div class="row"><div class="field"><label for="qEmail">Email</label><input id="qEmail" type="email" autocomplete="email" placeholder="guest@email.com" /></div><div class="field"><label for="qDate">Service date *</label><input id="qDate" type="date" /></div></div>
               <div class="row"><div class="field"><label for="qService">Type of service *</label><select id="qService"><option value="">Select a service</option><option value="Airport transfer">Airport transfer</option><option value="Private tour">Private tour</option><option value="Winery transportation">Winery transportation</option><option value="Wedding transportation">Wedding transportation</option><option value="Group transportation">Group transportation</option><option value="Special private service">Special private service</option></select></div><div class="field"><label for="qPassengers">Number of passengers *</label><input id="qPassengers" type="number" min="1" placeholder="e.g. 6" /></div></div>
@@ -296,17 +297,12 @@
               <div class="dynamic" id="airportBlock">
                 <h3>Airport details</h3>
                 <div class="row"><div class="field"><label for="qAirport">Airport</label><select id="qAirport"><option value="">Select airport</option><option value="BJX">BJX · Bajío / León</option><option value="QRO">QRO · Querétaro</option><option value="MEX">MEX · Mexico City Airport</option><option value="AIFA">AIFA · Felipe Ángeles</option></select></div><div class="field"><label for="qDirection">Direction</label><select id="qDirection"><option value="">Select direction</option><option value="Arrival to San Miguel de Allende">Airport → San Miguel de Allende</option><option value="Departure from San Miguel de Allende">San Miguel de Allende → Airport</option></select></div></div>
-                <div class="row"><div class="field"><label for="qFlight">Flight number</label><input id="qFlight" type="text" placeholder="e.g. UA 1089" /></div><div class="field"><label for="qAirline">Airline</label><input id="qAirline" type="text" placeholder="e.g. United, American, Aeromexico" /></div></div>
+                <div class="row"><div class="field"><label for="qFlight">Flight number</label><input id="qFlight" type="text" placeholder="e.g. UA 1089" /></div></div>
                 <div class="row"><div class="field"><label for="qFlightTime">Official flight / arrival time</label><input id="qFlightTime" type="time" /></div><div class="field"><label for="qPickup">Pickup address</label><input id="qPickup" type="text" placeholder="Hotel, Airbnb or address" /></div></div>
                 <div class="field"><label for="qDropoff">Drop-off address</label><input id="qDropoff" type="text" placeholder="Hotel, Airbnb or address" /></div><div class="field" id="besturAirportPoint">
  <label for="besturAirportZone">Location in San Miguel or surrounding area</label>
  <select id="besturAirportZone"><option value="">Select the location</option><option value="city">San Miguel city</option><option value="venue">Winery / hacienda</option><option value="other">Other location</option></select>
- <label for="besturAirportPin">Google Maps link (optional)</label>
- <input id="besturAirportPin" type="url" maxlength="400" placeholder="https://maps.app.goo.gl/…">
- <small>For wineries, haciendas and other points, share the exact entrance. We confirm the price and pickup time separately.</small>
- <div><a id="besturAirportMap" target="_blank" rel="noopener noreferrer" hidden>View route in Google Maps</a></div>
- <small id="besturAirportPinHint" aria-live="polite"></small>
- </div>
+</div>
                 <div class="tip" id="airportTip">Select an airport, direction and flight time to see the recommended pickup information.</div>
               </div>
 
@@ -445,48 +441,13 @@
   <a class="float-wa" href="https://wa.me/524151035353?text=I%20want%20to%20request%20a%20private%20service%20with%20BESTUR%0A%0AOrigin%3A%20bestur.mx%20*%20Home%20EN" target="_blank" rel="noopener">Request a quote on WhatsApp</a>
 
   <script>
-window.besturAirportPoint=(function(c){
- const by=id=>document.getElementById(id);
- const val=id=>String(by(id)?.value||'').trim();
- const airports={BJX:'Aeropuerto Internacional del Bajío (BJX), Silao, México',QRO:'Aeropuerto Internacional de Querétaro (QRO), México',MEX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AICM:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',CDMX:'Aeropuerto Internacional Benito Juárez (MEX), Ciudad de México',AIFA:'Aeropuerto Internacional Felipe Ángeles (NLU), México'};
- const isDeparture=()=>/^(?:salida|departure)/i.test(val(c.direction));
- const isArrival=()=>/^(?:llegada|arrival)/i.test(val(c.direction));
- function pin(){
-  const raw=val('besturAirportPin');
-  if(!raw)return '';
-  try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';
-   if(u.hostname==='maps.app.goo.gl'||(u.hostname==='goo.gl'&&u.pathname.startsWith('/maps'))||((u.hostname==='www.google.com'||u.hostname==='maps.google.com'||u.hostname==='www.google.com.mx'||u.hostname==='maps.google.com.mx')&&(u.pathname.startsWith('/maps')||u.hostname.startsWith('maps.'))))return u.href;
-  }catch(e){}return '';
- }
- function needsReview(){return val('besturAirportZone')!=='city';}
- function describe(){const z=by('besturAirportZone'),t=z?.selectedOptions?.[0]?.textContent||'';return [z?.value?(c.en?'Location type: ':'Tipo de ubicación: ')+t:'',pin()?(c.en?'Google Maps pin: ':'Pin de Google Maps: ')+pin():''].filter(Boolean).join('\n');}
- function makeUrl(address,code,departure){
-  if(!address||!airports[code])return '';
-  const q=new URLSearchParams({api:'1',origin:departure?address:airports[code],destination:departure?airports[code]:address,travelmode:'driving'});
-  return 'https://www.google.com/maps/dir/?'+q.toString();
- }
- function sync(){
-  const map=by('besturAirportMap');if(!map)return;
-  const raw=val('besturAirportPin'), point=pin();
-  const dest=val(isDeparture()?c.origin:c.a);
-  const addr=dest?(dest+(val('besturAirportZone')==='city'?', San Miguel de Allende, México':', Guanajuato, México')):'';
-  const route=(isArrival()||isDeparture())?makeUrl(addr,c.airport?val(c.airport):c.fixed,isDeparture()):'';
-  const href=point||route;
-  map.hidden=!href;if(href)map.href=href;else map.removeAttribute('href');
-  map.textContent=point?(c.en?'Open exact pin in Google Maps':'Abrir pin exacto en Google Maps'):c.target;
-  by('besturAirportPinHint').textContent=raw&&!point?(c.en?'Paste a valid link from Google Maps.':'Pega un enlace válido de Google Maps.'):'';
- }
- document.addEventListener('DOMContentLoaded',()=>{
-  for(const id of new Set([c.a,c.origin,c.airport,c.direction].filter(Boolean))){
-   by(id)?.addEventListener('input',sync);by(id)?.addEventListener('change',sync);
-  }
-  for(const id of ['besturAirportZone','besturAirportPin'])by(id)?.addEventListener(id==='besturAirportZone'?'change':'input',()=>{
-   sync();by(isDeparture()?c.origin:c.a)?.dispatchEvent(new Event('change',{bubbles:true}));
-  });
-  sync();
- });
- return {needsReview,describe,makeUrl,isDeparture,quote:c.needs};
-})({"en":true,"a":"qDropoff","origin":"qPickup","airport":"qAirport","direction":"qDirection","fixed":"AICM","target":"View route in Google Maps","needs":"Quote location"});
+
+window.besturAirportPoint={
+ needsReview:()=>document.getElementById('besturAirportZone')?.value!=='city',
+ isDeparture:()=>/^(salida|traslado a aeropuerto|departure)/i.test(document.getElementById('qDirection')?.value||''),
+ describe:()=>{const sel=document.getElementById('besturAirportZone');return sel?.value?'Location: '+sel.selectedOptions[0].textContent:'';},
+ quote:'Location quote'
+};
 </script>
 <script>
   (function(){
@@ -504,7 +465,7 @@ window.besturAirportPoint=(function(c){
 
     function rateFor(airport,pax){const r=airportRates[airport];pax=Number(pax||0);if(!r||!pax)return 0;if(pax<=2)return r[0];if(pax<=6)return r[1];if(pax<=10)return r[2];if(pax<=16)return r[3];return 0}
 
-    function attribution(){const p=new URLSearchParams(location.search),cur={utm_source:p.get('utm_source')||'',utm_medium:p.get('utm_medium')||'',utm_campaign:p.get('utm_campaign')||'',gclid:p.get('gclid')||'',fbclid:p.get('fbclid')||'',referrer:document.referrer||'',landing_page:location.href};let saved={};try{saved=JSON.parse(localStorage.getItem('bestur_attribution')||'{}')}catch(e){}const tracked=cur.utm_source||cur.utm_medium||cur.utm_campaign||cur.gclid||cur.fbclid;if(tracked||!saved.landing_page){localStorage.setItem('bestur_attribution',JSON.stringify(cur));return cur}return saved}
+    function attribution(){const p=new URLSearchParams(location.search),cur={utm_source:p.get('utm_source')||'',utm_medium:p.get('utm_medium')||'',utm_campaign:p.get('utm_campaign')||'',utm_content:p.get('utm_content')||'',utm_term:p.get('utm_term')||'',gclid:p.get('gclid')||'',fbclid:p.get('fbclid')||'',referrer:document.referrer||'',landing_page:location.href};let saved={};try{saved=JSON.parse(localStorage.getItem('bestur_attribution')||'{}')}catch(e){}const tracked=cur.utm_source||cur.utm_medium||cur.utm_campaign||cur.gclid||cur.fbclid;if(tracked||!saved.landing_page){localStorage.setItem('bestur_attribution',JSON.stringify(cur));return cur}return saved}
     const attr=attribution();
     function sourceCode(d){const s=String(d.utm_source||'').toLowerCase(),m=String(d.utm_medium||'').toLowerCase(),r=String(d.referrer||'').toLowerCase();if(d.gclid||(s.includes('google')&&['cpc','ppc','paid','paidsearch'].some(x=>m.includes(x))))return'GAD';if(s.includes('google')||r.includes('google.'))return'GOR';if(s.includes('instagram')||r.includes('instagram.'))return'IG';if(s.includes('facebook')||s==='fb'||r.includes('facebook.'))return'FB';if(s.includes('chatgpt')||s.includes('openai')||r.includes('chatgpt.')||r.includes('openai.'))return'AI';if(s)return'UTM';if(!r)return'DIR';return'REF'}
     const now=new Date();const requestId=['HOM',sourceCode(attr),String(now.getFullYear()).slice(-2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0'),String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0'),Math.random().toString(36).slice(2,6).toUpperCase()].join('-');$('requestIdView').textContent=requestId;
@@ -514,18 +475,32 @@ window.besturAirportPoint=(function(c){
     function airportSchedule(){const a=val('qAirport'),d=val('qDirection'),t=val('qFlightTime');if(!a||!d||!t)return'To be determined';if(d.startsWith('Arrival'))return'Official flight time: '+to12(t);const mins=(a==='BJX'||a==='QRO')?210:420;return to12(subFloor5(t,mins))}
     function updateTip(){const a=val('qAirport'),d=val('qDirection'),t=val('qFlightTime'),tip=$('airportTip');if(!a){tip.textContent='Select an airport, direction and flight time to see the recommended pickup information.';return}const hrs=(a==='BJX'||a==='QRO')?'3 hours 30 minutes':'7 hours';if(d.startsWith('Departure'))tip.textContent=t?`Recommended pickup from San Miguel de Allende: ${airportSchedule()}.`:`For departures, we recommend leaving San Miguel de Allende ${hrs} before the flight.`;else if(d.startsWith('Arrival'))tip.textContent='For arrivals, BESTUR uses the airline\'s official arrival time as the operating reference and monitors the flight for updates.';else tip.textContent=`For departures, we recommend leaving San Miguel de Allende ${hrs} before the flight.`}
 
-    function build(){dynamic();updateTip();const s=val('qService')||'To be determined',pax=val('qPassengers'),veh=vehicle(pax);$('serviceSummary').textContent=s;$('vehicleSummary').textContent=veh;let schedule='To be determined',cash='Direct quote',card='Direct quote';if(s==='Airport transfer'){schedule=airportSchedule();const r=window.besturPeakSeason.add(rateFor(val('qAirport'),pax),val('qDate'));if(besturAirportPoint.needsReview()){cash=card=besturAirportPoint.quote;if(besturAirportPoint.isDeparture())schedule='Confirm based on location'}else if(r){cash=money(r);card=money(r*1.16)}}$('scheduleSummary').textContent=schedule;$('cashSummary').textContent=cash;$('cardSummary').textContent=card;
+    const homeConfig={preview:'preview',send:'whatsappBtn',direction:'qDirection',date:'qDate',time:'qFlightTime',flight:'qFlight',pax:'qPassengers',pick:'qPickup',drop:'qDropoff',airport:'qAirport',service:'qService',allowed:['Airport transfer'],price:(airport,date,pax,zone)=>date&&zone==='city'?window.besturPeakSeason.add(rateFor(airport,pax),date):0,vehicle,format:money};
+    function build(){window.besturRoundTrip.prepare(homeConfig,build);dynamic();updateTip();const s=val('qService')||'To be determined',pax=val('qPassengers'),veh=vehicle(pax);$('serviceSummary').textContent=s;$('vehicleSummary').textContent=veh;let schedule='To be determined',cash='Direct quote',card='Direct quote';if(s==='Airport transfer'){schedule=airportSchedule();const r=homeConfig.price(val('qAirport'),val('qDate'),pax,val('besturAirportZone'));if(!val('qDate')){cash=card='Select travel date'}else if(besturAirportPoint.needsReview()){cash=card=besturAirportPoint.quote;if(besturAirportPoint.isDeparture())schedule='Confirm based on location'}else if(r){cash=money(r);card=money(r*1.16)}}$('scheduleSummary').textContent=schedule;$('cashSummary').textContent=cash;$('cardSummary').textContent=card;
       const lines=['BESTUR · Private Service Request','',`Folio: ${requestId}`,`Origin: bestur.mx * Home EN`,`Name: ${val('qName')||'To be determined'}`,`Phone / WhatsApp: ${val('qPhone')||'To be determined'}`,`Email: ${val('qEmail')||'Not provided'}`,`Date: ${fmtDate(val('qDate'))}`,`Service: ${s}`,`Passengers: ${pax||'To be determined'}`,`Suggested vehicle: ${veh}`,`Preferred language: ${val('qLanguage')||'English'}`];
-      if(s==='Airport transfer'){lines.push('',`Airport: ${val('qAirport')||'To be determined'}`,`Direction: ${val('qDirection')||'To be determined'}`,`Flight: ${val('qFlight')||'To be determined'}`,`Airline: ${val('qAirline')||'To be determined'}`,`Official flight / arrival time: ${to12(val('qFlightTime'))}`,`Recommended time / reference: ${schedule}`,`Pickup: ${val('qPickup')||'To be determined'}`,`Drop-off: ${val('qDropoff')||'To be determined'}`,besturAirportPoint.describe(),`Web rate reference: ${cash}`,`Card / invoice with 16% VAT: ${card}`)}
+      if(s==='Airport transfer'){lines.push('',`Airport: ${val('qAirport')||'To be determined'}`,`Direction: ${val('qDirection')||'To be determined'}`,`Flight: ${val('qFlight')||'To be determined'}`,`Official flight / arrival time: ${to12(val('qFlightTime'))}`,`Recommended time / reference: ${schedule}`,`Pickup: ${val('qPickup')||'To be determined'}`,`Drop-off: ${val('qDropoff')||'To be determined'}`,besturAirportPoint.describe(),`Web rate reference: ${cash}`,`Card / invoice with 16% VAT: ${card}`)}
       if(s==='Private tour'||s==='Winery transportation'){lines.push('',`Requested tour / destination: ${val('qTour')||'To be determined'}`,`Preferred start time: ${to12(val('qTourTime'))}`,`Starting point: ${val('qTourPickup')||'To be determined'}`,`Tour / assistance language: ${val('qTourLanguage')||'English'}`)}
       if(['Wedding transportation','Group transportation','Special private service'].includes(s)){lines.push('',`Event / service type: ${val('qEventType')||s}`,`Main venue / location: ${val('qVenue')||'To be determined'}`,`Pickup / origin: ${val('qEventPickup')||'To be determined'}`,`Destination / next stop: ${val('qEventDropoff')||'To be determined'}`,`General schedule: ${val('qEventSchedule')||'To be determined'}`)}
-      lines.push('',`Estimated payment method: ${val('qPayment')||'To be determined'}`,`Notes: ${val('qNotes')||'No additional notes'}`,'','This request does not confirm the service. I will wait for BESTUR\'s confirmation with the final operating details.');const msg=lines.join('\n');const augmented=window.besturRoundTrip?.append(msg,{"preview":"preview","send":"whatsappBtn","direction":"qDirection","date":"qDate","time":"qFlightTime","flight":"qFlight","pax":"qPassengers","pick":"qPickup","drop":"qDropoff","airport":"qAirport","service":"qService","allowed":["Airport transfer"]},build) ?? msg;$('preview').textContent=augmented;return augmented}
+      lines.push('',`Estimated payment method: ${val('qPayment')||'To be determined'}`,`Notes: ${val('qNotes')||'No additional notes'}`,'','This request does not confirm the service. I will wait for BESTUR\'s confirmation with the final operating details.');const msg=lines.join('\n');const augmented=window.besturRoundTrip?.append(msg) ?? msg;$('preview').textContent=augmented;return augmented}
     function validate(){for(const [id,label] of [['qName','full name'],['qPhone','phone / WhatsApp'],['qDate','service date'],['qService','type of service'],['qPassengers','number of passengers']]){if(!val(id)){alert('Please complete: '+label+'.');$(id).focus();return false}}return true}
     document.querySelectorAll('#quoteForm input,#quoteForm select,#quoteForm textarea').forEach(el=>{el.addEventListener('input',build);el.addEventListener('change',build)});
-    $('whatsappBtn').addEventListener('click',()=>{const msg=build();if(!validate() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();window.open('https://wa.me/524151035353?text='+encodeURIComponent(msg),'_blank','noopener')});
-    $('emailBtn').addEventListener('click',()=>{const msg=build();if(!validate() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();location.href='mailto:otbestur@gmail.com?subject='+encodeURIComponent('BESTUR service request · '+requestId)+'&body='+encodeURIComponent(msg)});
+
+    const PAGE_CODE='HOME-EN', PAGE_LANGUAGE='en';
+    const SHEETS_ENDPOINT='https://script.google.com/macros/s/AKfycbz8boFW8l_nk8BTPUHD9KDOK0FIoTQ99hAgZE5YW5PKoBO8P2OGqs-MGnwrl88NNE7N/exec';
+    function sendCapture(type,payload){fetch(SHEETS_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({record_type:type,payload})}).catch(()=>console.warn('BESTUR: unable to transmit capture'));}
+    function recordEvent(name,detail,id=requestId){const payload={timestamp:new Date().toISOString(),request_id:id,page_code:PAGE_CODE,language:PAGE_LANGUAGE,event_name:name,event_detail:String(detail||'').slice(0,500),landing_page:attr.landing_page||location.href,event_id:window.crypto?.randomUUID?.()||requestId+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)};window.dispatchEvent(new CustomEvent('bestur:event',{detail:payload}));}
+    function buildLeadPayload(){const s=val('qService'),pax=val('qPassengers');let route=s==='Airport transfer'?[val('qPickup'),val('qDropoff')].filter(Boolean).join(' → '):['Private tour','Winery transportation'].includes(s)?[val('qTourPickup'),val('qTour')].filter(Boolean).join(' → '):[val('qEventPickup'),val('qEventDropoff')].filter(Boolean).join(' → ');return {timestamp:new Date().toISOString(),request_id:requestId,page_code:PAGE_CODE,language:PAGE_LANGUAGE,service:s,route:[route,window.besturRoundTrip?.segment()].filter(Boolean).join(' · '),name:val('qName'),phone:val('qPhone'),email:val('qEmail'),service_date:val('qDate'),passengers:pax?Number(pax):'',suggested_vehicle:vehicle(pax),displayed_rate:window.besturRoundTrip?.rateText($('cashSummary').textContent+' | '+$('cardSummary').textContent),utm_source:attr.utm_source||'',utm_medium:attr.utm_medium||'',utm_campaign:attr.utm_campaign||'',utm_content:attr.utm_content||'',utm_term:attr.utm_term||'',gclid:attr.gclid||'',landing_page:attr.landing_page||location.href,referrer:attr.referrer||''};}
+    function recordLead(){window.dispatchEvent(new CustomEvent('bestur:lead',{detail:buildLeadPayload()}));}
+    window.addEventListener('bestur:lead',e=>sendCapture('lead',e.detail));window.addEventListener('bestur:event',e=>sendCapture('event',e.detail));
+    let formStarted=false; $('quoteForm').addEventListener('input',e=>{if(!formStarted){formStarted=true;recordEvent('form_start',e.target.id||'quoteForm');}});
+    document.querySelectorAll('a[href*="wa.me/"]').forEach((link,i)=>{link.addEventListener('click',e=>{e.preventDefault();const id=requestId+'-WA'+i,url=new URL(link.href);let msg=url.searchParams.get('text')||'I would like to request information';if(!msg.includes('Origin: bestur.mx'))msg+='\nOrigin: bestur.mx * HOME-EN';if(!/Folio:/i.test(msg))msg+='\nFolio: '+id;url.searchParams.set('text',msg);recordEvent('whatsapp_click','button='+(link.id||'whatsapp_link_'+i),id);window.open(url.toString(),'_blank','noopener,noreferrer');});});
+    document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&/^mailto:/i.test(a.getAttribute('href')))recordEvent('form_submit','contact_click:email:'+(a.id||a.textContent.trim()),requestId+'-EMAIL-'+Date.now());});
+    window.BESTUR_CAPTURE=Object.freeze({pageCode:PAGE_CODE,language:PAGE_LANGUAGE,requestId,buildLeadPayload});
+
+    $('whatsappBtn').addEventListener('click',()=>{const msg=build();if(!validate() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();recordLead();recordEvent('form_submit','channel=whatsapp; button=whatsappBtn');recordEvent('whatsapp_click','channel=whatsapp; button=whatsappBtn');window.open('https://wa.me/524151035353?text='+encodeURIComponent(msg),'_blank','noopener')});
+    $('emailBtn').addEventListener('click',()=>{const msg=build();if(!validate() || window.besturRoundTrip?.validate() === false) return;window.besturRoundTrip?.offers();recordLead();recordEvent('form_submit','channel=email; button=emailBtn');location.href='mailto:otbestur@gmail.com?subject='+encodeURIComponent('BESTUR service request · '+requestId)+'&body='+encodeURIComponent(msg)});
     $('copyBtn').addEventListener('click',async()=>{const msg=build();if(!validate() || window.besturRoundTrip?.validate() === false) return;try{await navigator.clipboard.writeText(msg);alert('Request copied to clipboard.')}catch(e){alert('Please copy the text from the preview.')}});
-    const minDate=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');$('qDate').min=minDate;build();
+    const minDate=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');$('qDate').min=minDate;build();recordEvent('page_view',document.title);
   })();
   </script>
 </body>
