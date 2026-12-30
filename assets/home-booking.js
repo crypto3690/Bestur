@@ -57,15 +57,19 @@
     function setTrip(on){toggle.checked=on;one.setAttribute('aria-pressed',String(!on));round.setAttribute('aria-pressed',String(on));repaint();}
     one.setAttribute('aria-pressed','true');round.setAttribute('aria-pressed','false');one.addEventListener('click',()=>setTrip(false));round.addEventListener('click',()=>setTrip(true));switcher.append(toggle,one,round);airportBasic.append(switcher);
     const dates=stack(basic,'bestur-home-two');move(dates,cfg.date,t('Fecha del servicio *','Service date *'));move(dates,cfg.pax,t('Pasajeros *','Passengers *'));
-    const zoneWrap=wrapper('besturAirportZone')||by('besturAirportPoint');if(zoneWrap){by('besturAirportZone').value='city';zoneWrap.classList.add(en?'field':'quote-field');airportBasic.append(zoneWrap);}
+    const zoneWrap=wrapper('besturAirportZone')||by('besturAirportPoint');
+    if(zoneWrap)by('besturAirportZone').value='city';
+    const outside=el('label','bestur-home-special'), special=el('input');
+    special.type='checkbox';special.id='besturOutsideCity';
+    outside.append(special,el('span','',t('Algún traslado es fuera de San Miguel ciudad (cotización especial)','A transfer is outside San Miguel city (custom quote)')));
+    airportBasic.append(outside);
     returnBasic=stack(basic,'bestur-home-return');returnBasic.hidden=true;
     returnBasic.append(el('strong','',t('Segundo traslado','Second transfer')));
     const rDate=field('besturRtDate',t('Fecha del segundo traslado *','Second transfer date *'),'date');returnBasic.append(rDate.wrap);
     const opts=airportOptions;
-    const advanced=el('details','bestur-home-more');advanced.append(el('summary','',t('Cambiar aeropuerto, pasajeros o ubicación','Change airport, passengers or location')));returnBasic.append(advanced);
+    const advanced=el('details','bestur-home-more');advanced.append(el('summary','',t('Cambiar aeropuerto o pasajeros','Change airport or passengers')));returnBasic.append(advanced);
     advanced.append(field('besturRtAirport',t('Aeropuerto del segundo traslado','Second transfer airport'),'select',{choices:[['',t('Mismo aeropuerto','Same airport')],...opts]}).wrap);
     advanced.append(field('besturRtPax',t('Pasajeros (si cambia)','Passengers (if different)'),'number',{placeholder:t('Igual que el primero','Same as first leg')}).wrap);
-    advanced.append(field('besturRtZone',t('Ubicación del segundo traslado','Second transfer location'),'select',{choices:[['',t('Misma ubicación','Same location')],['city',t('San Miguel ciudad','San Miguel city')],['venue',t('Hacienda / viñedo','Hacienda / winery')],['other',t('Otro punto','Other location')]]}).wrap);
     if(tour)basic.append(tour);if(event)basic.append(event);
     if(season)basic.append(season);
     quoteButton=el('button','btn bestur-home-primary',t('Consultar tarifa','View quote'));quoteButton.type='button';col1.append(quoteButton);
@@ -104,6 +108,7 @@
     const legacy=el('div','bestur-home-legacy');legacy.hidden=true;
     for(const id of [cfg.pick,cfg.drop]){const input=by(id);if(input)legacy.append(input);}
     if(originalAirport)legacy.append(originalAirport);
+    if(zoneWrap&&!legacy.contains(zoneWrap))legacy.append(zoneWrap);
     // The old containers now contain no required UI; retain the old field IDs above.
     form.replaceChildren(col1,col2,col3,legacy);
     if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>document.body.classList.toggle('bestur-quote-visible',entries.some(entry=>entry.isIntersecting)),{rootMargin:'-80px 0px -40px 0px'});observer.observe(form);}
@@ -128,6 +133,7 @@
     if(!form)return;
     const airport=isAirport(),ready=directionReady(),arr=isArrival(),code=v(cfg.airport),date=v(cfg.date);
     airportBasic.hidden=!airport;airportDetails.hidden=!airport;returnBasic.hidden=!active();returnDetails.hidden=!active();
+    const zone=by('besturAirportZone');if(zone)zone.value=by('besturOutsideCity')?.checked?'other':'city';
     const a=by(cfg.pick),b=by(cfg.drop),local=v('besturLocalPoint'),airportName=airports[code]||'';
     if(a&&b){a.value=ready?(arr?airportName:local):'';b.value=ready?(arr?local:airportName):'';}
     const d=by('besturRtDate');if(arr){d.min=date||by(cfg.date).min;d.removeAttribute('max');}else{d.min=by(cfg.date).min;d.max=date;}
