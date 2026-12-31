@@ -787,7 +787,7 @@
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "MXN",
-        "lowPrice": "4988",
+        "lowPrice": "5250",
         "highPrice": "10500",
         "offerCount": "4"
       }
@@ -949,7 +949,7 @@
             <span class="fact-pill">10 hrs aprox.</span>
             <span class="fact-pill">Salida sugerida · 9:00 AM</span>
             <span class="fact-pill">1–20 pasajeros sin equipaje</span>
-            <span class="fact-pill">Desde $4,988 MXN</span>
+            <span class="fact-pill">Desde $5,250 MXN · US$309</span>
           </div>
         </div>
         <div class="glass hero-visual" aria-label="Imágenes de Guanajuato, Dolores Hidalgo y Atotonilco">
@@ -1056,10 +1056,10 @@
       <div class="container">
         <div class="section-head"><span class="kicker">Tarifas</span><h2 class="title">Precio según el <em>tamaño del grupo</em></h2><p class="copy">Precios web para pago en efectivo o transferencia. La categoría de vehículo se sugiere según pasajeros y esta página considera operación sin equipaje.</p></div>
         <div class="price-grid">
-          <article class="price-card"><small>Sedán</small><h3>1–2 pasajeros</h3><div class="capacity">Tour de 10 horas aprox.</div><strong class="cash">$4,988 MXN</strong><span class="tax">Efectivo / transferencia. Tarjeta / factura: $5,786 MXN.</span></article>
-          <article class="price-card"><small>Suburban</small><h3>3–6 pasajeros</h3><div class="capacity">Tour de 10 horas aprox.</div><strong class="cash">$6,563 MXN</strong><span class="tax">Efectivo / transferencia. Tarjeta / factura: $7,613 MXN.</span></article>
-          <article class="price-card"><small>Hiace / Transit</small><h3>7–14 pasajeros</h3><div class="capacity">Tour de 10 horas aprox.</div><strong class="cash">$8,873 MXN</strong><span class="tax">Efectivo / transferencia. Tarjeta / factura: $10,292 MXN.</span></article>
-          <article class="price-card"><small>Crafter</small><h3>15–20 pasajeros</h3><div class="capacity">Servicio privado · sin equipaje</div><strong class="cash">$10,500 MXN</strong><span class="tax">Efectivo / transferencia. Tarjeta / factura: $12,180 MXN.</span></article>
+          <article class="price-card"><small>Sedán</small><h3>1–2 pasajeros</h3><div class="capacity">Tour de 10 horas aprox.</div><strong class="cash">$5,250 MXN · US$309</strong><span class="tax">Efectivo / transferencia. Tarjeta / factura: $6,090 MXN · US$358.</span></article>
+          <article class="price-card"><small>Suburban</small><h3>3–6 pasajeros</h3><div class="capacity">Tour de 10 horas aprox.</div><strong class="cash">$6,825 MXN · US$401</strong><span class="tax">Efectivo / transferencia. Tarjeta / factura: $7,917 MXN · US$466.</span></article>
+          <article class="price-card"><small>Hiace / Transit</small><h3>7–14 pasajeros</h3><div class="capacity">Tour de 10 horas aprox.</div><strong class="cash">$8,872.50 MXN · US$522</strong><span class="tax">Efectivo / transferencia. Tarjeta / factura: $10,292.10 MXN · US$605.</span></article>
+          <article class="price-card"><small>Crafter</small><h3>15–20 pasajeros</h3><div class="capacity">Servicio privado · sin equipaje</div><strong class="cash">$10,500 MXN · US$618</strong><span class="tax">Efectivo / transferencia. Tarjeta / factura: $12,180 MXN · US$716.</span></article>
         </div>
         <div class="price-foot">Para más de 20 personas, equipaje, cambios de duración o una ruta distinta, BESTUR prepara una cotización personalizada. La unidad y tarifa definitivas se confirman antes del servicio.</div>
       </div>
@@ -1436,14 +1436,14 @@
       }
 
       const RATES = [
-        {max:2, vehicle:'Sedán', capacity:'1–2 pasajeros', price:4987.5},
-        {max:6, vehicle:'Suburban', capacity:'3–6 pasajeros', price:6562.5},
+        {max:2, vehicle:'Sedán', capacity:'1–2 pasajeros', price:5250},
+        {max:6, vehicle:'Suburban', capacity:'3–6 pasajeros', price:6825},
         {max:14, vehicle:'Hiace / Transit', capacity:'7–14 pasajeros', price:8872.5},
         {max:20, vehicle:'Crafter', capacity:'15–20 pasajeros', price:10500}
       ];
 
       function money(n){
-        return n ? '$' + Math.round(n).toLocaleString('es-MX') + ' MXN' : 'Cotización especial';
+        return n ? (n=>{const m=Math.round((n+1e-8)*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(n) : 'Cotización especial';
       }
 
       function rateFor(pax,date){

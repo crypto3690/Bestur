@@ -69,7 +69,7 @@
         });
       }
     }
-    for (const el of document.querySelectorAll('.route-price > strong, .price-table tbody tr td:nth-child(3) strong')) {
+    for (const el of document.querySelectorAll('.route-price > strong, .mode-price strong, .price-table tbody tr td:nth-child(3) strong')) {
       const base = parse(el), showUsd = hasUsd(el);
       if (base !== null) fixed.push(extra => {el.textContent = format(base + extra,showUsd);});
     }
