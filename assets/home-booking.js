@@ -136,13 +136,13 @@
     const zone=by('besturAirportZone');if(zone)zone.value=by('besturOutsideCity')?.checked?'other':'city';
     const a=by(cfg.pick),b=by(cfg.drop),local=v('besturLocalPoint'),airportName=airports[code]||'';
     if(a&&b){a.value=ready?(arr?airportName:local):'';b.value=ready?(arr?local:airportName):'';}
-    const d=by('besturRtDate');if(arr){d.min=date||by(cfg.date).min;d.removeAttribute('max');}else{d.min=by(cfg.date).min;d.max=date;}
+    const d=by('besturRtDate');d.min=date||by(cfg.date).min;d.removeAttribute('max');
     blankable(t('Fecha del servicio *','Service date *'),cfg.date);
     if(ready)blankable(arr?t('Fecha de llegada *','Arrival date *'):t('Fecha de salida *','Departure date *'),cfg.date);
     recommendation.hidden=!airport;
     form.classList.toggle('no-experiences',!airport);form.classList.toggle('has-roundtrip',active());
     const d2=v('besturRtDate');
-    const nights=date&&d2&&active()? Math.abs(Math.round((Date.parse(d2)-Date.parse(date))/86400000)):0;
+    const nights=date&&d2&&active()? Math.max(0,Math.round((Date.parse(d2)-Date.parse(date))/86400000)):0;
     legSummary.textContent=nights>0?t('Tienes '+nights+' '+(nights===1?'noche':'noches')+' para descubrir la región.','You have '+nights+' '+(nights===1?'night':'nights')+' to explore the region.'):t('Descubre más opciones para tu viaje.','Explore more options for your trip.');
     for(const card of tourCards.children){card.hidden=card.dataset.key==='dolores'&&nights<3&&!selected.has('dolores');}
     if(nights<2&&!selected.has('vinedos'))tourCards.querySelector('[data-key="vinedos"]').hidden=false;
@@ -150,7 +150,7 @@
   }
   function prices(){
     const code=v(cfg.airport),date=v(cfg.date),pax=v(cfg.pax),zone=v('besturAirportZone'),secondCode=v('besturRtAirport')||code,secondDate=v('besturRtDate'),secondPax=v('besturRtPax')||pax,secondZone=v('besturRtZone')||zone;
-    const orderValid=secondDate&&(isArrival()?secondDate>=date:secondDate<=date);
+    const orderValid=Boolean(date&&secondDate&&secondDate>=date);
     const one=readyPrice(code,date,pax,zone),two=active()&&orderValid?readyPrice(secondCode,secondDate,secondPax,secondZone):0;
     return {one,two,code,date,pax,zone,secondCode,secondDate,secondPax,secondZone,cash:one&&two?rounded(one)+rounded(two):0,card:one&&two?rounded(one*1.16)+rounded(two*1.16):0};
   }
@@ -188,10 +188,10 @@
     const n=Number(v(cfg.pax));if(!Number.isInteger(n)||n<1)return fail(cfg.pax,'Indica una cantidad válida de pasajeros.','Enter a valid passenger count.');
     if(!active())return true;
     const first=v(cfg.date),second=v('besturRtDate');if(!second)return fail('besturRtDate','Completa la fecha del segundo traslado.','Enter the second transfer date.');
-    const a=isArrival(),time1=v(cfg.time),time2=v('besturRtTime');
-    if(a?second<first:second>first)return fail('besturRtDate','La llegada debe ser anterior al regreso.','Arrival must be before departure.');
+    const time1=v(cfg.time),time2=v('besturRtTime');
+    if(second<first)return fail('besturRtDate','El segundo traslado no puede ser anterior al primero.','The second transfer cannot be earlier than the first.');
     if(by('besturRtDate').min&&second<by('besturRtDate').min)return fail('besturRtDate','Elige una fecha válida.','Choose a valid date.');
-    if(second===first&&time1&&time2&&(a?time2<=time1:time2>=time1))return fail('besturRtTime','Revisa el orden de los vuelos.','Check flight order.');
+    if(second===first&&time1&&time2&&time2<=time1)return fail('besturRtTime','El segundo vuelo debe ser posterior al primero.','The second flight must be later than the first.');
     const p=v('besturRtPax');if(p&&(!Number.isInteger(Number(p))||Number(p)<1))return fail('besturRtPax','Indica pasajeros válidos.','Enter a valid passenger count.');
     return true;
   }
