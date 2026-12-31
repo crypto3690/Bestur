@@ -60,3 +60,8 @@
 
 .bestur-home-special{display:flex;align-items:flex-start;gap:9px;color:#d2e7fa;font-size:.87rem;line-height:1.4;cursor:pointer;font-weight:500}
 .bestur-home-special input{appearance:auto;flex:0 0 19px;width:19px;height:19px;min-width:19px;margin:0;accent-color:#2ba4e8}
+
+/* Both transfers are visible in the travel column; shared contact data stays in the quote. */
+.bestur-home-leg-title{font:700 1rem/1.35 Inter,sans-serif;color:#a9ddff;margin:4px 0 0;padding:9px 0 0;border-top:1px solid rgba(136,198,236,.3)}
+.bestur-home-return .bestur-home-leg-title{border-top:0;padding:0;margin:0;color:#fff}
+.bestur-home-panel input:disabled{opacity:.60;cursor:not-allowed}

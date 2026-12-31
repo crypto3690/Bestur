@@ -1,0 +1,13 @@
+# Verificación previa a publicación: cotizador HOME (ES/EN)
+Candidato independiente; no publicar antes de aprobar el formulario, ni adelantar tarifas 2027.
+## Prueba manual en navegador de vista previa (sin enviar solicitudes)
+1. Abrir inicio ES y EN en navegador limpio. Verificar que el resto de la portada conserva diseño y enlaces.
+2. Seleccionar llegada desde aeropuerto QRO, 7 pasajeros, 6 enero 2027; activar viaje redondo. Elegir 7 enero, mismo aeropuerto y alojamiento. Visualizar tarifa 4,175 + 3,675 = 7,850 efectivo; 4,843 + 4,263 = 9,106 tarjeta. Repetir segundo traslado en febrero. Verificar que no existe máximo del calendario.
+3. Probar salida primero, llegada después, misma fecha con hora posterior. Una fecha u hora anterior debe rechazarse. Confirmar que fecha servicio y vuelo no se intercambian.
+4. Completar dos vuelos y horas oficiales (datos ficticios exclusivamente en vista previa). Confirmar que aparecen los dos y las rutas/aeropuertos correctos en la vista completa de la solicitud, sin pulsar enviar. Cambiar aeropuerto y pasajeros sólo del segundo; verificar tarifas/unidades calculadas por tramo.
+5. Ingresar alojamiento del primer traslado; comprobar mismo alojamiento predeterminado para el segundo, posibilidad de cambiarlo y de marcarlo pendiente. Marcar vuelo pendiente por separado; no debe emitirse un dato ficticio, ni reaparecer el dato borrado. Desmarcar y editar.
+6. Para salida BJX a las 02:10 del 1 enero, mostrar recogida sugerida 22:40 del 31 diciembre (referencia de 3h30). Para MEX a las 15:23, mostrar 08:20 (7h, redondeo a 5 minutos). La hora elegida por cliente debe figurar en vista previa como preferencia; si queda sin confirmar, no inventar. Si fuera de SMA, no sugerir hora automática basada en zona ciudad.
+7. Comprobar método de pago e idioma visibles, nombre/WhatsApp sólo una vez, notas para equipaje especial opcionales, sin Maps ni aerolínea obligatoria. Agregar experiencia: aparece en solicitud y no se incluye en total de traslados.
+8. Repetir en móvil y ancho escritorio. Confirmar que los campos no se cortan, botones de navegación y CTA visibles, que modo solo ida y tours privados siguen funcionando. No pulsar WhatsApp/correo ni generar leads reales. 
+## Pruebas ejecutadas
+48 aserciones lógicas mediante JavaScript en español e inglés (fechas, tarifas de ambos tramos, anterior/mismo día, fechas de recogida al cruzar medianoche, campos pendientes y exclusión de sugerencia fuera de ciudad), más comprobación sintáctica y revisión del diff. El navegador Chromium de la nube no tiene binario funcional; no se declara comprobada la interacción visual. La prueba manual anterior queda requerida antes de fusionar y publicar.

@@ -11,7 +11,7 @@
   // Match the existing price formatter, including the 2027 cents/USD policy when activated.
   const rounded = n => {const m=String(formatMoney(n)).match(/\$([\d,.]+)\s*MXN/);return m?Number(m[1].replace(/,/g,'')):Math.round(n);};
   const pending = t('Por definir','To be determined');
-  let cfg, repaint, form, airportBasic, airportDetails, returnBasic, returnDetails, toggle, extras, recommendation, totalBox, summary, quoteButton, localField, visibleAddress, legSummary, resultHeader, tourCards, selected = new Set();
+  let cfg, repaint, form, airportBasic, airportDetails, returnBasic, returnDetails, firstHeading, secondHeading, firstPickup, secondPickup, pickupHint1, pickupHint2, toggle, recommendation, totalBox, summary, quoteButton, localField, legSummary, resultHeader, tourCards, selected = new Set();
   const cards = [
     {key:'walking',name:t('San Miguel de Allende','San Miguel de Allende'),desc:t('Recorrido a pie o tour privado por la ciudad.','Walking tour or private city tour.'),image:'/assets/tours/walking-tour-san-miguel-bestur.png',url:en?'/en/san-miguel-de-allende-private-tours/':'/tours/san-miguel-de-allende/'},
     {key:'guanajuato',name:'Guanajuato',desc:t('Callejones, historia y miradores.','Alleys, history and viewpoints.'),image:'/assets/experiencias/guanajuato.webp',url:'/tours/guanajuato/'},
@@ -36,6 +36,35 @@
   function move(parent,id,caption){const w=wrapper(id);if(!w)return;if(caption){const l=w.querySelector('label');if(l)l.textContent=caption;}parent.append(w);}
   function heading(parent,title,description){parent.append(el('h3','bestur-home-title',title));if(description)parent.append(el('p','bestur-home-muted',description));}
   function stack(parent,cls='bestur-home-stack'){const n=el('div',cls);parent.append(n);return n;}
+  function checkField(id,label){
+    const wrap=el('label','bestur-home-special'), input=el('input');input.type='checkbox';input.id=id;
+    wrap.append(input,el('span','',label));return {wrap,input};
+  }
+  const checked=id=>Boolean(by(id)?.checked);
+  const resolvedAddress=second=>second ? (checked('besturRtAddressPending')?'':v('besturRtAddress')||v('besturLocalPoint')) : v('besturLocalPoint');
+  function pendingInput(check,ids){
+    const flag=checked(check);
+    for(const id of ids){const input=by(id);if(!input)continue;input.disabled=flag;if(flag)input.value='';}
+  }
+  function pickupSuggestion(code,date,time){
+    if(!code||!date||!/^\d{2}:\d{2}$/.test(time))return null;
+    const match=String(date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!match)return null;
+    const [h,m]=time.split(':').map(Number), offset=code==='BJX'||code==='QRO'?210:420;
+    const minutes=Math.floor((h*60+m-offset)/5)*5;
+    const d=new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3]),0,minutes));
+    return {date:d.toISOString().slice(0,10),time:d.toISOString().slice(11,16)};
+  }
+  function pickupDescription(second){
+    const departure=second?isArrival():!isArrival();
+    if(!directionReady()||!departure)return '';
+    const explicit=v(second?'besturRtPickup':'besturPickup');
+    const date=v(second?'besturRtDate':cfg.date), code=second?v('besturRtAirport')||v(cfg.airport):v(cfg.airport), time=v(second?'besturRtTime':cfg.time);
+    const suggestion=checked('besturOutsideCity')?null:pickupSuggestion(code,date,time);
+    if(explicit)return t('Hora preferida de recogida: ','Preferred pickup time: ')+explicit+t(' (fecha exacta por confirmar si es la víspera)',' (exact date to be confirmed if previous day)');
+    if(suggestion)return t('Recogida sugerida: ','Suggested pickup: ')+suggestion.date+' '+suggestion.time+t(' (sujeta a confirmación)',' (subject to confirmation)');
+    return t('Recogida por confirmar según vuelo y ubicación','Pickup to be confirmed based on flight and location');
+  }
   function blankable(label, id){const l=wrapper(id)?.querySelector('label');if(l)l.textContent=label;}
   function install(config,render){
     cfg=config;repaint=render;form=by(cfg.preview)?.closest('form');if(!form)return;
@@ -56,6 +85,7 @@
     const one=el('button','',t('Solo ida','One way')),round=el('button','',t('Viaje redondo','Round trip'));one.type=round.type='button';one.id='besturOneWay';round.id='besturRound';
     function setTrip(on){toggle.checked=on;one.setAttribute('aria-pressed',String(!on));round.setAttribute('aria-pressed',String(on));repaint();}
     one.setAttribute('aria-pressed','true');round.setAttribute('aria-pressed','false');one.addEventListener('click',()=>setTrip(false));round.addEventListener('click',()=>setTrip(true));switcher.append(toggle,one,round);airportBasic.append(switcher);
+    firstHeading=el('h4','bestur-home-leg-title',t('Primer traslado','First transfer'));basic.append(firstHeading);
     const dates=stack(basic,'bestur-home-two');move(dates,cfg.date,t('Fecha del servicio *','Service date *'));move(dates,cfg.pax,t('Pasajeros *','Passengers *'));
     const zoneWrap=wrapper('besturAirportZone')||by('besturAirportPoint');
     if(zoneWrap)by('besturAirportZone').value='city';
@@ -64,12 +94,12 @@
     outside.append(special,el('span','',t('Algún traslado es fuera de San Miguel ciudad (cotización especial)','A transfer is outside San Miguel city (custom quote)')));
     airportBasic.append(outside);
     returnBasic=stack(basic,'bestur-home-return');returnBasic.hidden=true;
-    returnBasic.append(el('strong','',t('Segundo traslado','Second transfer')));
+    secondHeading=el('h4','bestur-home-leg-title',t('Segundo traslado','Second transfer'));returnBasic.append(secondHeading);
     const rDate=field('besturRtDate',t('Fecha del segundo traslado *','Second transfer date *'),'date');returnBasic.append(rDate.wrap);
     const opts=airportOptions;
-    const advanced=el('details','bestur-home-more');advanced.append(el('summary','',t('Cambiar aeropuerto o pasajeros','Change airport or passengers')));returnBasic.append(advanced);
-    advanced.append(field('besturRtAirport',t('Aeropuerto del segundo traslado','Second transfer airport'),'select',{choices:[['',t('Mismo aeropuerto','Same airport')],...opts]}).wrap);
-    advanced.append(field('besturRtPax',t('Pasajeros (si cambia)','Passengers (if different)'),'number',{placeholder:t('Igual que el primero','Same as first leg')}).wrap);
+    const changes=stack(returnBasic,'bestur-home-two');
+    changes.append(field('besturRtAirport',t('Aeropuerto','Airport'),'select',{choices:[['',t('Mismo aeropuerto','Same airport')],...opts]}).wrap);
+    changes.append(field('besturRtPax',t('Pasajeros (si cambia)','Passengers (if different)'),'number',{placeholder:t('Igual que el primero','Same as first leg')}).wrap);
     if(tour)basic.append(tour);if(event)basic.append(event);
     if(season)basic.append(season);
     quoteButton=el('button','btn bestur-home-primary',t('Consultar tarifa','View quote'));quoteButton.type='button';col1.append(quoteButton);
@@ -79,15 +109,24 @@
     resultHeader=el('p','bestur-home-summary-note');resultHeader.hidden=true;col2.append(resultHeader);
     totalBox=el('div','bestur-home-total');totalBox.hidden=true;col2.append(totalBox);
     const contacts=stack(col2);move(contacts,'qName');move(contacts,'qPhone');move(contacts,'qEmail',t('Correo (opcional)','Email (optional)'));
-    airportDetails=stack(contacts);
+    airportDetails=el('div','bestur-home-stack');dates.after(airportDetails);
     localField=field('besturLocalPoint',t('Hotel, Airbnb o domicilio (si lo conoces)','Hotel, Airbnb or address (if known)'),'text',{placeholder:t('Ej. Hotel Live Aqua','e.g. Hotel Live Aqua')});airportDetails.append(localField.wrap);
+    airportDetails.append(checkField('besturAddressPending',t('Aún no tengo el alojamiento','Accommodation not known yet')).wrap);
     const flight=stack(airportDetails,'bestur-home-two');move(flight,cfg.flight,t('Número de vuelo (opcional)','Flight number (optional)'));move(flight,cfg.time,t('Hora oficial de vuelo (opcional)','Official flight time (optional)'));
+    airportDetails.append(checkField('besturFlightPending',t('Aún no tengo los datos del vuelo','Flight details not known yet')).wrap);
+    firstPickup=field('besturPickup',t('Hora de recogida preferida (opcional)','Preferred pickup time (optional)'),'time');airportDetails.append(firstPickup.wrap);
+    pickupHint1=el('p','bestur-home-muted');airportDetails.append(pickupHint1);
     const tip=by('airportTip');if(tip)airportDetails.append(tip);
-    returnDetails=stack(airportDetails,'bestur-home-return');returnDetails.hidden=true;
-    const more=el('details','bestur-home-more');more.append(el('summary','',t('Datos del segundo vuelo (opcionales)','Second flight details (optional)')));
-    more.append(field('besturRtFlight',t('Número de vuelo','Flight number'),'text').wrap,field('besturRtTime',t('Hora oficial del vuelo','Official flight time'),'time').wrap,field('besturRtAddress',t('Otro alojamiento (si cambia)','Different accommodation (if applicable)'),'text').wrap);
-    returnDetails.append(more);
-    const additional=el('details','bestur-home-more');additional.append(el('summary','',t('Preferencias y comentarios (opcionales)','Preferences and comments (optional)')));move(additional,'qPayment');move(additional,'qLanguage');move(additional,'qNotes');contacts.append(additional);
+    returnDetails=stack(returnBasic);returnDetails.hidden=true;
+    returnDetails.append(field('besturRtAddress',t('Alojamiento distinto (solo si cambia)','Different accommodation (only if it changes)'),'text',{placeholder:t('Mismo que el primer traslado','Same as first transfer')}).wrap);
+    returnDetails.append(checkField('besturRtAddressPending',t('Alojamiento del segundo traslado pendiente','Second accommodation not known yet')).wrap);
+    const secondFlight=stack(returnDetails,'bestur-home-two');
+    secondFlight.append(field('besturRtFlight',t('Número de vuelo (opcional)','Flight number (optional)'),'text').wrap,field('besturRtTime',t('Hora oficial del vuelo (opcional)','Official flight time (optional)'),'time').wrap);
+    returnDetails.append(checkField('besturRtFlightPending',t('Aún no tengo los datos del segundo vuelo','Second flight details not known yet')).wrap);
+    secondPickup=field('besturRtPickup',t('Hora de recogida preferida (opcional)','Preferred pickup time (optional)'),'time');returnDetails.append(secondPickup.wrap);
+    pickupHint2=el('p','bestur-home-muted');returnDetails.append(pickupHint2);
+    move(contacts,'qPayment');move(contacts,'qLanguage');
+    const additional=el('details','bestur-home-more');additional.append(el('summary','',t('Equipaje especial o comentarios (opcionales)','Special luggage or notes (optional)')));move(additional,'qNotes');contacts.append(additional);
     if(folio)col2.append(folio);
     if(preview){const p=el('details','bestur-home-more');p.append(el('summary','',t('Ver solicitud completa','View full request')),preview);col2.append(p);}
     if(actions){const wa=by(cfg.send);wa.textContent=t('Solicitar por WhatsApp','Request via WhatsApp');col2.append(actions);}
@@ -132,9 +171,22 @@
   function sync(){
     if(!form)return;
     const airport=isAirport(),ready=directionReady(),arr=isArrival(),code=v(cfg.airport),date=v(cfg.date);
-    airportBasic.hidden=!airport;airportDetails.hidden=!airport;returnBasic.hidden=!active();returnDetails.hidden=!active();
+    airportBasic.hidden=!airport;airportDetails.hidden=!ready;firstHeading.hidden=!ready;returnBasic.hidden=!active();returnDetails.hidden=!active();
+    if(ready){
+      firstHeading.textContent=arr?t('1. Llegada · aeropuerto → San Miguel','1. Arrival · airport → San Miguel'):t('1. Salida · San Miguel → aeropuerto','1. Departure · San Miguel → airport');
+      secondHeading.textContent=arr?t('2. Regreso · San Miguel → aeropuerto','2. Return · San Miguel → airport'):t('2. Regreso · aeropuerto → San Miguel','2. Return · airport → San Miguel');
+    }
+    pendingInput('besturAddressPending',['besturLocalPoint']);
+    pendingInput('besturFlightPending',[cfg.flight,cfg.time]);
+    pendingInput('besturRtAddressPending',['besturRtAddress']);
+    pendingInput('besturRtFlightPending',['besturRtFlight','besturRtTime']);
+    if(!v('besturRtAddress'))by('besturRtAddress').placeholder=resolvedAddress(false)||t('Mismo que el primer traslado','Same as first transfer');
+    firstPickup.wrap.hidden=!ready||arr;pickupHint1.hidden=!ready||arr;
+    secondPickup.wrap.hidden=!active()||!arr;pickupHint2.hidden=!active()||!arr;
+    pickupHint1.textContent=pickupDescription(false);pickupHint2.textContent=pickupDescription(true);
+    const tip=by('airportTip');if(tip)tip.hidden=!ready||!arr;
     const zone=by('besturAirportZone');if(zone)zone.value=by('besturOutsideCity')?.checked?'other':'city';
-    const a=by(cfg.pick),b=by(cfg.drop),local=v('besturLocalPoint'),airportName=airports[code]||'';
+    const a=by(cfg.pick),b=by(cfg.drop),local=resolvedAddress(false),airportName=airports[code]||'';
     if(a&&b){a.value=ready?(arr?airportName:local):'';b.value=ready?(arr?local:airportName):'';}
     const d=by('besturRtDate');d.min=date||by(cfg.date).min;d.removeAttribute('max');
     blankable(t('Fecha del servicio *','Service date *'),cfg.date);
@@ -171,10 +223,11 @@
   function append(original){
     if(!cfg)return original;scope();
     const blocks=[];
+    if(directionReady()&&!isArrival())blocks.push(pickupDescription(false));
     if(active()){
-      const p=prices(),s=isArrival(),route=s?'San Miguel de Allende → '+(airports[p.secondCode]||pending):(airports[p.secondCode]||pending)+' → San Miguel de Allende',address=v('besturRtAddress')||v('besturLocalPoint')||pending;
+      const p=prices(),s=isArrival(),route=s?'San Miguel de Allende → '+(airports[p.secondCode]||pending):(airports[p.secondCode]||pending)+' → San Miguel de Allende',address=resolvedAddress(true)||pending;
       const selectedVehicle=cfg.vehicle(p.secondPax);
-      blocks.push([t('SEGUNDO TRAMO (misma solicitud)','SECOND LEG (same request)'),route,t('Fecha: ','Date: ')+(p.secondDate||pending),t('Número de vuelo: ','Flight number: ')+(v('besturRtFlight')||pending),t('Hora oficial: ','Official time: ')+(v('besturRtTime')||pending),t('Alojamiento: ','Accommodation: ')+address,t('Tipo de ubicación: ','Location type: ')+(p.secondZone==='city'?t('San Miguel ciudad','San Miguel city'):p.secondZone==='venue'?t('Hacienda / viñedo','Hacienda / winery'):t('Otro punto','Other location')),t('Pasajeros: ','Passengers: ')+p.secondPax,t('Unidad sugerida: ','Suggested vehicle: ')+selectedVehicle,t('Tarifa segundo tramo (efectivo / tarjeta): ','Second leg rate (cash / card): ')+(p.two?formatMoney(p.two)+' / '+formatMoney(p.two*1.16):t('Cotización directa','Direct quote')),t('Total redondo (efectivo / tarjeta): ','Round trip total (cash / card): ')+(p.cash?formatMoney(p.cash)+' / '+formatMoney(p.card):t('Por confirmar','To be confirmed'))].join('\n'));
+      blocks.push([t('SEGUNDO TRAMO (misma solicitud)','SECOND LEG (same request)'),route,t('Fecha: ','Date: ')+(p.secondDate||pending),t('Número de vuelo: ','Flight number: ')+(v('besturRtFlight')||pending),t('Hora oficial: ','Official time: ')+(v('besturRtTime')||pending),t('Alojamiento: ','Accommodation: ')+address,...(s?[pickupDescription(true)]:[]),t('Tipo de ubicación: ','Location type: ')+(p.secondZone==='city'?t('San Miguel ciudad','San Miguel city'):p.secondZone==='venue'?t('Hacienda / viñedo','Hacienda / winery'):t('Otro punto','Other location')),t('Pasajeros: ','Passengers: ')+p.secondPax,t('Unidad sugerida: ','Suggested vehicle: ')+selectedVehicle,t('Tarifa segundo tramo (efectivo / tarjeta): ','Second leg rate (cash / card): ')+(p.two?formatMoney(p.two)+' / '+formatMoney(p.two*1.16):t('Cotización directa','Direct quote')),t('Total redondo (efectivo / tarjeta): ','Round trip total (cash / card): ')+(p.cash?formatMoney(p.cash)+' / '+formatMoney(p.card):t('Por confirmar','To be confirmed'))].join('\n'));
     }
     const names=selectedNames();if(names.length)blocks.push(t('Experiencias solicitadas (cotizar por separado): ','Experiences requested (quote separately): ')+names.join(', '));
     if(!blocks.length)return original;
