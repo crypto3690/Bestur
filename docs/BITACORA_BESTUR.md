@@ -34,6 +34,8 @@ Esta bitácora concentra los cambios digitales y los resultados comerciales de b
 | Fecha | Canal | Publicación / campaña | Objetivo | Inversión | Resultado | Próximo paso |
 |---|---|---|---|---:|---|---|
 
+| 2026-12-31 13:07 (MX) | Facebook e Instagram | Saludo bilingüe Feliz Año Nuevo 2027, imagen con logo BESTUR y Suburban blanca | Agradecimiento y presencia de marca | $0 MXN | Publicado y verificado en Meta Business Suite, publicación cruzada en ambas cuentas; métricas todavía no evaluadas | Revisar alcance e interacción en siguiente corte semanal. |
+
 ## 3. Solicitudes web y servicios
 
 La hoja maestra de Google Sheets es la fuente operativa de solicitudes y eventos:
