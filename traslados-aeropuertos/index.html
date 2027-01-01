@@ -710,7 +710,7 @@
   </style>
   <link rel="stylesheet" href="/assets/airport-roundtrip.css">
   <script src="/assets/airport-roundtrip.js"></script>
-<script src="/assets/peak-season.js?v=20261224"></script>
+<script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 
 <body>
@@ -908,7 +908,7 @@
 
             <div class="route-price">
               <small>Tarifa directa desde</small>
-              <strong>$1,995 MXN</strong>
+              <strong>$1,995 MXN · US$117</strong>
               <span>Sedán · efectivo o transferencia</span>
             </div>
 
@@ -933,7 +933,7 @@
 
             <div class="route-price">
               <small>Tarifa directa desde</small>
-              <strong>$1,995 MXN</strong>
+              <strong>$1,995 MXN · US$117</strong>
               <span>Sedán · efectivo o transferencia</span>
             </div>
 
@@ -958,7 +958,7 @@
 
             <div class="route-price">
               <small>Tarifa directa desde</small>
-              <strong>$5,250 MXN</strong>
+              <strong>$5,500 MXN · US$324</strong>
               <span>Sedán · efectivo o transferencia</span>
             </div>
 
@@ -983,7 +983,7 @@
 
             <div class="route-price">
               <small>Tarifa directa desde</small>
-              <strong>$5,250 MXN</strong>
+              <strong>$5,500 MXN · US$324</strong>
               <span>Sedán · efectivo o transferencia</span>
             </div>
 
@@ -1353,10 +1353,8 @@ window.besturAirportPoint=(function(c){
 </script>
 <script>
       // Approved seasonal supplement: service date, once per vehicle/service.
-      function seasonalAmount(date, vehicle){
-        const peak = (date >= '2026-10-30' && date <= '2026-11-02') ||
-          (date >= '2026-12-20' && date <= '2027-01-06');
-        return window.besturPeakSeason.surcharge(date) || (peak && /^(suburban|van|crafter|hiace(?: \/ transit)?)$/i.test(vehicle || '') ? 500 : 0);
+      function seasonalAmount(date){
+        return window.besturPeakSeason.surcharge(date);
       }
       function seasonalRate(rate, date){
         if(!rate) return rate;
@@ -1387,13 +1385,7 @@ window.besturAirportPoint=(function(c){
         return el ? String(el.value||'').trim() : '';
       }
 
-      function mxn(n){
-        return new Intl.NumberFormat('es-MX',{
-          style:'currency',
-          currency:'MXN',
-          maximumFractionDigits:0
-        }).format(n);
-      }
+      function mxn(n){return (n=>{const m=Math.round(n*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(n);}
 
       function formatDate(v){
         if(!v) return 'Por definir';
@@ -1422,10 +1414,10 @@ window.besturAirportPoint=(function(c){
       }
 
       const prices={
-        BJX:{sedan:1995,suburban:2835,van:3150,crafter:3675,buffer:210,label:'BJX'},
-        QRO:{sedan:1995,suburban:2835,van:3675,crafter:5250,buffer:210,label:'QRO'},
-        AICM:{sedan:5250,suburban:7350,van:8400,crafter:9975,buffer:420,label:'AICM'},
-        AIFA:{sedan:5250,suburban:7350,van:8400,crafter:9975,buffer:420,label:'AIFA'}
+        BJX:{sedan:1995, suburban:2940, van:3675, crafter:5250,buffer:210,label:'BJX'},
+        QRO:{sedan:1995, suburban:2940, van:3675, crafter:5250,buffer:210,label:'QRO'},
+        AICM:{sedan:5500, suburban:7500, van:8662.5, crafter:9975,buffer:420,label:'AICM'},
+        AIFA:{sedan:5500, suburban:7500, van:8662.5, crafter:9975,buffer:420,label:'AIFA'}
       };
 
       function vehicle(passengers,airport){
@@ -1531,7 +1523,7 @@ window.besturAirportPoint=(function(c){
         const direction=val('direction');
         const v=seasonalRate(vehicle(val('passengers'),airport),val('date'));
         const cash=besturAirportPoint.needsReview()?0:v.cash; const pointSchedule=besturAirportPoint.isDeparture()&&besturAirportPoint.needsReview()?"Confirmar según ubicación":scheduleText();
-        const card=cash ? Math.round(cash*1.16) : 0;
+        const card=cash ? Math.round(cash*116)/100 : 0;
 
         document.getElementById('sumRoute').textContent=routeText();
         document.getElementById('sumVehicle').textContent=v.label;

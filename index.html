@@ -1392,7 +1392,7 @@
 
   <link rel="stylesheet" href="/assets/home-booking.css?v=20261230b">
   <script src="/assets/home-booking.js?v=20261231a"></script>
-<script src="/assets/peak-season.js?v=20261224"></script>
+<script src="/assets/peak-season.js?v=20270101"></script>
 </head>
 <body>
   <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
@@ -2538,10 +2538,8 @@ window.besturAirportPoint={
 </script>
 <script>
       // Approved seasonal supplement: service date, once per vehicle/service.
-      function seasonalAmount(date, vehicle){
-        const peak = (date >= '2026-10-30' && date <= '2026-11-02') ||
-          (date >= '2026-12-20' && date <= '2027-01-06');
-        return window.besturPeakSeason.surcharge(date) || (peak && /^(suburban|van|crafter|hiace(?: \/ transit)?)$/i.test(vehicle || '') ? 500 : 0);
+      function seasonalAmount(date){
+        return window.besturPeakSeason.surcharge(date);
       }
       function seasonalRate(rate, date){
         if(!rate) return rate;
@@ -2594,10 +2592,10 @@ window.besturAirportPoint={
       const airportTip = document.getElementById('airportTip');
 
       const airportPrices = {
-        BJX: { cash: { suv:1995, suburban:2835, van:3150, crafter:3675 }, buffer: 210 },
-        QRO: { cash: { suv:1995, suburban:2835, van:3675, crafter:5250 }, buffer: 210 },
-        CDMX:{ cash: { suv:5250, suburban:7350, van:8400, crafter:9975 }, buffer: 420 },
-        AIFA:{ cash: { suv:5250, suburban:7350, van:8400, crafter:9975 }, buffer: 420 }
+        BJX: { cash: { suv:1995, suburban:2940, van:3675, crafter:5250 }, buffer: 210 },
+        QRO: { cash: { suv:1995, suburban:2940, van:3675, crafter:5250 }, buffer: 210 },
+        CDMX:{ cash: { suv:5500, suburban:7500, van:8662.5, crafter:9975 }, buffer: 420 },
+        AIFA:{ cash: { suv:5500, suburban:7500, van:8662.5, crafter:9975 }, buffer: 420 }
       };
 
       function getVal(id){
@@ -2741,9 +2739,7 @@ window.besturAirportPoint={
         return {label:'Cotización especial para grupo', key:''};
       }
 
-      function mxn(value){
-        return value && value > 0 ? `$${Math.round(value).toLocaleString('es-MX')} MXN` : 'Cotización directa';
-      }
+      function mxn(value){return value>0?(n=>{const m=Math.round(n*100)/100;return '$'+m.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(m)?0:2,maximumFractionDigits:2})+' MXN · US$'+Math.round(m/17).toLocaleString('en-US');})(value):'Cotización directa';}
 
       function airportLabel(code){
         return {

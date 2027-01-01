@@ -30,31 +30,56 @@
   document.addEventListener('DOMContentLoaded', () => {
     const en = document.documentElement.lang.toLowerCase().startsWith('en');
     const locale = en ? 'en-US' : 'es-MX';
-    const f = (n,decimals=0) => '$' + Number(n).toLocaleString(locale,{minimumFractionDigits:decimals,maximumFractionDigits:decimals}) + ' MXN';
-    const usd = n => 'US$' + Math.round(n / 17);
+    const round = n => Math.round((Number(n)+Number.EPSILON)*100)/100;
+    const f = n => {
+      n = round(n);
+      return '$' + n.toLocaleString(locale, {
+        minimumFractionDigits:Number.isInteger(n)?0:2, maximumFractionDigits:2
+      }) + ' MXN';
+    };
+    const usd = n => 'US$' + Math.round(n / 17).toLocaleString('en-US');
     const parse = el => {
-      const m = (el?.textContent || '').trim().match(/^\$([\d,]+(?:\.\d{1,2})?)\s*MXN$/);
+      const m = (el?.textContent || '').trim().match(/^\$([\d,]+(?:\.\d{1,2})?)\s*MXN(?:\s*·\s*US\$[\d,]+)?$/);
       return m ? Number(m[1].replace(/,/g,'')) : null;
     };
+    const format = (n, withUsd) => f(n) + (withUsd ? ' · ' + usd(n) : '');
+    const hasUsd = el => (el?.textContent || '').includes('US$');
     const fixed = [];
-    // Airport cards include cash and card/invoice amounts; preserve normal prices exactly.
+    // Each card's cash rate is captured once; the card / USD amount is derived
+    // from the same adjusted cash rate. Repainting never adds twice.
     for (const card of document.querySelectorAll('.price-card')) {
       const fields = [...card.querySelectorAll('.price-line strong')];
       if (fields.length === 2) {
         const base = parse(fields[0]), cardBase = parse(fields[1]);
+        const cashUsd = hasUsd(fields[0]), cardUsd = hasUsd(fields[1]);
         if (base !== null && cardBase !== null) fixed.push(extra => {
-          fields[0].textContent = f(base + extra);
-          fields[1].textContent = f(extra ? Math.round((base + extra) * 1.16) : cardBase);
+          fields[0].textContent = format(base + extra,cashUsd);
+          fields[1].textContent = format(extra || cardUsd ? round((base + extra)*1.16) : cardBase,cardUsd);
         });
       } else {
         const el = card.querySelector('strong.cash');
-        const base = parse(el);
-        if (base !== null) fixed.push(extra => {el.textContent = f(base + extra);});
+        const base = parse(el), showUsd = hasUsd(el);
+        const tax = card.querySelector('.tax');
+        const taxTemplate = tax?.textContent || '';
+        const taxMatch = taxTemplate.match(/\$[\d,]+(?:\.\d{1,2})?\s*MXN(?:\s*·\s*US\$[\d,]+)?/);
+        if (base !== null) fixed.push(extra => {
+          const cash = base + extra;
+          el.textContent = format(cash,showUsd);
+          if(taxMatch) tax.textContent = taxTemplate.replace(taxMatch[0],format(round(cash*1.16),taxMatch[0].includes('US$')));
+        });
       }
     }
-    for (const el of document.querySelectorAll('.route-price > strong, .price-table tbody tr td:nth-child(3) strong')) {
-      const base = parse(el);
-      if (base !== null) fixed.push(extra => {el.textContent = f(base + extra);});
+    for (const el of document.querySelectorAll('.route-price > strong, .mode-price strong, .price-table tbody tr td:nth-child(3) strong')) {
+      const base = parse(el), showUsd = hasUsd(el);
+      if (base !== null) fixed.push(extra => {el.textContent = format(base + extra,showUsd);});
+    }
+    for (const el of document.querySelectorAll('.fact-pill')) {
+      const m = el.textContent.trim().match(/^(Desde |From )(\$[\d,]+(?:\.\d{1,2})?\s*MXN(?:\s*·\s*US\$[\d,]+)?)$/i);
+      if (m) {
+        const base = Number(m[2].match(/\$([\d,.]+)/)[1].replace(/,/g,''));
+        const showUsd = m[2].includes('US$');
+        fixed.push(extra => { el.textContent=m[1]+format(base+extra,showUsd); });
+      }
     }
     // Guanajuato direct service has separately published 2027 prices, including USD.
     const cityRows = [...document.querySelectorAll('section[aria-labelledby="rates"] .table tbody tr')].map(row => {
@@ -104,8 +129,8 @@
       for (const r of cityRows) {
         const cash = r.base + cityExtra;
         const card = cityExtra ? Math.round(cash*1.16*100)/100 : r.cardBase;
-        r.cash.textContent=f(cash,Number.isInteger(cash)?0:2);
-        r.card.textContent=f(card,Number.isInteger(card)?0:2);
+        r.cash.textContent=f(cash);
+        r.card.textContent=f(card);
         r.cashUsd.textContent=usd(cash);
         r.cardUsd.textContent=usd(card);
       }
